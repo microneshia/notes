@@ -1,401 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>シャバナイ外伝ジェネレーター - 総合解説プラットフォーム</title>
-    <meta name="article-number" content="000011">
-    <meta name="description" content="AIがランダムなテーマで「シャバナイ」の物語を生成するジェネレーターです。">
-
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <style>
-        .article-container {
-            max-width: 800px;
-        }
-
-        .card-tags {
-            justify-content: center;
-        }
-
-        .api-key-section {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .api-key-section label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .api-key-input-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .api-key-section input[type="password"] {
-            flex-grow: 1;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        #pasteApiKeyButton {
-            padding: 8px 12px;
-            font-size: 14px;
-            background-color: #6c757d;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        #pasteApiKeyButton:hover {
-            background-color: #5a6268;
-        }
-
-        .api-key-section small {
-            display: block;
-            margin-top: 8px;
-            font-size: 12px;
-            color: #777;
-        }
-
-        #modelName {
-            font-weight: bold;
-            color: #007bff;
-        }
-
-        .container-center {
-            text-align: center;
-        }
-
-        button#generateButton,
-        .story-actions button {
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            font-size: 15px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.1s ease;
-            margin-top: 10px;
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-
-        button:hover:not(:disabled) {
-            opacity: 0.9;
-        }
-
-        button:active:not(:disabled) {
-            transform: scale(0.98);
-        }
-
-        button:disabled {
-            background-color: #cccccc;
-            cursor: not-allowed;
-        }
-
-        button#generateButton {
-            background-color: #007bff;
-            padding: 12px 25px;
-            font-size: 16px;
-        }
-
-        button#generateButton:hover:not(:disabled) {
-            background-color: #0056b3;
-        }
-
-        .story-actions button {
-            background-color: #17a2b8;
-            margin: 0 5px;
-        }
-
-        .story-actions button:hover:not(:disabled) {
-            background-color: #138496;
-        }
-
-        #resultArea {
-            margin-top: 25px;
-            padding: 20px;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            background-color: #f9f9f9;
-            min-height: 150px;
-            text-align: left;
-            white-space: pre-wrap;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        #resultArea p:first-of-type {
-            margin-top: 0;
-        }
-
-        #resultArea h1,
-        #resultArea h2,
-        #resultArea h3,
-        #resultArea h4,
-        #resultArea h5,
-        #resultArea h6 {
-            color: #333;
-            margin-top: 1.2em;
-            margin-bottom: 0.6em;
-            line-height: 1.3;
-            font-weight: bold;
-            border: none;
-            padding: 0;
-        }
-
-        #resultArea h1 {
-            font-size: 1.5em;
-        }
-
-        #resultArea h2 {
-            font-size: 1.3em;
-        }
-
-        #resultArea h3 {
-            font-size: 1.15em;
-        }
-
-        #resultArea ul,
-        #resultArea ol {
-            margin: 0.5em 0;
-            padding-left: 1.5em;
-        }
-
-        .story-actions {
-            margin-top: 15px;
-            text-align: center;
-            display: none;
-        }
-
-        #loadingIndicator {
-            margin-top: 20px;
-            color: #555;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        #loadingIndicator #loadingMessage {
-            margin-bottom: 10px;
-        }
-
-        .spinner {
-            border: 4px solid rgba(0, 0, 0, 0.1);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border-left-color: #007bff;
-            animation: spin 1s ease infinite;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        .error-message {
-            color: #721c24;
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin-top: 15px;
-            white-space: pre-wrap;
-            font-size: 14px;
-            text-align: left;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>シャバナイ外伝ジェネレーター | notes</title>
+<meta name="description" content="Gemini API を使って、シャバナイと「食」の外伝を作る。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
 </head>
-
 <body>
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes">解説</a><a href="../index.html#made" aria-current="page">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / 遊び</p><style>
+.gen .field input{width:100%}
+.story{white-space:normal;line-height:2;font-size:15.5px}
+.story h2,.story h3{font-size:18px;margin:6px 0 12px}
+.story p{margin:0 0 1em}
+.theme{font-size:13px;color:var(--mut);margin-bottom:6px}
+.busy{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.busy i{width:14px;height:14px;border:2px solid var(--line-strong);border-top-color:var(--acc);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<h1>シャバナイ外伝ジェネレーター</h1>
+<p class="lead">食べ物にまつわるテーマを AI が選び、そのテーマでシャバナイの外伝を書きます。続きを書かせたり、完結させたりもできます。Google の Gemini API を使うので、自分の API キーが必要です。</p>
 
-    <main class="article-container">
-        <h1>シャバナイ外伝ジェネレーター</h1>
-        <div class="card-tags"></div>
-        <p>ボタンを押すとAIがランダムなテーマを生成し、そのテーマに沿って「シャバナイ」と「食」の要素を絡めた外伝を生成します。</p>
-        <div class="api-key-section">
-            <label for="apiKeyInput">Gemini APIキー:</label>
-            <div class="api-key-input-wrapper">
-                <input type="password" id="apiKeyInput" placeholder="ここにGemini APIキーを貼り付け">
-                <button id="pasteApiKeyButton" title="クリップボードから貼り付け">貼り付け</button>
-            </div>
-            <small>APIキーはGoogle AI Studioで取得できます。このキーはブラウザに保存されず、ページを離れると消えます。</small>
-        </div>
-        <div class="container-center">
-            <p>使用モデル: <span id="modelName"></span></p>
-            <button id="generateButton">物語を生成する</button>
-        </div>
-        <div id="resultArea">
-            <p>APIキーを入力後、ボタンを押すとここに生成された物語が表示されます。</p>
-        </div>
-        <div id="storyActions" class="story-actions">
-            <button id="continueStoryButton">続きを生成</button>
-            <button id="completeStoryButton">物語を完結させる</button>
-        </div>
-        <div id="loadingIndicator">
-            <p id="loadingMessage">生成中...</p>
-            <div class="spinner"></div>
-        </div>
-    </main>
+<div class="panel gen">
+  <label class="field"><span>Gemini API キー</span><input id="key" type="password" autocomplete="off" placeholder="AIza…"></label>
+  <p class="small muted" style="margin:0">キーは <a href="https://aistudio.google.com/apikey">Google AI Studio</a> で作れます。入力したキーはこの画面の中だけで使い、保存しません。ページを閉じると消えます。</p>
+  <label class="field"><span>モデル</span><input id="model" list="models" value="gemini-3.8-flash" autocomplete="off"></label>
+  <datalist id="models"><option value="gemini-3.8-flash"><option value="gemini-3.5-flash-lite"></datalist>
+  <div class="row" style="margin-top:8px"><button class="btn primary" id="gen" type="button">物語を作る</button><span class="busy" id="busy" hidden><i></i><span id="busyText"></span></span></div>
+</div>
 
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
+<div class="panel" id="out" hidden>
+  <div class="theme" id="theme"></div>
+  <div class="story" id="story"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="cont" type="button">続きを書く</button><button class="btn" id="fin" type="button">完結させる</button><button class="btn" id="copy" type="button">文章をコピー</button>
+  </div>
+</div>
+<p class="small" id="err" style="color:var(--warn)"></p>
 
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const characterName = "シャバナイ";
+  let text = "", theme = "", past = [];
 
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const generateButton = document.getElementById('generateButton');
-            const resultArea = document.getElementById('resultArea');
-            const loadingIndicator = document.getElementById('loadingIndicator');
-            const loadingMessage = document.getElementById('loadingMessage');
-            const modelNameSpan = document.getElementById('modelName');
-            const apiKeyInput = document.getElementById('apiKeyInput');
-            const pasteApiKeyButton = document.getElementById('pasteApiKeyButton');
-            const storyActionsDiv = document.getElementById('storyActions');
-            const continueStoryButton = document.getElementById('continueStoryButton');
-            const completeStoryButton = document.getElementById('completeStoryButton');
-            const MODEL_NAME = 'gemini-2.0-flash';
-            const characterName = "シャバナイ";
-            let currentStoryRawText = "";
-            let currentGeneratedTheme = "";
-            let previousThemes = [];
-
-            if (modelNameSpan) modelNameSpan.textContent = MODEL_NAME;
-
-            if (pasteApiKeyButton) {
-                pasteApiKeyButton.addEventListener('click', async () => {
-                    try {
-                        if (navigator.clipboard?.readText) {
-                            apiKeyInput.value = await navigator.clipboard.readText();
-                        } else { console.warn('クリップボードの貼り付けに非対応です。'); }
-                    } catch (err) { console.error('クリップボード読取失敗:', err); }
-                });
-            }
-
-            async function callGeminiAPI(apiKey, promptText, generationConfig = { temperature: 0.7, maxOutputTokens: 200 }) {
-                const API_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
-                const requestBody = {
-                    "contents": [{ "parts": [{ "text": promptText }] }],
-                    "generationConfig": generationConfig
-                };
-                const response = await fetch(API_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(requestBody)
-                });
-                if (!response.ok) {
-                    let errorData, errorMessageText = `APIリクエスト失敗(ステータス: ${response.status})。`;
-                    try {
-                        errorData = await response.json();
-                        if (errorData.error?.message) {
-                            errorMessageText = `APIエラー: ${errorData.error.message}`;
-                            if (response.status === 400 && errorData.error.message.toLowerCase().includes("api key not valid")) {
-                                errorMessageText = `APIキーが無効か、間違っているようです。`;
-                            }
-                        }
-                    } catch (e) { }
-                    throw new Error(errorMessageText);
-                }
-                return await response.json();
-            }
-
-            function markdownToHtml(text) {
-                if (!text) return "";
-                let html = String(text)
-                    .replace(/\*\*(.*?)\*\*|__(.*?)__/g, '<strong>$1$2</strong>')
-                    .replace(/^######\s+(.*)/gm, '<h6>$1</h6>').replace(/^#####\s+(.*)/gm, '<h5>$1</h5>')
-                    .replace(/^####\s+(.*)/gm, '<h4>$1</h4>').replace(/^###\s+(.*)/gm, '<h3>$1</h3>')
-                    .replace(/^##\s+(.*)/gm, '<h2>$1</h2>').replace(/^#\s+(.*)/gm, '<h1>$1</h1>');
-                const lines = html.split('\n'); let inList = false;
-                html = lines.map(line => {
-                    const match = line.match(/^(\s*[\-\+\*]\s+)(.*)/);
-                    if (match) {
-                        const item = `<li>${match[2]}</li>`;
-                        if (!inList) { inList = true; return `<ul>${item}`; }
-                        return item;
-                    } else {
-                        if (inList) { inList = false; return `</ul>${line}`; }
-                        return line;
-                    }
-                }).join('\n');
-                if (inList) html += '</ul>';
-                return html;
-            }
-
-            function displayStory(theme, rawText, isAppending = false) {
-                const titleHTML = `<p><strong>テーマ: ${markdownToHtml(theme)}</strong></p>`;
-                const paragraphs = rawText.split(/\n{2,}/);
-                let bodyHtml = paragraphs.map(para => {
-                    if (para.trim() === "") return "";
-                    const paraHtml = markdownToHtml(para.trim());
-                    return paraHtml.match(/^<(h[1-6]|ul|ol|li)/i) ? paraHtml : `<p>${paraHtml}</p>`;
-                }).join('');
-
-                const newContentContainer = document.createElement('div');
-                newContentContainer.innerHTML = bodyHtml;
-
-                if (isAppending) {
-                    currentStoryRawText += `\n\n${rawText}`;
-                    resultArea.appendChild(newContentContainer);
-                } else {
-                    currentStoryRawText = rawText;
-                    resultArea.innerHTML = titleHTML;
-                    resultArea.appendChild(newContentContainer);
-                }
-                storyActionsDiv.style.display = 'block';
-                enableActionButtons();
-            }
-
-            function disableActionButtons() {
-                continueStoryButton.disabled = true; completeStoryButton.disabled = true;
-            }
-            function enableActionButtons() {
-                continueStoryButton.disabled = false; completeStoryButton.disabled = false;
-            }
-
-            // ▼▼▼ プロンプト ▼▼▼
-            const getStoryPrompt = (theme) => `
+  const getStoryPrompt = (theme) => `
 以下の条件で、登場人物「${characterName}」が登場する物語を創作してください。
 
 テーマ: 「${theme}」
@@ -648,97 +306,68 @@ D.  俺のセリフ(俺はシャバい、シャバくない、という言葉を
 
 　だから、  つまり、  どうやら、  どうも、  その、  人間が居ればそれでいいわけで、  その人間は、  ルールによれば、 別に、
 …………生きているものでなくても、構わないらしい`;
-            // ▲▲▲ プロンプト ▲▲▲
 
-            generateButton.addEventListener('click', async () => {
-                const apiKey = apiKeyInput.value.trim();
-                if (!apiKey) {
-                    resultArea.innerHTML = `<div class="error-message"><p><strong>エラー: APIキーが入力されていません。</strong></p></div>`;
-                    return;
-                }
-                resultArea.innerHTML = `<p>AIが物語のテーマを生成しています...</p>`;
-                loadingMessage.textContent = 'テーマを生成中...';
-                loadingIndicator.style.display = 'flex';
-                generateButton.disabled = true;
-                storyActionsDiv.style.display = 'none';
-                disableActionButtons();
-                currentStoryRawText = "";
+  async function ask(prompt, maxTokens) {
+    const key = $("key").value.trim(), model = $("model").value.trim() || "gemini-3.8-flash";
+    if (!key) throw new Error("API キーを入力してください。");
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: maxTokens } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(`API の呼び出しに失敗しました（${r.status}）：${(j.error && j.error.message) || "理由は不明です"}`);
+    const t = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts.map((p) => p.text || "").join("");
+    if (!t) throw new Error("文章が返ってきませんでした。少し待ってからもう一度試してください。");
+    return t.trim();
+  }
 
-                try {
-                    let themePromptAddition = previousThemes.length > 0 ? `\n\n以前のテーマ例: 「${previousThemes.join('」「')}」。これらとは異なるアイデアを。` : "";
-                    const themePrompt = `物語のテーマを、自身が自由に短いフレーズで一つだけ提案してください。10個考え、ランダムに一個選んで、選んだもののみ出力してください。それ以外の関係無い文章は出力しないでください。\nテーマは食に関するもの、一般的な食べ物をお願いします。(出力例:高級カレーライス、冷製パスタ)${themePromptAddition}`;
-                    const themeResponse = await callGeminiAPI(apiKey, themePrompt, { temperature: 0.98, maxOutputTokens: 50 });
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function md(s) {
+    return esc(s).split(/\n{2,}/).map((b) => {
+      b = b.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      if (/^#{1,3}\s/.test(b)) return `<h3>${b.replace(/^#{1,3}\s/, "")}</h3>`;
+      return `<p>${b.replace(/\n/g, "<br>")}</p>`;
+    }).join("");
+  }
+  function busy(on, msg) {
+    $("busy").hidden = !on; $("busyText").textContent = msg || "";
+    ["gen", "cont", "fin"].forEach((id) => ($(id).disabled = on));
+    if (on) $("err").textContent = "";
+  }
+  function show() { $("out").hidden = false; $("theme").textContent = `テーマ：${theme}`; $("story").innerHTML = md(text); }
 
-                    currentGeneratedTheme = themeResponse.candidates?.[0]?.content?.parts?.[0]?.text.trim().replace(/^「(.*?)」$/, '$1') || "";
-                    if (!currentGeneratedTheme) throw new Error('AIによってテーマが生成されませんでした。');
-                    if (!previousThemes.includes(currentGeneratedTheme)) previousThemes.push(currentGeneratedTheme);
-                    if (previousThemes.length > 50) previousThemes.shift();
-
-                    resultArea.innerHTML = `<p><strong>生成されたテーマ:</strong> ${markdownToHtml(currentGeneratedTheme)}</p><p>このテーマで物語を生成しています...</p>`;
-                    loadingMessage.textContent = '物語を生成中...';
-
-                    const storyPrompt = getStoryPrompt(currentGeneratedTheme); // 関数呼び出しに変更
-                    const storyResponse = await callGeminiAPI(apiKey, storyPrompt, { temperature: 0.85, maxOutputTokens: 4000 });
-
-                    if (storyResponse.candidates?.[0]?.content?.parts?.[0]?.text) {
-                        const generatedText = storyResponse.candidates[0].content.parts[0].text.trim();
-                        displayStory(currentGeneratedTheme, generatedText);
-                        if (storyResponse.candidates[0].finishReason && storyResponse.candidates[0].finishReason !== 'STOP') {
-                            resultArea.innerHTML += `<p><small>補足: 生成は途中で終了しました (理由: ${storyResponse.candidates[0].finishReason})</small></p>`;
-                        }
-                    } else { throw new Error('AIからの物語生成に失敗しました。'); }
-                } catch (error) {
-                    console.error('処理中にエラーが発生しました:', error);
-                    resultArea.innerHTML = `<div class="error-message"><p><strong>エラーが発生しました:</strong></p><p>${error.message}</p></div>`;
-                } finally {
-                    loadingIndicator.style.display = 'none';
-                    generateButton.disabled = false;
-                    if (currentStoryRawText) enableActionButtons();
-                }
-            });
-
-            async function handleStoryContinuation(apiKey, type) {
-                if (!currentStoryRawText || !currentGeneratedTheme) return;
-                loadingMessage.textContent = type === 'continue' ? '続きを生成中...' : '物語を完結中...';
-                loadingIndicator.style.display = 'flex';
-                disableActionButtons();
-                generateButton.disabled = true;
-                const promptType = type === 'continue' ? '続きを、完結させずに創作してください。' : '物語を自然な形で完結させてください。';
-                const continuationPrompt = `以下の物語の${promptType}\nテーマは「${currentGeneratedTheme}」です。登場人物「${characterName}」の個性や、「食」に関する要素も引き続き意識してください。物語の雰囲気は元のテキストを引き継いでください。約100～1000字程度でお願いします。\n\n【これまでの物語】\n${currentStoryRawText}\n\n【${type === 'continue' ? '続き' : '完結部分'}】`;
-
-                try {
-                    const response = await callGeminiAPI(apiKey, continuationPrompt, { temperature: 0.8, maxOutputTokens: 2000 });
-                    if (response.candidates?.[0]?.content?.parts?.[0]?.text) {
-                        const additionalText = response.candidates[0].content.parts[0].text.trim();
-                        displayStory(currentGeneratedTheme, additionalText, true);
-                        if (type === 'complete') storyActionsDiv.style.display = 'none';
-                        if (response.candidates[0].finishReason && response.candidates[0].finishReason !== 'STOP') {
-                            resultArea.innerHTML += `<p><small>補足: 生成は途中で終了しました (理由: ${response.candidates[0].finishReason})</small></p>`;
-                        }
-                    } else { throw new Error(`AIからの${type}の生成に失敗しました。`); }
-                } catch (error) {
-                    console.error(`${type}処理中にエラー:`, error);
-                    resultArea.innerHTML += `<div class="error-message"><p><strong>${type}の生成に失敗しました:</strong> ${error.message}</p></div>`;
-                } finally {
-                    loadingIndicator.style.display = 'none';
-                    generateButton.disabled = false;
-                    if (type !== 'complete' && currentStoryRawText) enableActionButtons();
-                }
-            }
-
-            continueStoryButton.addEventListener('click', () => {
-                const apiKey = apiKeyInput.value.trim();
-                if (!apiKey) { alert('APIキーを入力してください。'); return; }
-                handleStoryContinuation(apiKey, 'continue');
-            });
-
-            completeStoryButton.addEventListener('click', () => {
-                const apiKey = apiKeyInput.value.trim();
-                if (!apiKey) { alert('APIキーを入力してください。'); return; }
-                handleStoryContinuation(apiKey, 'complete');
-            });
-        });
-    </script>
+  $("gen").addEventListener("click", async () => {
+    try {
+      busy(true, "テーマを考えています…");
+      const extra = past.length ? `\n\n以前のテーマ例: 「${past.join("」「")}」。これらとは異なるアイデアを。` : "";
+      theme = (await ask(`物語のテーマを、自身が自由に短いフレーズで一つだけ提案してください。10個考え、ランダムに一個選んで、選んだもののみ出力してください。それ以外の関係無い文章は出力しないでください。\nテーマは食に関するもの、一般的な食べ物をお願いします。(出力例:高級カレーライス、冷製パスタ)${extra}`, 60)).replace(/^「(.*)」$/, "$1").split("\n")[0];
+      past.push(theme); if (past.length > 50) past.shift();
+      busy(true, `「${theme}」で物語を書いています…`);
+      text = await ask(getStoryPrompt(theme), 4000);
+      show();
+    } catch (e) { $("err").textContent = e.message; }
+    busy(false);
+  });
+  async function more(kind) {
+    const how = kind === "cont" ? "続きを、完結させずに創作してください。" : "物語を自然な形で完結させてください。";
+    try {
+      busy(true, kind === "cont" ? "続きを書いています…" : "結末を書いています…");
+      const add = await ask(`以下の物語の${how}\nテーマは「${theme}」です。登場人物「${characterName}」の個性や、「食」に関する要素も引き続き意識してください。物語の雰囲気は元のテキストを引き継いでください。約100～1000字程度でお願いします。\n\n【これまでの物語】\n${text}\n\n【${kind === "cont" ? "続き" : "完結部分"}】`, 2000);
+      text += "\n\n" + add; show();
+      if (kind === "fin") $("cont").disabled = $("fin").disabled = true;
+    } catch (e) { $("err").textContent = e.message; }
+    $("busy").hidden = true; $("gen").disabled = false;
+    if (kind === "cont") { $("cont").disabled = $("fin").disabled = false; }
+  }
+  $("cont").addEventListener("click", () => more("cont"));
+  $("fin").addEventListener("click", () => more("fin"));
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(`テーマ：${theme}\n\n${text}`); $("copy").textContent = "コピーしました"; setTimeout(() => ($("copy").textContent = "文章をコピー"), 1500); }
+    catch (e) { $("err").textContent = "コピーできませんでした。文章を選んでコピーしてください。"; }
+  });
+});
+</script>
+</div>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

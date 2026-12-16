@@ -1,141 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>ラプラス変換における時間推移定理の導出 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000004">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>時間推移定理 | notes</title>
+<meta name="description" content="遅れた関数のラプラス変換が e^(−as) 倍になることを導く。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=制御工学Ⅰ#notes">制御工学Ⅰ</a></p><h1>時間推移定理</h1>
+<p class="lead">関数を時間軸の右に \(a\) だけずらす（遅らせる）とラプラス変換は \(e^{-as}\) 倍になり、左にずらす（進める）と初めの部分を差し引く補正が必要になります。どちらも定義から変数を置き換えるだけで導けます。最後に簡単な関数で答えを確かめます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#pre">前提</a></li>
+<li><a href="#delay">遅らせたとき \(\mathcal{L}\{f(t-a)\}\)</a></li>
+<li><a href="#advance">進めたとき \(\mathcal{L}\{f(t+a)\}\)</a></li>
+<li><a href="#check">例で確かめる</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>ラプラス変換における時間推移定理の導出</h1>
+<div class="box problem"><span class="label">問題</span>
+\(t&lt;0\) で \(f(t)=0\) となる関数 \(f(t)\) のラプラス変換を \(F(s)\) とする。\(a&gt;0\) のとき \(\mathcal{L}\{f(t-a)\}\) と \(\mathcal{L}\{f(t+a)\}\) を \(F(s)\) で表せ。</div>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="pre">前提</h2>
+\[
+F(s)=\mathcal{L}\{f(t)\}=\int_0^{\infty}e^{-st}f(t)\,dt
+\]
+<p>\(t&lt;0\) で \(f(t)=0\) という仮定が大事です。\(f(t-a)\) は \(f(t)\) のグラフを右に \(a\) ずらしたもので、\(0\le t&lt;a\) では 0 になります（単位ステップ関数を使って \(f(t-a)u(t-a)\) と書くこともあります）。</p>
 
-        <p>
-            ラプラス変換は、線形時不変システムや微分方程式の解析に広く用いられる数学的ツールです。
-            この記事では、ラプラス変換可能な時間関数 \(f(t)\) (ただし \(t \lt 0\) で \(f(t)=0\)) とそのラプラス変換 \(\mathcal{L}\{f(t)\} = F(s)\)
-            に対して、時間軸上で関数が \(a\) (\(a \gt 0\)) だけシフトした場合のラプラス変換、すなわち \(\mathcal{L}\{f(t-a)\}\) と
-            \(\mathcal{L}\{f(t+a)\}\) を導出します。これらの結果は、制御工学や信号処理の分野で非常に重要です。
-        </p>
+<h2 id="delay">遅らせたとき</h2>
+<p>\(\sigma=t-a\) とおきます。\(t=0\) のとき \(\sigma=-a\)、\(dt=d\sigma\)、\(e^{-st}=e^{-s(\sigma+a)}=e^{-as}e^{-s\sigma}\) です。</p>
+\[
+\begin{aligned}
+\mathcal{L}\{f(t-a)\}&=\int_0^{\infty}e^{-st}f(t-a)\,dt\\
+&=e^{-as}\int_{-a}^{\infty}e^{-s\sigma}f(\sigma)\,d\sigma
+\end{aligned}
+\]
+<p>\(-a&lt;\sigma&lt;0\) では \(f(\sigma)=0\) なので、積分の下端を 0 にしても値は変わりません。残った積分は \(F(s)\) そのものです。</p>
+<div class="box answer"><span class="label">答え（遅れ）</span>
+\[
+\mathcal{L}\{f(t-a)\}=e^{-as}F(s)
+\]
+</div>
+<p class="note">制御工学では、入力が出力に現れるまで \(L\) 秒かかる「むだ時間」要素の伝達関数が \(e^{-Ls}\) になります。この式がその根拠です。</p>
 
-        <section id="section1">
-            <h2>1. ラプラス変換の定義と前提</h2>
-            <p>
-                時間関数 \(f(t)\) のラプラス変換は、以下のように定義されます。
-            </p>
-            <div class="math-block">
-                $$ \mathcal{L}\{f(t)\} = F(s) = \int_0^\infty e^{-st} f(t) dt $$
-            </div>
-            <p>
-                この記事では、関数 \(f(t)\) は \(t \lt 0\) において \(f(t)=0\) である<span class="highlight">因果的関数</span>と仮定します。
-            </p>
-        </section>
+<h2 id="advance">進めたとき</h2>
+<p>\(\sigma=t+a\) とおくと、\(t=0\) のとき \(\sigma=a\)、\(e^{-st}=e^{as}e^{-s\sigma}\) です。</p>
+\[
+\begin{aligned}
+\mathcal{L}\{f(t+a)\}&=\int_0^{\infty}e^{-st}f(t+a)\,dt\\
+&=e^{as}\int_a^{\infty}e^{-s\sigma}f(\sigma)\,d\sigma
+\end{aligned}
+\]
+<p>今度は積分が \(a\) から始まります。\(0\) から \(\infty\) までの積分（\(=F(s)\)）から、\(0\) から \(a\) までの部分を引いたものです。</p>
+<div class="box answer"><span class="label">答え（進み）</span>
+\[
+\mathcal{L}\{f(t+a)\}=e^{as}\left[F(s)-\int_0^{a}e^{-st}f(t)\,dt\right]
+\]
+</div>
+<p>左にずらすと \(0\le t&lt;a\) の部分が \(t&lt;0\) 側へ押し出されて、ラプラス変換の積分範囲から外れます。その分を差し引くのが補正項です。遅らせる場合は外れる部分がもともと 0 なので、補正がいりません。</p>
 
-        <section id="section2">
-            <h2>2. \(\mathcal{L}\{f(t-a)\}\) の導出 (時間遅延)</h2>
-            <p>
-                \(a &gt; 0\) のとき、\(\mathcal{L}\{f(t-a)\}\) を計算します。変数変換 \(\sigma = t-a\) を用いると、
-            </p>
-            <div class="math-block">
-                $$ \mathcal{L}\{f(t-a)\} = \int_0^\infty e^{-st} f(t-a) dt = e^{-sa} \int_{-a}^\infty e^{-s\sigma}
-                f(\sigma) d\sigma $$
-            </div>
-            <p>
-                因果性の仮定から \(\sigma \lt 0\) で \(f(\sigma)=0\) なので、積分範囲は \(0\) から \(\infty\) となり、元のラプラス変換 \(F(s)\) と一致します。
-            </p>
-            <div class="math-block" style="font-weight: bold;">
-                $$ \mathcal{L}\{f(t-a)\} = e^{-sa} F(s) $$
-            </div>
-            <p>
-                これは<span class="important">第二推移定理</span>または<span class="important">時間推移定理</span>として知られています。
-            </p>
-        </section>
+<h2 id="check">例で確かめる</h2>
+<h3>\(f(t)=u(t)\)（単位ステップ）</h3>
+<p>\(F(s)=1/s\) です。遅らせると \(\mathcal{L}\{u(t-a)\}=e^{-as}/s\)。進めると、\(t\ge0\) で \(u(t+a)=1\) なので答えは \(1/s\) のはずです。公式で計算すると</p>
+\[
+\begin{aligned}
+e^{as}\left[\frac1s-\int_0^{a}e^{-st}dt\right]
+&=e^{as}\left[\frac1s-\frac{1-e^{-as}}{s}\right]\\
+&=e^{as}\cdot\frac{e^{-as}}{s}=\frac1s
+\end{aligned}
+\]
+<p>と一致します。</p>
 
-        <section id="section3">
-            <h2>3. \(\mathcal{L}\{f(t+a)\}\) の導出 (時間進み)</h2>
-            <p>
-                同様に、\(\mathcal{L}\{f(t+a)\}\) を計算します。変数変換 \(\sigma = t+a\) を用いると、
-            </p>
-            <div class="math-block">
-                $$ \mathcal{L}\{f(t+a)\} = \int_0^\infty e^{-st} f(t+a) dt = e^{sa} \int_a^\infty e^{-s\sigma} f(\sigma)
-                d\sigma $$
-            </div>
-            <p>
-                ここで、\( \int_a^\infty e^{-s\sigma} f(\sigma) d\sigma \) は \( F(s) \) から \(t=0\) から \(t=a\)
-                までの部分を引いたものに等しくなります。
-            </p>
-            <div class="math-block" style="font-weight: bold;">
-                $$ \mathcal{L}\{f(t+a)\} = e^{sa} \left[ F(s) - \int_0^a e^{-st} f(t) dt \right] $$
-            </div>
-            <p>
-                時間進みのシフトでは、元の関数の初期部分を補正項として引く必要があることがわかります。
-            </p>
-        </section>
+<h3>\(f(t)=t\)</h3>
+<p>\(F(s)=1/s^2\) です。\(t\ge0\) で \(f(t+a)=t+a\) なので、答えは \(\dfrac{1}{s^2}+\dfrac{a}{s}\) のはずです。補正項は部分積分で</p>
+\[
+\begin{aligned}
+\int_0^{a}te^{-st}dt&=\Bigl[-\frac{te^{-st}}{s}-\frac{e^{-st}}{s^2}\Bigr]_0^{a}\\
+&=\frac{1}{s^2}-\frac{ae^{-as}}{s}-\frac{e^{-as}}{s^2}
+\end{aligned}
+\]
+<p>\(F(s)\) から引いて \(e^{as}\) を掛けると</p>
+\[
+e^{as}\left[\frac{ae^{-as}}{s}+\frac{e^{-as}}{s^2}\right]=\frac as+\frac{1}{s^2}
+\]
+<p>となり、一致します。</p>
 
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>
-                時間関数 \(f(t)\) の時間シフトに対するラプラス変換を導出しました。
-            </p>
-            <ul>
-                <li>
-                    <strong>時間遅延:</strong> \(\mathcal{L}\{f(t-a)\} = e^{-sa} F(s)\)
-                </li>
-                <li>
-                    <strong>時間進み:</strong> \(\mathcal{L}\{f(t+a)\} = e^{sa} \left[ F(s) - \int_0^a e^{-st} f(t) dt
-                    \right]\)
-                </li>
-            </ul>
-            <p>
-                これらの公式は、システムの応答解析や信号処理において非常に重要です。
-            </p>
-        </section>
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="next" href="CE1_09.html"><small>次</small>連立微分方程式とラプラス変換</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

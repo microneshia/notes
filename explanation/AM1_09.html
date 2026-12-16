@@ -1,124 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>フーリエ半区間展開 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000009">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>半区間展開 | notes</title>
+<meta name="description" content="区間 (0, L) だけで決めた関数を、偶関数または奇関数に延長して展開する。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=応用数学Ⅰ#notes">応用数学Ⅰ</a></p><h1>半区間展開</h1>
+<p class="lead">区間 \((0,L)\) だけで与えた \(f(x)=x^2\) を、偶関数として延長すると余弦級数に、奇関数として延長すると正弦級数になります。同じ関数でも延長のしかたで級数の形も収束の速さも変わることを、両方を計算して比べます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#idea">半区間展開の考え方</a></li>
+<li><a href="#integrals">先に積分を 2 つ求める</a></li>
+<li><a href="#cos">余弦級数（偶関数として延長）</a></li>
+<li><a href="#sin">正弦級数（奇関数として延長）</a></li>
+<li><a href="#compare">2 つを比べる</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>フーリエ半区間展開</h1>
+<h2 id="idea">半区間展開の考え方</h2>
+<p>\((0,L)\) で決めた関数を \((-L,0)\) にも延長して、周期 \(2L\) の関数にしてから展開します。延長のしかたは自由ですが、偶関数か奇関数にすると係数の片方が 0 になります。</p>
+<div class="box"><span class="label">余弦級数（偶関数として延長）</span>
+\[
+f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos\frac{n\pi x}{L}
+\]
+\[
+a_n=\frac2L\int_0^Lf(x)\cos\frac{n\pi x}{L}\,dx
+\]
+</div>
+<div class="box"><span class="label">正弦級数（奇関数として延長）</span>
+\[
+f(x)\sim\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{L}
+\]
+\[
+b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\,dx
+\]
+</div>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="integrals">先に積分を 2 つ求める</h2>
+<p>\(k=\dfrac{n\pi}{L}\) とおきます。端点では \(kL=n\pi\) なので \(\sin kL=0\)、\(\cos kL=(-1)^n\) です。</p>
+\[
+\begin{aligned}
+\int_0^Lx\sin kx\,dx&=\Bigl[-\frac{x\cos kx}{k}\Bigr]_0^L+\frac1k\int_0^L\cos kx\,dx\\
+&=-\frac{L(-1)^n}{k}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\int_0^Lx\cos kx\,dx&=\Bigl[\frac{x\sin kx}{k}\Bigr]_0^L+\Bigl[\frac{\cos kx}{k^2}\Bigr]_0^L\\
+&=\frac{(-1)^n-1}{k^2}
+\end{aligned}
+\]
 
-        <p>
-            この記事では、半区間 $(0, L)$ で与えられた関数 $f(x) = x^2$ を、偶関数または奇関数として区間 $(-L, L)$
-            に拡張し、それぞれのフーリエ級数（余弦級数と正弦級数）を求める方法を詳しく解説します。
-            この問題を通して、<span class="highlight">部分積分の繰り返し</span>や、<span
-                class="highlight">偶関数・奇関数の性質を利用した計算の簡略化</span>など、フーリエ級数展開における重要なテクニックを学べます。
-        </p>
+<h2 id="cos">余弦級数（偶関数として延長）</h2>
+\[
+a_0=\frac2L\int_0^Lx^2\,dx=\frac2L\cdot\frac{L^3}{3}=\frac{2L^2}{3}
+\]
+<p>\(n\ge1\) では部分積分を 1 回して、上の 1 つ目の積分を使います。</p>
+\[
+\begin{aligned}
+&\int_0^Lx^2\cos kx\,dx\\
+&\quad=\Bigl[\frac{x^2\sin kx}{k}\Bigr]_0^L-\frac2k\int_0^Lx\sin kx\,dx\\
+&\quad=0-\frac2k\cdot\left(-\frac{L(-1)^n}{k}\right)=\frac{2L(-1)^n}{k^2}
+\end{aligned}
+\]
+\[
+a_n=\frac2L\cdot\frac{2L(-1)^n}{k^2}=\frac{4(-1)^n}{k^2}=\frac{4L^2(-1)^n}{n^2\pi^2}
+\]
+<div class="box answer"><span class="label">答え（余弦級数）</span>
+\[
+x^2\sim\frac{L^2}{3}+\frac{4L^2}{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos\frac{n\pi x}{L}
+\]
+<p class="small muted" style="margin:4px 0 0">（\(0&lt;x&lt;L\)）</p>
+</div>
+<p>\(L=\pi\) とすると、「<a href="AM1_07.html">フーリエ級数（周期 2π）</a>」の問題 3 とまったく同じ式になります。\((-\pi,\pi)\) の \(x^2\) はもともと偶関数なので、当然の結果です。</p>
+<div class="plot" id="pc"></div>
 
-        <section id="section1">
-            <h2>1. 問題の確認と基本事項</h2>
-            <p>半区間 $(0, L)$ で定義された関数 $f(x) = x^2$ を、偶関数または奇関数として拡張し、フーリエ級数を求めます。</p>
-            <ul>
-                <li><strong>フーリエ余弦級数</strong>: 関数を<span class="important">偶関数</span>として拡張します。\(b_n = 0\)
-                    となり、コサイン項のみの級数になります。</li>
-                <li><strong>フーリエ正弦級数</strong>: 関数を<span class="important">奇関数</span>として拡張します。\(a_0 = 0, a_n = 0\)
-                    となり、サイン項のみの級数になります。</li>
-            </ul>
-        </section>
+<h2 id="sin">正弦級数（奇関数として延長）</h2>
+<p>部分積分を 1 回して、上の 2 つ目の積分を使います。</p>
+\[
+\begin{aligned}
+&\int_0^Lx^2\sin kx\,dx\\
+&\quad=\Bigl[-\frac{x^2\cos kx}{k}\Bigr]_0^L+\frac2k\int_0^Lx\cos kx\,dx\\
+&\quad=-\frac{L^2(-1)^n}{k}+\frac{2\bigl((-1)^n-1\bigr)}{k^3}
+\end{aligned}
+\]
+<p>\(\dfrac2L\) を掛けて \(k=n\pi/L\) を戻します。</p>
+\[
+b_n=\frac{2L^2(-1)^{n+1}}{n\pi}+\frac{4L^2\bigl((-1)^n-1\bigr)}{n^3\pi^3}
+\]
+<p>\(n\) の偶奇で分けると形がすっきりします。</p>
+<ul>
+<li>\(n\) が偶数：\(b_n=-\dfrac{2L^2}{n\pi}\)</li>
+<li>\(n\) が奇数：\(b_n=\dfrac{2L^2}{n\pi}-\dfrac{8L^2}{n^3\pi^3}\)</li>
+</ul>
+<div class="box answer"><span class="label">答え（正弦級数）</span>
+\[
+x^2\sim\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{L}
+\]
+\[
+b_n=\frac{2L^2(-1)^{n+1}}{n\pi}+\frac{4L^2\bigl((-1)^n-1\bigr)}{n^3\pi^3}
+\]
+<p class="small muted" style="margin:4px 0 0">（\(0&lt;x&lt;L\)）</p>
+</div>
+<div class="plot" id="ps"></div>
 
-        <section id="section2">
-            <h2>2. フーリエ余弦級数（偶関数拡張）</h2>
-            <p>
-                関数を偶関数 $F_e(x) = x^2, (-L &lt; x &lt; L)$ として拡張します。\(b_n=0\) となるため、\(a_0\) と \(a_n\) を計算します。 </p>
-                    <div class="math-block">
-                        $$ a_0 = \frac{2}{L} \int_{0}^{L} x^2 \,dx = \frac{2L^2}{3} $$
-                        $$ a_n = \frac{2}{L} \int_{0}^{L} x^2 \cos\left(\frac{n\pi x}{L}\right) \,dx =
-                        \frac{4L^2}{n^2\pi^2}(-1)^n $$
-                    </div>
-                    <p>したがって、フーリエ余弦級数は以下のようになります。</p>
-                    <div class="math-block">
-                        $$ f(x) \sim \frac{L^2}{3} + \frac{4L^2}{\pi^2} \sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}
-                        \cos\left(\frac{n\pi x}{L}\right) $$
-                    </div>
-        </section>
+<h2 id="compare">2 つを比べる</h2>
+<table class="t">
+<tr><th></th><th>余弦級数</th><th>正弦級数</th></tr>
+<tr><td>延長した関数</td><td>途切れない（\(x=\pm L\) で両側とも \(L^2\)）</td><td>\(x=\pm L\) で \(L^2\) と \(-L^2\) の間を跳ぶ</td></tr>
+<tr><td>係数の大きさ</td><td>\(1/n^2\) で小さくなる</td><td>\(1/n\) でしか小さくならない</td></tr>
+<tr><td>\(x=L\) での値</td><td>\(L^2\)（正しい値）</td><td>跳びの平均 \(0\)</td></tr>
+</table>
+<p>どちらも \(0&lt;x&lt;L\) では \(x^2\) を表しますが、正弦級数は端で跳びがあるため収束が遅く、ギブス現象も現れます。グラフで同じ項数どうしを比べると違いがよくわかります。</p>
 
-        <section id="section3">
-            <h2>3. フーリエ正弦級数（奇関数拡張）</h2>
-            <p>
-                関数を奇関数 $F_o(x)\) に拡張します。\(a_0=0, a_n=0\) となるため、\(b_n\) のみを計算します。
-            </p>
-            <div class="math-block">
-                $$ b_n = \frac{2}{L} \int_{0}^{L} x^2 \sin\left(\frac{n\pi x}{L}\right) \,dx =
-                \frac{2L^2}{n\pi}(-1)^{n+1} + \frac{4L^2}{n^3\pi^3}((-1)^n - 1) $$
-            </div>
-            <p>
-                この係数は、$n$ が偶数か奇数かで形が簡単になります。
-            </p>
-            <ul>
-                <li><strong>\(n\) が偶数の場合:</strong> \( b_n = -\frac{2L^2}{n\pi} \)</li>
-                <li><strong>\(n\) が奇数の場合:</strong> \( b_n = \frac{2L^2}{n\pi} - \frac{8L^2}{n^3\pi^3} \)</li>
-            </ul>
-            <p>したがって、フーリエ正弦級数は以下のようになります。</p>
-            <div class="math-block">
-                $$ f(x) \sim \sum_{n=1}^{\infty} \left\{ \frac{2L^2}{n\pi}(-1)^{n+1} + \frac{4L^2}{n^3\pi^3}((-1)^n - 1)
-                \right\} \sin\left(\frac{n\pi x}{L}\right) $$
-            </div>
-        </section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var PI = Math.PI, tk = [-3, -2, -1, 0, 1, 2, 3].map(function (v) { return { v: v, label: v === 0 ? "0" : (v < 0 ? "−" : "") + (Math.abs(v) === 1 ? "" : Math.abs(v)) + "L" }; });
+  fourierPlot(document.getElementById("pc"), {
+    f: function (x) { return x * x; }, period: 2, from: -1, a0: 2 / 3,
+    a: function (n) { return 4 * (n % 2 ? -1 : 1) / (n * n * PI * PI); },
+    xmin: -3, xmax: 3, xTicks: tk, yRange: [-0.25, 1.25], yTicks: [{ v: 1, label: "L²" }], start: 3, max: 30 });
+  fourierPlot(document.getElementById("ps"), {
+    f: function (x) { return x * Math.abs(x); }, period: 2, from: -1, a0: 0,
+    b: function (n) { return n % 2 ? 2 / (n * PI) - 8 / (n * n * n * PI * PI * PI) : -2 / (n * PI); },
+    xmin: -3, xmax: 3, xTicks: tk, yRange: [-1.4, 1.4], yTicks: [{ v: 1, label: "L²" }, { v: -1, label: "−L²" }], start: 3, max: 30 });
+});
+</script>
 
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>本記事では、関数 $f(x) = x^2$
-                の半区間展開について、フーリエ余弦級数とフーリエ正弦級数を導出しました。この計算プロセスを通じて、フーリエ級数展開における基本的な考え方と計算テクニックの重要性を確認できました。</p>
-        </section>
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="AM1_08.html"><small>前</small>任意の周期のフーリエ級数</a><a class="next" href="AM1_10.html"><small>次</small>複素フーリエ級数</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

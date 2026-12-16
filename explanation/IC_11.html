@@ -1,309 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>情報通信工学 演習問題11 サンプリングと量子化 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000019">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- このページ固有のスタイル -->
-    <style>
-        .problem-box {
-            background-color: #eef3f7;
-            border-left: 5px solid #007bff;
-            padding: 15px 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-
-        .problem-box p {
-            margin-bottom: 5px;
-        }
-
-        .problem-box p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>サンプリングと量子化 | notes</title>
+<meta name="description" content="サンプリング定理、エイリアシング、量子化雑音と SN 比。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=情報通信工学#notes">情報通信工学</a></p><h1>サンプリングと量子化</h1>
+<p class="lead">アナログ信号をデジタルにするときの 2 つの段階、サンプリング（時間を区切る）と量子化（値を区切る）の演習です。ナイキストレートと折り返し（エイリアシング）、量子化雑音と SN 比を計算し、よく使う「1 ビットで 6 dB」の式も導きます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#q1-1">問 1 (1)：ナイキストレート</a></li>
+<li><a href="#q1-2">問 1 (2)：200 Hz でサンプリングすると</a></li>
+<li><a href="#q2">問 2：3 ビットで量子化する</a></li>
+<li><a href="#formula">SN 比の式 6.02n + 1.76</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>情報通信工学 演習問題11 サンプリングと量子化</h1>
+<h2 id="q1-1">問 1 (1)：ナイキストレート</h2>
+<div class="box problem"><span class="label">問題</span>
+\[
+x_a(t)=3\cos(50\pi t)+10\sin(300\pi t)-\cos(100\pi t)
+\]
+のナイキストレートを求めよ。</div>
+<p>\(\omega=2\pi f\) より、各項の周波数は次のとおりです。</p>
+<table class="t">
+<tr><th>項</th><th>\(\omega\)</th><th>\(f\)</th></tr>
+<tr><td>\(3\cos(50\pi t)\)</td><td>\(50\pi\)</td><td>25 Hz</td></tr>
+<tr><td>\(10\sin(300\pi t)\)</td><td>\(300\pi\)</td><td>150 Hz</td></tr>
+<tr><td>\(-\cos(100\pi t)\)</td><td>\(100\pi\)</td><td>50 Hz</td></tr>
+</table>
+<p>ナイキストレートは、信号に含まれる最高周波数の 2 倍です。</p>
+<div class="box answer"><span class="label">答え</span>\(2\times150=300\) Hz</div>
+<p class="note">サンプリング周波数はこれより<b>高く</b>する必要があります。ちょうど 300 Hz だと、150 Hz の \(\sin\) は毎回 \(\sin(n\pi)=0\) の点で取ることになり、成分がまるごと消えてしまいます。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q1-2">問 1 (2)：200 Hz でサンプリングすると</h2>
+<div class="box problem"><span class="label">問題</span>\(x_a(t)\) を 200 Hz でサンプリングし、アナログ信号 \(\hat x_a(t)\) に戻した。\(\hat x_a(t)\) に含まれる周波数成分を答えよ。</div>
+<p>サンプリング周波数 \(f_s=200\) Hz で正しく戻せるのは、\(f_s/2=100\) Hz までです。</p>
+<ul>
+<li>25 Hz、50 Hz：100 Hz 以下なので、そのまま戻る。</li>
+<li>150 Hz：100 Hz を超えるので、\(|150-200|=50\) Hz に折り返して現れる。</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 400 130" style="max-width:480px" role="img" aria-label="周波数軸。25 Hz と 50 Hz はそのまま、150 Hz の成分は 100 Hz を境に折り返して 50 Hz に重なる">
+<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="f"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--warn)"/></marker></defs>
+<path class="w" d="M20 95H388" marker-end="url(#ax)"/>
+<path d="M190 20V100" stroke="var(--mut)" stroke-dasharray="4 4" fill="none"/>
+<g class="a"><path d="M65 95V60M110 95V80M290 95V30"/></g>
+<path d="M286 38Q200 0 116 76" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#aa)"/>
+<text class="m" x="56" y="114">25</text><text class="m" x="101" y="114">50</text><text class="m" x="179" y="114">100</text><text class="m" x="279" y="114">150</text><text class="m" x="356" y="114">Hz</text>
+<text class="m" x="196" y="18">f<tspan font-size="9" dy="3">s</tspan><tspan dy="-3">/2</tspan></text>
+</svg>
+<figcaption>\(f_s/2\) を超えた成分は、\(f_s/2\) を軸に折り返して低い周波数に重なる</figcaption>
+</figure>
+<p>符号まで確かめます。\(t=n/200\) で取った値は</p>
+\[
+\begin{aligned}
+\sin\Bigl(300\pi\cdot\frac{n}{200}\Bigr)&=\sin\Bigl(2\pi n-\frac{\pi n}{2}\Bigr)\\
+&=-\sin\Bigl(\frac{\pi n}{2}\Bigr)\\
+&=-\sin\Bigl(100\pi\cdot\frac{n}{200}\Bigr)
+\end{aligned}
+\]
+<p>なので、150 Hz の \(\sin\) は、符号の反転した 50 Hz の \(\sin\) とサンプル値が区別できません。戻した信号は</p>
+<div class="box answer"><span class="label">答え</span>
+\[
+\hat x_a(t)=3\cos(50\pi t)-\cos(100\pi t)-10\sin(100\pi t)
+\]
+含まれる周波数は 25 Hz と 50 Hz の 2 つ。</div>
+<p>50 Hz の成分は、もとの \(-\cos(100\pi t)\) と折り返してきた \(-10\sin(100\pi t)\) が重なったもので、振幅は \(\sqrt{1^2+10^2}\approx10.0\) です。もとの 150 Hz の成分が、まるで 50 Hz の大きな成分のように見えてしまいます。これを防ぐため、サンプリングの前にローパスフィルタで \(f_s/2\) 以上を取り除いておきます。</p>
 
-        <p>
-            この記事では、情報通信工学の根幹をなす「アナログ信号のデジタル化」に関する演習問題を取り上げます。具体的には、アナログ信号を正しく復元するための<span
-                class="highlight">サンプリング定理</span>と、その過程で起こりうる<span
-                class="highlight">エイリアシング（折り返し雑音）</span>の問題、そして信号の振幅を離散的な値に変換する<span
-                class="highlight">量子化</span>と、それに伴う<span class="highlight">信号対雑音比（SNR）</span>の計算について、詳細な手順と数式を用いて解説します。
-        </p>
+<h2 id="q2">問 2：3 ビットで量子化する</h2>
+<div class="box problem"><span class="label">問題</span>\(v(t)=2\cos(50\pi t)\) [V] を 3 ビットで量子化する。(1) 量子化ステップ \(\Delta\)、(2) 量子化雑音電力 \(P_Q\)、(3) 信号電力 \(P_S\)、(4) SN 比 [dB]、(5) SN 比 100 dB に必要なビット数を求めよ。</div>
 
-        <section id="q1">
-            <h2>問1. アナログ信号のサンプリング</h2>
-            <div class="problem-box">
-                <p><strong>問題1:</strong> 次のアナログ信号 \(x_a(t)\) に関して、以下の問に答えよ。</p>
-                <div class="math-block">
-                    $$ x_a(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t) $$
-                </div>
-            </div>
+<h3>(1) 量子化ステップ</h3>
+<p>信号は \(-2\) V から \(+2\) V まで、幅 4 V を動きます。3 ビットなら \(2^3=8\) 段階に分けるので</p>
+<div class="box answer"><span class="label">答え</span>\(\Delta=\dfrac{4}{8}=0.5\) V</div>
 
+<h3>(2) 量子化雑音電力</h3>
+<p>量子化の誤差は \(-\Delta/2\) から \(\Delta/2\) まで一様に散らばると考えます。その二乗の平均は</p>
+\[
+P_Q=\frac1\Delta\int_{-\Delta/2}^{\Delta/2}e^2\,de=\frac{\Delta^2}{12}
+\]
+<div class="box answer"><span class="label">答え</span>\(P_Q=\dfrac{0.5^2}{12}=\dfrac{1}{48}\approx0.0208\) V²</div>
 
-            <h3>(1) ナイキストレートの算出</h3>
-            <div class="problem-box">
-                <p><strong>問題1-(1):</strong> 信号 \(x_a(t)\) のナイキストレートはいくらか答えよ。(ヒント:まずはそれぞれの三角関数の周波数を\(\omega = 2\pi
-                    f\)から求めてみる)
-                </p>
-            </div>
-            <p>
-                ナイキストレートとは、元の信号に含まれる情報を失うことなくサンプリングできる<span
-                    class="important">最小のサンプリング周波数</span>のことです。これはサンプリング定理に基づいており、「信号に含まれる最大周波数の2倍」として定義されます。
-            </p>
-            <h4>ステップ1: 各三角関数の周波数を求める</h4>
-            <p>
-                まず、信号 \(x_a(t)\) を構成する3つの三角関数の周波数を求めます。角周波数 \(\omega\) と周波数 \(f\) の関係式 \(\omega = 2\pi f\) を用います。
-            </p>
-            <ul>
-                <li>\(3\cos(50\pi t)\) の項: \(\omega_1 = 50\pi\) <br> よって \(f_1 = \frac{\omega_1}{2\pi} = \frac{50\pi}{2\pi} =
-                    25 \,
-                    \text{Hz}\)</li>
-                <li>\(10\sin(300\pi t)\) の項: \(\omega_2 = 300\pi\) <br> よって \(f_2 = \frac{\omega_2}{2\pi} =
-                    \frac{300\pi}{2\pi} = 150 \, \text{Hz}\)</li>
-                <li>\(\cos(100\pi t)\) の項: \(\omega_3 = 100\pi\) <br> よって \(f_3 = \frac{\omega_3}{2\pi} =
-                    \frac{100\pi}{2\pi} = 50 \, \text{Hz}\)</li>
-            </ul>
+<h3>(3) 信号電力</h3>
+<p>振幅 \(A\) の正弦波の平均電力は、\(\cos^2\) の平均が \(\frac12\) なので \(A^2/2\) です。</p>
+<div class="box answer"><span class="label">答え</span>\(P_S=\dfrac{2^2}{2}=2\) V²</div>
 
-            <h4>ステップ2: 信号の最大周波数を特定する</h4>
-            <p>
-                信号 \(x_a(t)\) に含まれる周波数のうち、最も高いもの \(f_{\text{max}}\) は \(150 \, \text{Hz}\) です。
-            </p>
+<h3>(4) SN 比</h3>
+\[
+\frac{P_S}{P_Q}=2\times48=96,\qquad10\log_{10}96\approx19.82
+\]
+<div class="box answer"><span class="label">答え</span>約 19.8 dB</div>
 
-            <h4>ステップ3: ナイキストレートを計算する</h4>
-            <p>
-                ナイキストレート \(f_s^{\text{Nyquist}}\) は \(f_{\text{max}}\) の2倍なので、
-            </p>
-            <div class="math-block">
-                $$ f_s^{\text{Nyquist}} = 2 \times f_{\text{max}} = 2 \times 150 \, \text{Hz} = 300 \, \text{Hz} $$
-            </div>
-            <p>
-                <strong>解答:</strong> 信号 \(x_a(t)\) のナイキストレートは <span class="highlight">300 Hz</span> です。
-            </p>
+<h3>(5) 100 dB に必要なビット数</h3>
+<p>次の節で導く \(\mathrm{SNR}\approx6.02n+1.76\) [dB] を使います。</p>
+\[
+6.02n+1.76\ge100\quad\text{より}\quad n\ge\frac{98.24}{6.02}\approx16.3
+\]
+<div class="box answer"><span class="label">答え</span>17 ビット以上（16 ビットでは 98.1 dB、17 ビットで 104.1 dB）</div>
 
+<h2 id="formula">SN 比の式 6.02n + 1.76</h2>
+<p>振幅 \(A\) の正弦波を、\(-A\)〜\(A\) を目いっぱい使って \(n\) ビットで量子化する場合を考えます。</p>
+\[
+\Delta=\frac{2A}{2^n},\qquad P_Q=\frac{\Delta^2}{12}=\frac{A^2}{3\cdot4^n},\qquad P_S=\frac{A^2}{2}
+\]
+\[
+\frac{P_S}{P_Q}=\frac32\cdot4^n
+\]
+<p>デシベルにすると</p>
+\[
+\begin{aligned}
+10\log_{10}\frac{P_S}{P_Q}&=10\log_{10}1.5+n\cdot20\log_{10}2\\
+&\approx1.76+6.02n
+\end{aligned}
+\]
+<p>1 ビット増やすごとに雑音が \(1/4\) になり、SN 比が約 6 dB 上がります。問 2 では \(n=3\) で \(1.76+18.06=19.82\) dB となり、(4) の答えと一致します。</p>
 
-            <h3>(2) サンプリングと復元後の周波数成分</h3>
-            <div class="problem-box">
-                <p><strong>問題1-(2):</strong> 信号 \(x_a(t)\) を 200 Hz でサンプリングし、再びアナログ信号 \(\hat{x}_a(t)\)
-                    に復元した。このとき、\(\hat{x}_a(t)\)
-                    に含まれる周波数成分を答えよ。(ヒント:式に含まれる3つの三角関数を周波数領域でグラフ化してみる。\(f_s/2\)も図に追加して、折り返される信号があるかを考えてみる。)</p>
-            </div>
-            <p>
-                信号 \(x_a(t)\) をサンプリング周波数 \(f_s = 200 \, \text{Hz}\) でサンプリングし、アナログ信号に復元したときの周波数成分を考えます。
-            </p>
-            <h4>ステップ1: ナイキスト周波数を計算する</h4>
-            <p>
-                サンプリング定理によれば、正しく信号を復元できる周波数の上限はナイキスト周波数 \(f_N = f_s / 2\) です。
-            </p>
-            <div class="math-block">
-                $$ f_N = \frac{f_s}{2} = \frac{200 \, \text{Hz}}{2} = 100 \, \text{Hz} $$
-            </div>
-
-            <h4>ステップ2: 各周波数成分とナイキスト周波数を比較する</h4>
-            <p>
-                元の信号の各周波数成分が、このナイキスト周波数 \(100 \, \text{Hz}\) 以下であるかを確認します。
-            </p>
-            <ul>
-                <li>\(f_1 = 25 \, \text{Hz}\): \(25 \le 100\) なので、エイリアシングは発生しません。</li>
-                <li>\(f_3 = 50 \, \text{Hz}\): \(50 \le 100\) なので、エイリアシングは発生しません。</li>
-                <li>\(f_2 = 150 \, \text{Hz}\): \(150 &gt; 100\) なので、<span class="important">エイリアシングが発生します。</span></li>
-            </ul>
-
-            <h4>ステップ3: エイリアシングによる周波数の折り返しを計算する</h4>
-            <p>
-                ナイキスト周波数を超えた周波数成分は、低い周波数に「折り返され」て現れます。この折り返し後の周波数 \(f_{\text{alias}}\) は、元の周波数 \(f_{\text{original}}\)
-                を用いて次のように計算できます。
-            </p>
-            <div class="math-block">
-                $$ f_{\text{alias}} = |f_{\text{original}} - k \cdot f_s| \quad (\text{kは整数}) $$
-            </div>
-            <p>
-                ここでは、\(f_{\text{alias}} = |150 - 200| = 50 \, \text{Hz}\) となります。
-            </p>
-            <p>
-                つまり、<span class="highlight">150Hzの信号成分は、復元後に50Hzの信号として現れてしまいます。</span>
-            </p>
-
-            <h4>ステップ4: 復元後の周波数成分をまとめる</h4>
-            <p>以上の結果から、復元されたアナログ信号 \(\hat{x}_a(t)\) に含まれる周波数成分は、</p>
-            <ul>
-                <li>元の \(25 \, \text{Hz}\) の成分</li>
-                <li>元の \(50 \, \text{Hz}\) の成分</li>
-                <li>\(150 \, \text{Hz}\) から折り返された \(50 \, \text{Hz}\) の成分</li>
-            </ul>
-            <p>
-                これらをまとめると、復元後の信号に含まれる周波数成分は <span class="highlight">25 Hz</span> と <span class="highlight">50 Hz</span>
-                の2つになります。
-            </p>
-
-        </section>
-
-        <section id="q2">
-            <h2>問2. 量子化と信号対雑音比 (SNR)</h2>
-            <div class="problem-box">
-                <p><strong>問題2:</strong> 次の信号を3ビットで量子化するとき、以下の問いに答えよ。</p>
-                <div class="math-block">$$ v(t) = 2\cos(50\pi t) \, \text{[V]} $$</div>
-            </div>
-
-            <h3>(1) 量子化ステップ \(\Delta\)</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(1):</strong> 量子化ステップ \(\Delta\) [V] を求めよ。</p>
-            </div>
-            <p>
-                信号の最大振幅は \(V_{\text{max}} = 2 \, \text{V}\) です。したがって、信号のダイナミックレンジは \(-2\text{V}\) から \(+2\text{V}\) までの
-                \(2V_{\text{max}} = 4 \, \text{V}\) となります。<br>
-                量子化ビット数が \(n=3\) ビットなので、量子化レベル数 \(L\) は、
-            </p>
-            <div class="math-block">
-                $$ L = 2^n = 2^3 = 8 $$
-            </div>
-            <p>
-                量子化ステップ \(\Delta\) は、ダイナミックレンジをレベル数で割ることで求められます。
-            </p>
-            <div class="math-block">
-                $$ \Delta = \frac{2V_{\text{max}}}{L} = \frac{4 \, \text{V}}{8} = 0.5 \, \text{V} $$
-            </div>
-            <p><strong>解答:</strong> <span class="highlight">0.5 V</span></p>
-
-            <h3>(2) 量子化雑音電力 \(P_Q\)</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(2):</strong> 量子化雑音電力 \(P_Q\) [V<sup>2</sup>] を求めよ。</p>
-            </div>
-            <p>
-                量子化雑音電力 \(P_Q\) は、量子化ステップ \(\Delta\) を用いて次の公式で与えられます。
-            </p>
-            <div class="math-block">
-                $$ P_Q = \frac{\Delta^2}{12} $$
-            </div>
-            <p>値を代入すると、</p>
-            <div class="math-block">
-                $$ P_Q = \frac{(0.5)^2}{12} = \frac{0.25}{12} = \frac{1/4}{12} = \frac{1}{48} \, \text{V}^2 $$
-            </div>
-            <p><strong>解答:</strong> <span class="highlight">1/48 V<sup>2</sup></span> (約 0.0208 V<sup>2</sup>)</p>
-
-            <h3>(3) 信号の平均電力 \(P_S\)</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(3):</strong> 信号 \(v(t)\) の平均電力 \(P_S\) [V<sup>2</sup>] を求めよ。</p>
-            </div>
-            <p>
-                振幅 \(A\) の正弦波信号 \(A\cos(\omega t)\) の平均電力 \(P_S\) は、次の公式で与えられます。
-            </p>
-            <div class="math-block">
-                $$ P_S = \frac{A^2}{2} $$
-            </div>
-            <p>信号 \(v(t)\) の振幅は \(A=2\) なので、</p>
-            <div class="math-block">
-                $$ P_S = \frac{2^2}{2} = \frac{4}{2} = 2 \, \text{V}^2 $$
-            </div>
-            <p><strong>解答:</strong> <span class="highlight">2 V<sup>2</sup></span></p>
-
-            <h3>(4) SNR (信号対雑音電力比) [dB]</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(4):</strong> SNR (信号対雑音電力比) は何 dB かを求めよ。</p>
-            </div>
-            <p>
-                まず、SNRを計算します。
-            </p>
-            <div class="math-block">
-                $$ \text{SNR} = \frac{P_S}{P_Q} = \frac{2}{1/48} = 2 \times 48 = 96 $$
-            </div>
-            <p>
-                次に、この値をデシベル (dB) に変換します。
-            </p>
-            <div class="math-block">
-                $$ \text{SNR}_{\text{dB}} = 10 \log_{10}(\text{SNR}) = 10 \log_{10}(96) $$
-            </div>
-            <p>
-                \(\log_{10}(96) \approx 1.982\) なので、
-            </p>
-            <div class="math-block">
-                $$ \text{SNR}_{\text{dB}} \approx 10 \times 1.982 = 19.82 \, \text{dB} $$
-            </div>
-            <p><strong>解答:</strong> <span class="highlight">約 19.82 dB</span></p>
-
-            <h3>(5) 100 dBのSNRを得るためのビット数</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(5):</strong> 100 dB の SNR を得たい場合、何ビット以上でA/D変換すればいいのかを答えよ。</p>
-            </div>
-            <p>
-                \(n\) ビットで量子化した場合のSNR（dB値）は、次の近似式で表されます。
-            </p>
-            <div class="math-block">
-                $$ \text{SNR}_{\text{dB}} \approx 6.02n + 1.76 $$
-            </div>
-            <p>
-                このSNRが100 dB以上になる条件を考えます。
-            </p>
-            <div class="math-block">
-                $$ 6.02n + 1.76 \ge 100 $$
-                $$ 6.02n \ge 98.24 $$
-                $$ n \ge \frac{98.24}{6.02} \approx 16.319 $$
-            </div>
-            <p>
-                ビット数 \(n\) は整数であるため、この条件を満たす最小の整数は <span class="important">17</span> です。
-            </p>
-            <p><strong>解答:</strong> <span class="highlight">17ビット以上</span></p>
-        </section>
-
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>
-                本演習では、アナログ信号をデジタル化する際の2つの重要なプロセス、サンプリングと量子化について学びました。正しく信号を扱うためには、サンプリング周波数が元の信号の最大周波数の2倍以上必要であること（サンプリング定理）、そして量子化ビット数がシステムの信号品質（SNR）を直接決定づけることを理解することが不可欠です。
-            </p>
-        </section>
-
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="IC_10.html"><small>前</small>変調とスペクトル（演習 10）</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

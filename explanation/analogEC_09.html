@@ -1,153 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>CR移相形発振回路はなぜ3段必要か？ - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000014">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- このページ固有のスタイル -->
-    <style>
-        .summary-box {
-            background-color: #fffbe6;
-            padding: 20px;
-            border: 1px solid #ffe58f;
-            border-left: 5px solid #ffc107;
-            border-radius: 5px;
-            margin: 25px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CR 移相形発振回路はなぜ 3 段か | notes</title>
+<meta name="description" content="CR 1 段で回せる位相は 90° 未満。180° 回すのに必要な段数と発振条件。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=アナログ電子回路#notes">アナログ電子回路</a></p><h1>CR 移相形発振回路はなぜ 3 段か</h1>
+<p class="lead">CR 移相形発振回路では、反転増幅器の 180° に加えて、CR 回路でもう 180° 位相を回す必要があります。CR を 1 段・2 段・3 段とつないだときの伝達関数を連鎖行列で求め、なぜ 3 段からでないと発振できないのか、そのとき増幅器に何倍の利得が必要かを導きます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#cond">発振の条件</a></li>
+<li><a href="#ladder">CR を n 段つないだ伝達関数</a></li>
+<li><a href="#stages">1 段・2 段・3 段</a></li>
+<li><a href="#gain">必要な利得と実際の回路</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>CR移相形発振回路はなぜ3段必要か？</h1>
+<h2 id="cond">発振の条件</h2>
+<p>増幅器の利得を \(A\)、帰還回路の伝達関数を \(\beta\) とすると、一周してきた信号が元の信号と同じ形で戻れば発振が続きます（バルクハウゼンの条件）。</p>
+<ul>
+<li>振幅条件：\(|A\beta|\ge1\)</li>
+<li>位相条件：\(A\beta\) の位相が \(360^\circ\) の整数倍</li>
+</ul>
+<p>反転増幅器は位相を \(180^\circ\) 回すので、帰還回路 \(\beta\) でもう \(180^\circ\) 回す、つまり \(\beta\) が<b>負の実数</b>になる周波数が必要です。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="ladder">CR を n 段つないだ伝達関数</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 120" style="max-width:440px" role="img" aria-label="CR 3 段のはしご形回路：直列に C、並列に R を 3 回くり返す">
+<path class="w" d="M23 30H60M68 30H110M110 30V50M110 80V100M130 30H160M168 30H210M210 30V50M210 80V100M230 30H260M268 30H310M310 30V50M310 80V100M110 30H130M210 30H230M23 100H337M310 30H337"/>
+<path class="w" d="M60 18V42M68 18V42M160 18V42M168 18V42M260 18V42M268 18V42"/>
+<rect class="w" x="103" y="50" width="14" height="30"/><rect class="w" x="203" y="50" width="14" height="30"/><rect class="w" x="303" y="50" width="14" height="30"/>
+<circle class="w" cx="20" cy="30" r="3"/><circle class="w" cx="20" cy="100" r="3"/><circle class="w" cx="340" cy="30" r="3"/><circle class="w" cx="340" cy="100" r="3"/>
+<g class="m"><text x="58" y="13">C</text><text x="158" y="13">C</text><text x="258" y="13">C</text><text x="122" y="70">R</text><text x="222" y="70">R</text><text x="322" y="70">R</text>
+<text x="4" y="70">入力</text><text x="326" y="122">出力</text></g>
+</svg>
+<figcaption>直列の C と並列の R を 1 段として、n 段つなぐ</figcaption>
+</figure>
+<p>1 段の連鎖行列（F 行列）は、直列インピーダンス \(Z=\frac{1}{j\omega C}\) と並列アドミタンス \(Y=\frac1R\) の積です。</p>
+\[
+\begin{pmatrix}1&Z\\0&1\end{pmatrix}\begin{pmatrix}1&0\\Y&1\end{pmatrix}=\begin{pmatrix}1+ZY&Z\\Y&1\end{pmatrix}
+\]
+<p>出力を開放したとき、\(1/\beta\) は n 段分の積の左上の成分です。\(u=ZY=\dfrac{1}{j\omega CR}\) とおいて掛けていくと</p>
+\[
+\begin{aligned}
+\text{1 段}:&\ 1+u\\
+\text{2 段}:&\ 1+3u+u^2\\
+\text{3 段}:&\ 1+6u+5u^2+u^3
+\end{aligned}
+\]
+<p>\(x=\omega CR\) とすると \(u=-\dfrac{j}{x}\)、\(u^2=-\dfrac{1}{x^2}\)、\(u^3=\dfrac{j}{x^3}\) です。</p>
 
-        <p>
-            CR移相形発振回路が持続的に発振するために、なぜCRフィルタが3段以上必要になるのかを、数式を用いて基礎から詳しく解説します。
-        </p>
+<h2 id="stages">1 段・2 段・3 段</h2>
+<p>\(\beta\) が負の実数になるには、\(1/\beta\) の虚部が 0 で、実部が負になる必要があります。</p>
+<h3>1 段</h3>
+\[
+\frac1\beta=1-\frac{j}{x}
+\]
+<p>虚部 \(-1/x\) は有限の \(x\) で 0 になりません。位相は 0° から 90° の間だけで、180° には届きません。</p>
+<h3>2 段</h3>
+\[
+\frac1\beta=\Bigl(1-\frac{1}{x^2}\Bigr)-j\frac{3}{x}
+\]
+<p>虚部 \(-3/x\) はやはり 0 になりません。位相は \(x\to0\) で 180° に近づきますが、そのとき \(|\beta|\to0\) なので信号が戻ってきません。180° をちょうど達成する周波数はありません。1 段で 90° 回せても、2 段目が 1 段目の負荷になるため、単純に 90°×2 にはならないのです。</p>
+<h3>3 段</h3>
+\[
+\frac1\beta=\Bigl(1-\frac{5}{x^2}\Bigr)-j\Bigl(\frac{6}{x}-\frac{1}{x^3}\Bigr)
+\]
+<p>虚部が 0 になるのは</p>
+\[
+\frac6x=\frac{1}{x^3}\quad\text{より}\quad x^2=\frac16,\qquad\omega_0=\frac{1}{\sqrt6\,CR}
+\]
+<p>このとき実部は \(1-5\cdot6=-29\) で負です。</p>
+<div class="box answer"><span class="label">答え</span>
+3 段で初めて \(\beta\) が負の実数になる周波数がある。
+\[
+\omega_0=\frac{1}{\sqrt6\,CR},\qquad\beta(\omega_0)=-\frac{1}{29}
+\]
+</div>
+<p>下のグラフは \(\beta\) の位相の進み（度）です。1 段は 90°、2 段は 180° に下から近づくだけですが、3 段は 270° まであり、\(\omega CR=1/\sqrt6\approx0.41\) で 180° を通ります。</p>
+<div class="plot" id="pph"></div>
 
-        <section id="s1">
-            <h2>1. 発振の基本条件（バルクハウゼンの条件）</h2>
-            <p>発振回路が安定して持続的な信号を生成するためには、以下の2つの「バルクハウゼンの条件」を同時に満たす必要があります。</p>
-            <div class="highlight">
-                <p><strong>1. 振幅条件:</strong> ループゲインの大きさ（絶対値）が1以上であること。<br>
-                <div class="math-block">$$ |A\beta| \ge 1 $$</div>
-                </p>
-                <p><strong>2. 位相条件:</strong> ループ全体の位相シフトが $360^{\circ}$ (または $0^{\circ}$) の整数倍であること。<br>
-                <div class="math-block">$$ \text{Phase}(A\beta) = 2\pi n \quad (n = 0, 1, 2, \dots) $$</div>
-                </p>
-            </div>
-            <p>これは、「回路を一周して戻ってきた信号が、元の信号と全く同じ形で強め合う」ことを意味します。</p>
-        </section>
+<h2 id="gain">必要な利得と実際の回路</h2>
+<p>\(\omega_0\) で帰還回路は信号を \(1/29\) に弱めるので、振幅条件 \(|A\beta|\ge1\) から、増幅器の利得は <b>29 倍以上</b> 必要です。</p>
+<p>実際の回路では、部品のばらつきがあっても確実に発振が始まるように、利得を 29 より少し大きくします。すると一周するたびに振幅が大きくなりますが、出力が電源電圧に近づくと増幅器が飽和して実効的な利得が下がり、ループ利得がちょうど 1 になるところで振幅が落ち着きます。増幅器の非線形性が振幅を決めているわけです（飽和で波形が少しひずむので、ダイオードなどで利得を自動的に下げる工夫をすることもあります）。</p>
 
-        <section id="s2">
-            <h2>2. CR移相形発振回路の構成と目標</h2>
-            <p>この発振回路は、常に<span class="important">180°の位相をシフトさせる「反転増幅部(A)」</span>と、<span
-                    class="important">残りの180°を達成するための「CRフィルタ帰還部(β)」</span>で構成されます。</p>
-            <p class="highlight">
-                ここでの核心的な問いは、「CRフィルタだけで $180^{\circ}$ の位相シフトは可能なのか？」という点です。これをCRフィルタの段数ごとに見ていきましょう。
-            </p>
-        </section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 1/β の多項式（u = −j/x）を複素数で計算し、β の位相の進みを度で返す
+  function phase(n) {
+    return function (lx) {
+      var x = Math.pow(10, lx), re = 1, im = 0;
+      if (n === 1) { im = -1 / x; }
+      if (n === 2) { re = 1 - 1 / (x * x); im = -3 / x; }
+      if (n === 3) { re = 1 - 5 / (x * x); im = -(6 / x - 1 / (x * x * x)); }
+      var a = -Math.atan2(im, re) * 180 / Math.PI;
+      return a < 0 ? a + 360 : a;
+    };
+  }
+  curvePlot(document.getElementById("pph"), {
+    curves: [{ f: phase(1), label: "1 段", color: "--plot-f" }, { f: phase(2), label: "2 段", color: "--warn", dash: [6, 4] }, { f: phase(3), label: "3 段", color: "--plot-s" }],
+    xmin: -2, xmax: 1, yRange: [-10, 290],
+    xTicks: [{ v: -2, label: "0.01" }, { v: -1, label: "0.1" }, { v: Math.log10(1 / Math.sqrt(6)), label: "1/√6" }, { v: 0, label: "1" }, { v: 1, label: "10" }],
+    yTicks: [{ v: 90, label: "90°" }, { v: 180, label: "180°" }, { v: 270, label: "270°" }], xLabel: "ωCR" });
+});
+</script>
 
-        <section id="s3">
-            <h2>3. なぜ3段必要なのか？段数ごとの検討</h2>
-            <h3>CRフィルタが1段の場合</h3>
-            <p>1段のCRハイパスフィルタの伝達関数 $\beta(j\omega)$ とその位相シフト $\phi_1$ は次式で表されます。</p>
-            <div class="math-block">
-                $$ \beta(j\omega) = \frac{j\omega CR}{1 + j\omega CR} \implies \phi_1 = 90^{\circ} - \arctan(\omega CR)
-                $$
-            </div>
-            <p>この式から、$\phi_1$ が取りうる範囲は $0^{\circ} &lt; \phi_1 &lt; 90^{\circ}$ となります。つまり、<strong>1段では最大でも $90^{\circ}$
-                    の位相しか進めることができず、$180^{\circ}$ には全く届きません。</strong></p>
-
-            <h3>CRフィルタが2段の場合</h3>
-            <p>2段にすれば $90^{\circ} \times 2 = 180^{\circ}$
-                となりそうですが、実際はそうなりません。2段目のCRフィルタが1段目にとっての<strong>負荷</strong>となり、互いに影響し合う<span
-                    class="important">「負荷効果」</span>が発生するため、単純な足し算はできません。厳密に計算しても最大位相シフトは $180^{\circ}$
-                には達せず、<strong>2段でも発振条件を満たすことはできません。</strong></p>
-
-            <h3>CRフィルタが3段の場合</h3>
-            <p>3段のCRフィルタを用いると、ついに $180^{\circ}$ の位相シフトを達成できます。3段CRフィルタの伝達関数の逆数 $1/\beta$ を求めると以下のようになります。</p>
-            <div class="math-block">
-                $$ \frac{1}{\beta} = \left( 1 - \frac{5}{(\omega CR)^2} \right) - j \left( \frac{6}{\omega CR} -
-                \frac{1}{(\omega CR)^3} \right) $$
-            </div>
-            <p>位相が $180^{\circ}$ になるには、伝達関数が負の実数、つまり<span class="highlight">虚数部が0</span>になる必要があります。</p>
-            <div class="math-block">
-                $$ \frac{6}{\omega CR} - \frac{1}{(\omega CR)^3} = 0 \implies \omega_0 = \frac{1}{\sqrt{6} CR} $$
-            </div>
-            <p>この特定の周波数 $\omega_0$ で位相条件が満たされます。このときの帰還率の大きさ $|\beta|$ を計算すると、</p>
-            <div class="math-block">
-                $$ \left. \frac{1}{\beta} \right|_{\omega=\omega_{0}} = 1 - \frac{5}{1/6} = -29 \implies \beta =
-                -\frac{1}{29} $$
-            </div>
-            <p>これは、減衰率が $1/29$ であることを意味します。振幅条件 $|A\beta| \ge 1$ を満たすには、増幅部の利得 $|A|$ は<strong>少なくとも29倍以上</strong>必要です。
-            </p>
-
-            <div class="summary-box">
-                <h3>ここまでのまとめ</h3>
-                <ul>
-                    <li><strong>1段、2段のCRフィルタ</strong>では、どのような周波数でも位相シフトを $180^{\circ}$ にすることが物理的に不可能です。</li>
-                    <li><strong>3段のCRフィルタ</strong>を用いることで、初めて特定の周波数 $\omega_0$ で $180^{\circ}$ の位相シフトを実現できます。</li>
-                    <li>この $180^{\circ}$ と反転増幅器の $180^{\circ}$ を合わせ、ループ全体の位相が $360^{\circ}$ となり発振します。</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="s4">
-            <h2>4. 理論と実践：なぜゲインを少し大きく設定するのか？</h2>
-            <p>理論上は増幅率 $|A|=29$ で発振しますが、実際の回路では部品の誤差や損失があるため、ループゲインが1を確実に超えるように、理論値より少し大きな値（例: $|A|=30$）に設定するのが一般的です。
-            </p>
-            <p>これにより発振が確実にスタートし、振幅が成長します。そして、増幅器の出力が電源電圧で飽和（クリップ）し始めると、実効的な増幅率が低下します。最終的に、実効ループゲインがちょうど「1」になる点で振幅の成長が止まり、安定した発振状態に落ち着きます。この<span
-                    class="important">増幅器の非線形性</span>が、振幅を安定させる重要な役割を果たしています。</p>
-        </section>
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="analogEC_e1.html"><small>前</small>オペアンプの演習（1）</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

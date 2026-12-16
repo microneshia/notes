@@ -1,170 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>スカラーポテンシャル導入の解説 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000001">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>スカラーポテンシャルの導入 | notes</title>
+<meta name="description" content="回転のない場は勾配で書ける。ポテンシャルを置く理由と求め方。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=電磁界理論#notes">電磁界理論</a></p><h1>スカラーポテンシャルの導入</h1>
+<p class="lead">電磁気学で \(\mathbf{E}=-\nabla\phi-\partial\mathbf{A}/\partial t\) と書く理由を、ファラデーの法則から順に追います。鍵は「回転が 0 のベクトル場は勾配で書ける」という定理で、なぜそう言えるのか、どんなときに成り立つのかも確かめます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#step1">ファラデーの法則から渦なしの場を作る</a></li>
+<li><a href="#step2">回転が 0 なら勾配で書ける</a></li>
+<li><a href="#step3">ポテンシャルで書くと法則が自動的に成り立つ</a></li>
+<li><a href="#static">静電場の場合</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>スカラーポテンシャル導入の解説</h1>
+<h2 id="step1">ファラデーの法則から渦なしの場を作る</h2>
+<p>出発点はファラデーの法則と、磁場に湧き出しがないことです。</p>
+\[
+\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t},\qquad\nabla\cdot\mathbf{B}=0
+\]
+<p>\(\nabla\cdot\mathbf{B}=0\) を満たすように、\(\mathbf{B}\) をベクトル場 \(\mathbf{A}\)（ベクトルポテンシャル）の回転で表します。回転の発散はつねに 0 なので（\(\nabla\cdot(\nabla\times\mathbf{A})=0\)）、これで \(\nabla\cdot\mathbf{B}=0\) は自動的に成り立ちます。</p>
+\[
+\mathbf{B}=\nabla\times\mathbf{A}
+\]
+<p>これをファラデーの法則に入れます。時間微分と空間微分は別の変数についての微分なので、順番を入れ替えられます。</p>
+\[
+\nabla\times\mathbf{E}=-\frac{\partial}{\partial t}(\nabla\times\mathbf{A})=-\nabla\times\frac{\partial\mathbf{A}}{\partial t}
+\]
+<p>回転は線形なので（\(\nabla\times(\mathbf{X}+\mathbf{Y})=\nabla\times\mathbf{X}+\nabla\times\mathbf{Y}\)）、1 つにまとめられます。</p>
+\[
+\nabla\times\left(\mathbf{E}+\frac{\partial\mathbf{A}}{\partial t}\right)=\mathbf{0}
+\]
+<p>\(\mathbf{E}+\partial\mathbf{A}/\partial t\) という場は、どこでも回転が 0（渦なし）です。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="step2">回転が 0 なら勾配で書ける</h2>
+<div class="box"><span class="label">定理</span>
+穴のない領域（全空間など）で \(\nabla\times\mathbf{F}=\mathbf{0}\) ならば、あるスカラー関数 \(\psi\) があって \(\mathbf{F}=\nabla\psi\) と書ける。</div>
 
-        <!-- 元の記事本文 -->
-        <p>
-            スカラーポテンシャル \(\phi\) が導入される過程、特に「回転がゼロのベクトル場はスカラー場の勾配で表せる」という部分と、「スカラーポテンシャル \(\phi\)
-            がファラデーの法則を自動的に満たす」という意味について詳しく解説します。
-        </p>
+<h3>なぜ成り立つか</h3>
+<p>ある基準点 \(O\) から点 \(P\) までの線積分で関数をつくります。</p>
+\[
+\psi(P)=\int_O^P\mathbf{F}\cdot d\mathbf{s}
+\]
+<p>これが関数として決まるには、値が経路によらない必要があります。\(O\) から \(P\) への 2 つの経路 \(C_1,C_2\) の差は、閉じた経路 \(C_1-C_2\) の積分です。ストークスの定理で、その経路が囲む面 \(S\) の積分に直すと</p>
+\[
+\oint_{C_1-C_2}\mathbf{F}\cdot d\mathbf{s}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=0
+\]
+<p>となり、経路によりません。こうして決めた \(\psi\) は、\(P\) を少し動かしたときの変化が \(\mathbf{F}\cdot d\mathbf{s}\) なので、\(\nabla\psi=\mathbf{F}\) になります。</p>
+<p class="note">「穴のない領域」という条件は、どんな閉じた経路にも、その内側に収まる面を張れるようにするためです。たとえば \(z\) 軸を除いた空間では、\(\nabla\times\mathbf{F}=0\) でも軸のまわりを一周する積分が 0 にならない場があります（無限長直線電流のまわりの磁場など）。電磁気学でポテンシャルを置くときは全空間で考えるので、この心配はいりません。</p>
 
-        <section id="section1">
-            <h2>1. 式 \(\nabla \times (\mathbf{E} + \frac{\partial \mathbf{A}}{\partial t}) = 0\) の意味</h2>
-            <p>
-                この式は、電磁気学における電場 \(\mathbf{E}\) とベクトルポテンシャル \(\mathbf{A}\) の関係を導く上で非常に重要な中間ステップです。まず、この式に至るまでの背景を確認しましょう。
-            </p>
-            <ul>
-                <li>
-                    <strong>ファラデーの電磁誘導の法則:</strong> 電場の回転 (curl) は磁束密度の時間的変化のマイナスに等しいことを示します。
-                    <div class="math-block">
-                        $$ \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t} $$
-                    </div>
-                </li>
-                <li>
-                    <strong>ベクトルポテンシャル \(\mathbf{A}\) の導入:</strong> 磁場 \(\mathbf{B}\) は発散が常にゼロ ( \(\nabla \cdot
-                    \mathbf{B} = 0\) ) という性質を持ちます。この性質を満たすために、磁場 \(\mathbf{B}\) をあるベクトル場 \(\mathbf{A}\) の回転として定義します。
-                    <div class="math-block">
-                        $$ \mathbf{B} = \nabla \times \mathbf{A} $$
-                    </div>
-                    この定義により、\(\nabla \cdot \mathbf{B} = \nabla \cdot (\nabla \times \mathbf{A}) \equiv 0\)
-                    (回転の発散は恒等的にゼロ) が自動的に満たされます。
-                </li>
-            </ul>
-            <p>
-                これらの式を組み合わせると、
-                $$ \nabla \times \mathbf{E} = -\frac{\partial (\nabla \times \mathbf{A})}{\partial t} $$
-                ここで、時間微分 \(\frac{\partial}{\partial t}\) と空間微分（回転 \(\nabla \times\)）は独立な変数に対する演算なので、その順序を交換できます。
-                $$ \nabla \times \mathbf{E} = -\nabla \times \left(\frac{\partial \mathbf{A}}{\partial t}\right) $$
-                移項すると、
-                $$ \nabla \times \mathbf{E} + \nabla \times \left(\frac{\partial \mathbf{A}}{\partial t}\right) = 0 $$
-                回転演算子 \(\nabla \times\) は線形性を持つため（つまり、\(\nabla \times (\mathbf{X} + \mathbf{Y}) = \nabla \times
-                \mathbf{X} + \nabla \times \mathbf{Y}\)）、
-            <div class="math-block">
-                $$ \nabla \times \left(\mathbf{E} + \frac{\partial \mathbf{A}}{\partial t}\right) = 0 $$
-            </div>
-            この式が示すのは、ベクトル場 \( \left(\mathbf{E} + \frac{\partial \mathbf{A}}{\partial t}\right) \) の<span
-                class="important">回転 (curl) が空間の全ての点でゼロである</span>ということです。このような場を「渦なしの場 (irrotational field)」と呼びます。
-            </p>
-        </section>
+<h3>電場に当てはめる</h3>
+<p>\(\mathbf{E}+\partial\mathbf{A}/\partial t\) は渦なしなので、ある関数の勾配で書けます。習慣で \(-\phi\) の勾配とします。</p>
+<div class="box answer"><span class="label">スカラーポテンシャル</span>
+\[
+\mathbf{E}=-\nabla\phi-\frac{\partial\mathbf{A}}{\partial t},\qquad\mathbf{B}=\nabla\times\mathbf{A}
+\]
+</div>
+<p>マイナスをつけるのは、電場が電位の高いほうから低いほうへ向くようにするためです。</p>
 
-        <section id="section2">
-            <h2>2. 「回転がゼロということはスカラー場の勾配で表せる」</h2>
-            <p>
-                これはベクトル解析における非常に重要な定理です。
-            </p>
-            <ul>
-                <li><strong>スカラー場 (\(\phi\)):</strong> 空間の各点にスカラー値（大きさのみを持つ量、例：温度、標高、電位）が定義されたものです。</li>
-                <li><strong>勾配 (\(\nabla \phi\)):</strong> スカラー場 \(\phi\) の勾配 \(\nabla \phi\)
-                    は、そのスカラー場が最も急に増加する方向を向き、その増加率を大きさとして持つベクトル場です。</li>
-            </ul>
-            <p>
-                定理は次のように述べられます：
-                <span class="highlight">「あるベクトル場の回転が空間の全ての点でゼロであるならば、そのベクトル場は、あるスカラー場の勾配として必ず表現できる。」</span>
-            </p>
-            <p>
-                したがって、\( \nabla \times \left(\mathbf{E} + \frac{\partial \mathbf{A}}{\partial t}\right) = 0 \)
-                であることから、ベクトル場 \( \left(\mathbf{E} + \frac{\partial \mathbf{A}}{\partial t}\right) \) は、あるスカラー場（ここでは慣習に従い
-                \(-\phi\) とします）の勾配として書けます。
-            <div class="math-block">
-                $$ \mathbf{E} + \frac{\partial \mathbf{A}}{\partial t} = -\nabla \phi $$
-            </div>
-            ここで、\(\phi(\mathbf{r}, t)\) が<strong>スカラーポテンシャル</strong>です。マイナス符号は、電場が電位の高い方から低い方へ向かうという物理的な慣習に合わせたものです。
-            </p>
-        </section>
+<h2 id="step3">ポテンシャルで書くと法則が自動的に成り立つ</h2>
+<p>逆に、どんな \(\phi,\mathbf{A}\) を選んでも、上の式で作った \(\mathbf{E},\mathbf{B}\) はファラデーの法則を満たします。左辺を計算すると</p>
+\[
+\nabla\times\mathbf{E}=-\nabla\times(\nabla\phi)-\nabla\times\frac{\partial\mathbf{A}}{\partial t}
+\]
+<p>勾配の回転はつねに 0 です。たとえば \(x\) 成分は</p>
+\[
+\bigl(\nabla\times\nabla\phi\bigr)_x=\frac{\partial^2\phi}{\partial y\,\partial z}-\frac{\partial^2\phi}{\partial z\,\partial y}=0
+\]
+<p>で、偏微分の順番を入れ替えても同じだから消えます。残りは</p>
+\[
+\nabla\times\mathbf{E}=-\nabla\times\frac{\partial\mathbf{A}}{\partial t}=-\frac{\partial}{\partial t}(\nabla\times\mathbf{A})=-\frac{\partial\mathbf{B}}{\partial t}
+\]
+<p>となり、ファラデーの法則そのものです。</p>
+<p>マクスウェル方程式 4 本のうち、\(\nabla\cdot\mathbf{B}=0\) とファラデーの法則の 2 本は、ポテンシャルで書いた時点で自動的に満たされます。あとは残りの 2 本（ガウスの法則とアンペール・マクスウェルの法則）を \(\phi,\mathbf{A}\) について解けばよいことになります。</p>
 
-        <section id="section3">
-            <h2>3. スカラーポテンシャル \(\phi\) はファラデーの法則を自動的に満たす</h2>
-            <p>
-                この表現は、「スカラーポテンシャル \(\phi\) とベクトルポテンシャル \(\mathbf{A}\) を用いて、電場 \(\mathbf{E}\) と磁場 \(\mathbf{B}\)
-                を以下のように定義すれば、
-            </p>
-            <div class="math-block">
-                $$ \mathbf{E} = -\nabla \phi - \frac{\partial \mathbf{A}}{\partial t} \quad \text{および} \quad \mathbf{B}
-                = \nabla \times \mathbf{A} $$
-            </div>
-            <p>
-                これらの \(\mathbf{E}\) と \(\mathbf{B}\) は、ファラデーの法則 \( \nabla \times \mathbf{E} = -\frac{\partial
-                \mathbf{B}}{\partial t} \) を<span class="important">恒等的に（常に）満たす</span>」という意味です。
-            </p>
-            <p>
-                実際に確認してみましょう。
-            </p>
-            <p>
-                ファラデーの法則の左辺:
-                $$ \nabla \times \mathbf{E} = \nabla \times \left(-\nabla \phi - \frac{\partial \mathbf{A}}{\partial
-                t}\right) = -(\nabla \times (\nabla \phi)) - \nabla \times \left(\frac{\partial \mathbf{A}}{\partial
-                t}\right) $$
-                ここで、ベクトル解析の恒等式「<span class="important">スカラー場の勾配の回転は常にゼロ</span>」 \((\nabla \times (\nabla \phi) = 0)\)
-                を用いると、
-                $$ \nabla \times \mathbf{E} = -\nabla \times \left(\frac{\partial \mathbf{A}}{\partial t}\right) $$
-            </p>
-            <p>
-                ファラデーの法則の右辺:
-                $$ -\frac{\partial \mathbf{B}}{\partial t} = -\frac{\partial (\nabla \times \mathbf{A})}{\partial t} $$
-            </p>
-            <p>
-                時間微分と空間微分は交換可能なので、左辺と右辺は一致します。
-            </p>
-            <p>
-                これは、マクスウェル方程式のうち2つが、ポテンシャル \(\phi\) と \(\mathbf{A}\) の定義の中に巧みに組み込まれ、<span
-                    class="highlight">これらのポテンシャルを用いれば自動的に満たされる</span>ことを意味します。
-            </p>
-        </section>
-    </main>
+<h2 id="static">静電場の場合</h2>
+<p>時間変化がなければ \(\partial\mathbf{A}/\partial t=0\) なので、\(\mathbf{E}=-\nabla\phi\) です。これが静電気学で使う電位で、ガウスの法則 \(\nabla\cdot\mathbf{E}=\rho/\varepsilon_0\) に入れるとポアソン方程式</p>
+\[
+\nabla^2\phi=-\frac{\rho}{\varepsilon_0}
+\]
+<p>になります。使い方は「<a href="ET_09.html">帯電球の電場と電位</a>」を見てください。</p>
 
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="next" href="vector.html"><small>次</small>ベクトル場の線積分</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

@@ -1,296 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- 記事のタイトルとメタ情報を保持 -->
-    <title>Input Leap 設定ガイド - 総合解説プラットフォーム</title>
-    <meta name="article-number" content="000017">
-    <meta name="description" content="MacBookのキーボードとマウスでWindows PCを操作できる「Input Leap」の設定手順を、初心者でも分かるように丁寧に解説します。">
-
-    <!-- 解説記事用のCSSに差し替え -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- このページ固有のスタイル -->
-    <style>
-        /* article-container内の見出しに適用されるスタイルはarticle.cssに任せる */
-
-        .step {
-            margin-bottom: 30px;
-            padding: 20px;
-            border-left: 4px solid #007bff;
-            background-color: #f8f9fa;
-            border-radius: 5px;
-        }
-
-        .tip {
-            background-color: #d4edda;
-            border: 1px solid #c3e6cb;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            border-left: 5px solid #155724;
-        }
-        .tip strong {
-            color: #155724;
-        }
-
-        a.button {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #007bff;
-            color: #fff !important; /* リンク色を上書き */
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: background-color 0.3s, transform 0.2s;
-            border: none;
-        }
-        a.button:hover {
-            background-color: #0056b3;
-            transform: translateY(-2px);
-        }
-
-        /* PCでのリストスタイル調整 */
-        .article-container ul, .article-container ol {
-            padding-left: 25px;
-        }
-        .article-container li {
-            margin-bottom: 12px;
-        }
-
-        .tip ol {
-            background-color: #e9f5ff;
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 10px;
-            list-style-position: inside; 
-            padding-left: 15px; 
-        }
-        .tip ol ul {
-            margin-top: 10px;
-        }
-
-        .article-container code {
-            white-space: pre-wrap;
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-            word-break: break-all;
-        }
-        
-        /* ▼▼▼ スマートフォン表示の最適化 ▼▼▼ */
-        @media (max-width: 768px) {
-            /* 箇条書きのインデントを減らし、見やすくする */
-            .article-container ul, .article-container ol {
-                margin-left: 0;
-                padding-left: 20px; /* パディングのみに統一し、値を減らす */
-            }
-
-            /* .step要素のインデントも減らす */
-            .step {
-                padding-left: 15px;
-                padding-right: 15px;
-                border-left-width: 3px;
-            }
-
-            /* .tip内のネストされたリストも調整 */
-            .tip ol ul {
-                padding-left: 20px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Input Leap の設定 | notes</title>
+<meta name="description" content="Mac のキーボードとトラックパッドで、隣の Windows PC も操作できるようにする手順。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-    <!-- 共通ヘッダーとナビゲーション -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes">解説</a><a href="../index.html#made" aria-current="page">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / ガイド</p><div class="article">
+<h1>Input Leap の設定</h1>
+<p class="lead">MacBook のキーボードとトラックパッドで、隣の Windows PC も操作できるようにします。カーソルを Mac の画面の端まで動かすと、そのまま Windows の画面に移ります。無料のソフト Input Leap を使います。</p>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>Input Leap 設定ガイド</h1>
-        
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
-        
-        <p><strong>MacBookのキーボードとマウスで、隣のWindows PCをラクラク操作！</strong></p>
-        
-        <section id="s-intro">
-            <h2>はじめに：目標と準備</h2>
-            <div class="step">
-                <h3>このガイドで出来るようになること</h3>
-                <p>MacBookのキーボードとトラックパッドを使い、マウスカーソルをMacの画面からWindowsの画面へシームレスに移動させて、そのままWindows PCを操作できるようになります。</p>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#need">用意するもの</a></li>
+<li><a href="#install">インストール</a></li>
+<li><a href="#server">Mac（サーバー）の設定</a></li>
+<li><a href="#client">Windows（クライアント）の設定</a></li>
+<li><a href="#trouble">つながらないとき</a></li>
+</ol></div>
 
-                <h3>準備するもの</h3>
-                <ul>
-                    <li>MacBook (macOS)</li>
-                    <li>Windows デスクトップPC</li>
-                    <li><strong>共通のネットワーク接続</strong>（例：両方のPCが同じ家庭用Wi-Fiルーターに接続されている状態）</li>
-                </ul>
-                
-                <h3>全体像：サーバーとクライアント</h3>
-                <p>2台のPCの役割を決めます。このように覚えると簡単です。</p>
-                <ul>
-                    <li><strong>サーバー（親機）：</strong>命令を出すPC。キーボードやマウスがつながっている方です。→ 今回は<span class="important">MacBook</span></li>
-                    <li><strong>クライアント（子機）：</strong>命令を受け取るPC。操作される方です。→ 今回は<span class="important">Windows PC</span></li>
-                </ul>
-            </div>
-        </section>
+<h2 id="need">用意するもの</h2>
+<ul>
+<li>MacBook（macOS）と Windows PC</li>
+<li>2 台が同じネットワークにつながっていること（同じ Wi-Fi など）</li>
+</ul>
+<p>キーボードとマウスがつながっている側を <b>サーバー</b>、操作される側を <b>クライアント</b> と呼びます。ここでは Mac がサーバー、Windows がクライアントです。</p>
 
-        <section id="s-download">
-            <h2>ステップ1：Input Leapのダウンロードとインストール</h2>
-            <div class="step">
-                <p>まず、MacとWindowsの両方のパソコンにInput Leapをインストールします。ここでは、インストーラーが提供されている<strong>v3.0.2</strong>を例に解説します。</p>
-                <ol>
-                    <li>
-                        <strong>Input Leapの公式リリース一覧ページを開きます。</strong><br>
-                        <a href="https://github.com/input-leap/input-leap/releases" target="_blank" rel="noopener" class="button">Input Leap 公式リリース・ページ</a>
-                    </li>
-                    <li>
-                        <strong>v3.0.2のリリースを探し、お使いのPCに合ったファイルをダウンロードします。</strong>
-                        <p>ページを少しスクロールして「v3.0.2」の項目を見つけ、その下の「Assets」という部分をクリックしてファイル一覧を表示します。</p>
+<h2 id="install">インストール</h2>
+<p><a href="https://github.com/input-leap/input-leap/releases">Input Leap のリリースページ</a> を開き、<b>v3.0.2</b> の「Assets」からファイルを選びます。これより新しい v3.0.3 にはインストーラーがついていないので、v3.0.2 を使います。</p>
+<table class="t">
+<tr><th>使う PC</th><th>ファイル</th></tr>
+<tr><td>Windows</td><td><code>InputLeap_3.0.2_windows_qt6.exe</code></td></tr>
+<tr><td>Mac（Apple シリコン：M1、M2 など）</td><td><code>InputLeap_3.0.2_macos_AppleSilicon.dmg</code></td></tr>
+<tr><td>Mac（Intel）</td><td><code>InputLeap_3.0.2_macos_x86_64.dmg</code></td></tr>
+</table>
+<p>Mac のチップは、画面左上のアップルメニュー →「この Mac について」で確かめられます。「チップ」に Apple M… とあれば Apple シリコン、「プロセッサ」に Intel とあれば Intel です。</p>
+<ul>
+<li><b>Mac</b>：.dmg を開き、Input Leap のアイコンを「アプリケーション」フォルダにドラッグします。初めて開くときに「開発元を確認できません」と出たら、「システム設定」→「プライバシーとセキュリティ」の下の方にある「このまま開く」を押します。</li>
+<li><b>Windows</b>：.exe を実行し、画面の指示に従って進めます。</li>
+</ul>
 
-                        <div class="tip">
-                            <strong>【Windowsの方】</strong><br>
-                            ファイル一覧の中から、<code>InputLeap_3.0.2_windows_qt6.exe</code> というファイルをダウンロードしてください。これがWindows用のインストーラーです。
-                        </div>
+<h2 id="server">Mac（サーバー）の設定</h2>
+<ol>
+<li>Input Leap を起動し、<b>Server</b> を選びます。</li>
+<li>画面の <b>IP addresses</b> に出ている番号（例：192.168.1.5）を控えます。あとで Windows 側に入力します。</li>
+<li><b>Configure Server...</b> を押し、右上の PC のアイコンをマス目にドラッグします。机の上の実際の位置（Mac の右なら右）に置くと、カーソルの移り方が直感どおりになります。</li>
+<li>置いたアイコン（Unnamed）をダブルクリックし、<b>Screen name</b> に Windows 側のスクリーン名（次の章で確かめます）と同じ名前を入れます。</li>
+<li><b>Start</b> を押します。「アクセシビリティ」の許可を求められたら、「システム設定」→「プライバシーとセキュリティ」→「アクセシビリティ」で Input Leap をオンにします。</li>
+<li>許可したら、一度 <b>Stop</b> してからもう一度 <b>Start</b> し、running と表示されることを確かめます。</li>
+</ol>
 
-                        <div class="tip">
-                            <strong>【Macの方】どちらの<code>.dmg</code>ファイルを選べばいいの？</strong><br>
-                            Mac用には2種類のファイルがあります。お使いのMacの心臓部である「チップ（CPU）」の種類によって、ダウンロードするファイルが異なります。以下の方法で確認しましょう。
-                            <ol>
-                                <li>画面左上の <strong>Appleのリンゴマーク ()</strong> をクリックします。</li>
-                                <li>メニューから<strong>「このMacについて」</strong>を選択します。</li>
-                                <li>開いたウィンドウに表示されている項目を確認します。
-                                    <ul>
-                                        <li><strong>「チップ」</strong>という項目に「<span class="important">Apple M1</span>」や「<span class="important">Apple M2</span>」のように書かれている場合 → あなたのMacは <span class="important">Apple Silicon</span> です。</li>
-                                        <li><strong>「プロセッサ」</strong>という項目に「<span class="important">Intel Core i5</span>」のように書かれている場合 → あなたのMacは <span class="important">Intel</span> です。</li>
-                                    </ul>
-                                </li>
-                            </ol>
-                            
-                            <p>確認できたら、対応するファイルをダウンロードしてください。</p>
-                            <ul>
-                                <li>Apple Silicon の場合 → <code>InputLeap_3.0.2_macos_AppleSilicon.dmg</code></li>
-                                <li>Intel の場合 → <code>InputLeap_3.0.2_macos_x86_64.dmg</code></li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <strong>それぞれのパソコンでインストールします。</strong>
-                        <p><strong>【Macでのインストール】</strong><br>
-                        ダウンロードした<code>.dmg</code>ファイルを開き、出てきた「Input Leap」アイコンを「Applications」フォルダにドラッグ＆ドロップします。</p>
-                        
-                        <p><strong>【Windowsでのインストール】</strong><br>
-                        ダウンロードした<code>.exe</code>ファイルをダブルクリックし、画面の指示に従って「Next」や「Install」を押して進めれば完了です。</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
+<h2 id="client">Windows（クライアント）の設定</h2>
+<ol>
+<li>Input Leap を起動し、<b>Client</b> を選びます。</li>
+<li>上の方に出ている <b>Screen name</b> を確かめ、Mac 側で入れた名前と同じか見ます。違っていたら Mac 側を直します（大文字・小文字やハイフンも同じにします）。</li>
+<li><b>Server IP</b> に、控えておいた Mac の IP アドレスを入れます。</li>
+<li><b>Start</b> を押します。Windows Defender ファイアウォールの確認が出たら、「プライベート ネットワーク」にチェックを入れて「アクセスを許可する」を押します。</li>
+</ol>
+<p>両方で running と出たら完了です。Mac のカーソルを、Windows を置いた側の画面の端まで動かしてみてください。</p>
 
-        <section id="s-server">
-            <h2>ステップ2：サーバーの設定 (MacBook側)</h2>
-            <div class="step">
-                 <ol>
-                    <li><strong>Input Leapを起動し、「Server」を選びます。</strong><br>
-                        「アプリケーション」フォルダからInput Leapを起動し、<strong>「Server」</strong>を選択します。
-                    </li>
-
-                    <li><strong>IPアドレスをメモします。</strong><br>
-                        メイン画面の <code>IP addresses:</code> に表示されているIPアドレス（例：<code>192.168.1.5</code>）を、<strong>正確にメモしてください。</strong>後でWindows側で使います。
-                    </li>
-
-                    <li><strong>サーバー設定画面を開き、PCを配置します。</strong><br>
-                        <strong>「Configure Server...」</strong>をクリックし、設定画面右上の<strong>PCアイコンをマス目の中にドラッグ＆ドロップ</strong>します。Windows PCが机の上にある物理的な位置に合わせると直感的です。
-                    </li>
-
-                    <li><strong>クライアント（Windows PC）の名前を設定します。</strong><br>
-                        今置いたPCアイコン（"Unnamed"）を<strong>ダブルクリック</strong>し、<strong>「Screen name」</strong>の欄に、後でWindows側で確認する「スクリーン名」と<span class="important">全く同じ名前</span>を入力します。（例: <code>Windows-PC</code>）
-                    </li>
-                    
-                    <li><strong>【最重要】Macのセキュリティ設定を許可します。</strong>
-                         <ul>
-                            <li>Input Leapのメイン画面で<strong>「Start」</strong>ボタンを押します。</li>
-                            <li>「アクセシビリティ」に関する警告が出たら、<strong>「"システム設定"を開く」</strong>をクリックします。</li>
-                            <li>「プライバシーとセキュリティ」＞「アクセシビリティ」の画面で、<strong>「Input Leap」</strong>のスイッチを<strong>オン</strong>にします。（パスワードを求められます）</li>
-                            <li>設定後、一度Input Leapを「Stop」し、再度<strong>「Start」</strong>を押して「running」状態にしておきましょう。</li>
-                        </ul>
-                    </li>
-                </ol>
-            </div>
-        </section>
-        
-        <section id="s-client">
-            <h2>ステップ3：クライアントの設定 (Windows PC側)</h2>
-            <div class="step">
-                <ol>
-                    <li><strong>Input Leapを起動し、「Client」を選びます。</strong><br>
-                        <strong>「Client」</strong>にチェックが入っていることを確認します。
-                    </li>
-                    
-                    <li><strong>スクリーン名を確認し、Mac側の設定と合わせます。</strong><br>
-                        画面上部の <code>Screen name:</code> を確認します。この名前が、Mac側で設定した名前と<span class="important">完全に一致</span>しているか確認してください。違っていたらMac側を修正します。
-                    </li>
-                    
-                    <li><strong>サーバーのIPアドレスを入力します。</strong><br>
-                        「Server IP」の空欄に、<strong>メモしたMacBookのIPアドレス</strong>を正確に入力します。
-                    </li>
-                    
-                    <li><strong>Windowsファイアウォールを許可します。</strong><br>
-                        <strong>「Start」</strong>ボタンを押した際に「Windows Defender ファイアウォール」の警告が出たら、<strong>「プライベート ネットワーク」にチェック</strong>を入れて<strong>「アクセスを許可する」</strong>をクリックします。
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <section id="s-troubleshooting">
-            <h2>ステップ4：接続確認とトラブルシューティング</h2>
-            <div class="step">
-                <h3>接続完了！</h3>
-                <p>両方のPCで「Start」を押し<code>Input Leap is running</code>と表示されれば準備完了です。Macのマウスカーソルを画面の端に持っていき、Windows側に移動すれば成功です！</p>
-                
-                <h3>うまくいかない場合のチェックリスト</h3>
-                <div class="tip">
-                    <strong>あわてずに、ひとつずつ確認してみてください！</strong>
-                    <ol>
-                        <li><strong>IPアドレスは正しいですか？</strong> (MacのIPをWindowsに正確に入力しましたか？)</li>
-                        <li><strong>スクリーン名は完全に一致していますか？</strong> (大文字・小文字・ハイフンもすべて同じですか？)</li>
-                        <li><strong>Macの「アクセシビリティ」許可は有効ですか？</strong> (これが一番多い原因です。再度確認を！)</li>
-                        <li><strong>同じネットワークに接続していますか？</strong> (両方とも同じWi-Fiですか？)</li>
-                        <li><strong>アプリを正しい順番で再起動しましたか？</strong> (両方Stop → ①サーバー(Mac)をStart → ②クライアント(Win)をStart の順で試してください。)</li>
-                        <li><strong>キーボードのScroll Lockが有効になっていませんか？</strong> (Scroll Lockがオンになっていると、画面間の移動がロックされることがあります。キーボードのScroll Lockランプが消えているか確認してください。)</li>
-                        <li><strong>PCを再起動してみましたか？</strong> (最終手段ですが、効果的な場合も多いです。)</li>
-                    </ol>
-                </div>
-            </div>
-        </section>
-        
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>これで設定は以上です。このガイドが、あなたのPC作業効率化の一助となれば幸いです。快適なPCライフをお楽しみください！</p>
-        </section>
-
-    </main>
-
-    <!-- 共通フッターとトップへ戻るボタン -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 共通スクリプト -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<h2 id="trouble">つながらないとき</h2>
+<p>上から順に確かめます。</p>
+<ol>
+<li><b>Mac の「アクセシビリティ」の許可</b>：いちばん多い原因です。オンになっているか、もう一度見ます。</li>
+<li><b>IP アドレス</b>：Windows に入れた番号が、Mac に出ている番号と同じか。Wi-Fi につなぎ直すと番号が変わることがあります。</li>
+<li><b>スクリーン名</b>：Mac 側と Windows 側で、1 文字も違わないか。</li>
+<li><b>同じネットワーク</b>：片方だけゲスト用 Wi-Fi やスマホのテザリングになっていないか。</li>
+<li><b>起動の順番</b>：両方 Stop してから、Mac（サーバー）→ Windows（クライアント）の順に Start する。</li>
+<li><b>Scroll Lock</b>：キーボードの Scroll Lock がオンだと、画面の移動が止められます。</li>
+<li>それでもだめなら、両方の PC を再起動します。</li>
+</ol>
+</div>
+</div>
+</main>
+<footer class="site">notes</footer>
 </body>
 </html>

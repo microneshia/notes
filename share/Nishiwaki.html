@@ -1,371 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>大阪→西脇 日帰りドライブ</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;700&display=swap');
-
-        :root {
-            --primary-color: #0d6efd;
-            --secondary-color: #0dcaf0;
-            --accent-color: #ffc107;
-            --text-color: #212529;
-            --bg-light: #f8f9fa;
-            --bg-white: #ffffff;
-            --plan-a-color: #28a745; /* 晴れプラン */
-            --plan-b-color: #6f42c1; /* 雨プラン */
-            --warning-color: #dc3545;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Noto Sans JP', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-light);
-            color: var(--text-color);
-            line-height: 1.7;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
-        }
-
-        .header h1 {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            font-weight: 800;
-            font-size: 2.2em;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .header p {
-            font-size: 1.1em;
-            margin-top: 8px;
-            opacity: 0.9;
-        }
-
-        .section {
-            background-color: var(--bg-white);
-            padding: 20px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        h2 {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            font-weight: 700;
-            font-size: 1.7em;
-            padding-bottom: 10px;
-            border-bottom: 3px solid var(--primary-color);
-            margin-top: 0;
-            display: flex;
-            align-items: center;
-        }
-        h2 i { margin-right: 12px; }
-
-        .plan-selector {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .plan-card {
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-            background: var(--bg-white);
-        }
-        .plan-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .plan-card .icon-main { font-size: 2.5em; margin-bottom: 10px; }
-        .plan-card.plan-a .icon-main { color: var(--plan-a-color); }
-        .plan-card.plan-b .icon-main { color: var(--plan-b-color); }
-        
-        .plan-card h4 { margin: 0 0 10px 0; font-size: 1.2em; color: var(--text-color); }
-        
-        .plan-card .tag { color: white; padding: 3px 8px; border-radius: 5px; font-size: 0.8em; font-weight: bold; display: inline-block; margin-bottom: 10px;}
-        .plan-card.plan-a .tag { background-color: var(--plan-a-color); }
-        .plan-card.plan-b .tag { background-color: var(--plan-b-color); }
-
-        .plan-card a.button {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 8px 16px;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        .plan-card.plan-a a.button { background-color: var(--plan-a-color); }
-        .plan-card.plan-a a.button:hover { background-color: #218838; }
-        .plan-card.plan-b a.button { background-color: var(--plan-b-color); }
-        .plan-card.plan-b a.button:hover { background-color: #5a32a3; }
-        
-        .timeline { list-style: none; padding: 0; position: relative; }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            top: 15px;
-            bottom: 15px;
-            left: 20px;
-            width: 4px;
-            background: #e9ecef;
-            border-radius: 2px;
-        }
-        .timeline li { position: relative; margin-bottom: 15px; padding-left: 50px; min-height: 50px; }
-        .timeline .icon {
-            position: absolute;
-            left: 0;
-            top: 25px; 
-            transform: translateY(-50%);
-            background: var(--primary-color);
-            color: white;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2em;
-            z-index: 1;
-        }
-        .timeline .content {
-            position: relative;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 8px;
-        }
-        .timeline .content h4 { 
-            margin: 0 0 5px 0; 
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            font-size: 1.1em;
-            display: flex;
-            align-items: center;
-        }
-        .timeline .content h4 i { margin-right: 8px; }
-        .timeline .content p { margin: 0 0 10px 0; font-size: 0.9em; }
-        
-        .timeline .content .sub-info {
-            font-size: 0.85em;
-            background: var(--bg-white);
-            padding: 10px;
-            border: 1px solid #e9ecef;
-            border-radius: 6px;
-            margin-top: 10px;
-        }
-        .timeline .content .sub-info p {
-            margin: 0 0 5px 0;
-            padding-left: 20px;
-            position: relative;
-        }
-        .timeline .content .sub-info p:last-child { margin-bottom: 0; }
-        .timeline .content .sub-info p i {
-            position: absolute;
-            left: 0;
-            top: 4px;
-            width: 16px;
-            text-align: center;
-        }
-        .timeline .content .sub-info p .fa-traffic-light { color: var(--warning-color); }
-        .timeline .content .sub-info p .fa-triangle-exclamation { color: var(--accent-color); }
-
-
-        .timeline .time-info {
-            position: absolute;
-            right: 15px;
-            top: 15px;
-            font-size: 0.85em;
-            color: var(--primary-color);
-            font-weight: bold;
-            background: #e0f7fa;
-            padding: 3px 8px;
-            border-radius: 15px;
-        }
-        
-        .highway-route {
-            background-color: var(--bg-white);
-            border: 1px solid #e9ecef;
-            padding: 15px 20px;
-            margin-top: 10px;
-            border-radius: 8px;
-        }
-        .highway-route ul { list-style: none; padding: 0; margin: 0; position: relative; }
-        .highway-route ul::before { content: ''; position: absolute; left: 15px; top: 5px; bottom: 5px; width: 2px; background-color: #d0e8ff; }
-        .highway-route li { display: flex; align-items: center; position: relative; padding-left: 45px; margin-bottom: 12px; }
-        .highway-route li:last-child { margin-bottom: 0; }
-        .highway-route .route-icon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #f8f9fa; z-index: 1; }
-        .highway-route .route-info .location { font-weight: 700; font-size: 1em; display: block; }
-        .highway-route .route-info .road-name { font-size: 0.85em; color: #6c757d; }
-
-        .info-box { background: #f8f9fa; border: 1px solid #dee2e6; border-left: 5px solid #00acc1; padding: 15px; border-radius: 8px; margin-top: 15px; }
-        .info-box h3 { background-color: transparent; margin: 0 0 10px 0; padding: 0; border-bottom: none; font-size: 1.2em; }
-        .info-box table { width: 100%; border-collapse: collapse; }
-        .info-box th, .info-box td { padding: 8px; text-align: left; border-bottom: 1px solid #e9ecef; }
-        .info-box th { width: 45%; font-weight: normal; color: #495057; }
-        .info-box .total { font-weight: bold; background-color: #e0f7fa; }
-
-        /* マップと施設詳細のスタイル */
-        .facility-details { margin-top: 15px; }
-        .facility-details .site-link { display: inline-block; margin-bottom: 10px; background-color: var(--primary-color); color: white !important; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold; }
-        .facility-details .site-link:hover { background-color: #0b5ed7; text-decoration: none; }
-        .facility-details .site-link i { margin-right: 5px; }
-        .map-container { overflow: hidden; margin-top: 10px; border-radius: 8px; width: 100%; height: 400px; }
-        .map-container iframe { width: 100%; height: 100%; border: 0; }
-
-        @media (max-width: 600px) {
-            .header h1 { font-size: 1.8em; }
-            .container { padding: 10px; }
-            .section, .header { padding: 15px; }
-            h2 { font-size: 1.5em; }
-            .timeline .time-info { position: relative; display: inline-block; top: auto; right: auto; margin-bottom: 10px; }
-            .map-container { height: 300px; }
-        }
-    </style>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>大阪 → 西脇 日帰りドライブ | notes</title>
+<meta name="description" content="2025 年 6 月 21 日（土）の日帰りドライブの予定表。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><h1>大阪 → 西脇 日帰りドライブ</h1>
+<p class="lead">2025 年 6 月 21 日（土）・4 人・レンタカー。午後は当日の天気で<a href="#hare">晴れの日</a>か<a href="#ame">雨の日</a>のどちらかにします。</p>
 
-    <div class="container">
-        <header class="header">
-            <h1>大阪→西脇 日帰りドライブ</h1>
-            <p>2025.06.21(Sat)</p>
-        </header>
-        
-        <section class="section">
-            <h2><i class="fa-solid fa-map-location-dot"></i>全体ルート</h2>
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d838639.2892460129!2d134.5693424108616!3d34.80758408576764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e0!4m3!3m2!1d34.6228899!2d135.48680109999998!4m5!1s0x35554ad2370926e1%3A0xad130f294d695604!2z5YW15bqr55yM6KW_6ISH5biC!3m2!1d34.9933877!2d134.96935489999998!5e0!3m2!1sja!2sjp!4v1749887146537!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </section>
+<details class="map big" open><summary>全体のルート</summary><iframe src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d838639.2892460129!2d134.5693424108616!3d34.80758408576764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e0!4m3!3m2!1d34.6228899!2d135.48680109999998!4m5!1s0x35554ad2370926e1%3A0xad130f294d695604!2z5YW15bqr55yM6KW_6ISH5biC!3m2!1d34.9933877!2d134.96935489999998!5e0!3m2!1sja!2sjp!4v1749887146537!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="全体のルート"></iframe></details>
 
-        <section class="section">
-            <h2><i class="fa-solid fa-timeline"></i>基本スケジュール (出発〜昼食)</h2>
-            <ul class="timeline">
-                <li><div class="icon"><i class="fa-solid fa-key"></i></div><div class="content"><span class="time-info">9:30</span><h4><i class="fa-solid fa-car-side"></i> レンタカー出発</h4><p>2名で出発！まずは1人目のピックアップへGO！</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-user-plus"></i></div><div class="content"><span class="time-info">9:45</span><h4><i class="fa-solid fa-map-pin"></i> 1人目ピックアップ</h4><p>3人合流！次のピックアップ場所へ。</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-users"></i></div><div class="content"><span class="time-info">10:10</span><h4><i class="fa-solid fa-handshake"></i> 全員集合！</h4><p>4人揃って、いよいよ西脇へ！高速に乗るまで下道ドライブ！</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-road-bridge"></i></div><div class="content"><span class="time-info">10:20頃〜11:30</span><h4><i class="fa-solid fa-city"></i> 一般道で池田へ</h4><p>大阪市内から中国池田ICまで、一般道を走行します。（約1時間10分）</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-road"></i></div><div class="content"><span class="time-info">11:30頃</span><h4><i class="fa-solid fa-highway"></i> 行き：中国池田IC → 滝野社IC</h4><p>中国自動車道で滝野社ICを目指します。（所要時間 約37分）</p>
-                <div class="highway-route">
-                <ul>
-                    <li><div class="route-icon"><i class="fa-solid fa-car-on"></i></div><div class="route-info"><span class="location">中国池田IC</span><span class="road-name">中国自動車道</span></div></li>
-                    <li><div class="route-icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-mug-saucer"></i></div><div class="route-info"><span class="location">西宮名塩SA (11:40頃)</span><span class="road-name">最初の休憩ポイント</span></div></li>
-                    <li><div class="route-icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-mug-saucer"></i></div><div class="route-info"><span class="location">赤松PA (11:51頃)</span><span class="road-name">ガソリンスタンドあり</span></div></li>
-                    <li><div class="route-icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-mug-saucer"></i></div><div class="route-info"><span class="location">社PA (12:04頃)</span><span class="road-name">目的地まであと少し</span></div></li>
-                    <li><div class="route-icon"><i class="fa-solid fa-flag-checkered"></i></div><div class="route-info"><span class="location">滝野社IC</span><span class="road-name">到着 (12:07頃)</span></div></li>
-                </ul>
-                </div>
-                </div></li>
-                <li><div class="icon"><i class="fa-solid fa-utensils"></i></div><div class="content"><span class="time-info">12:30頃</span><h4><i class="fa-solid fa-bowl-food"></i> 昼食：西脇大橋ラーメン</h4><p>まずは腹ごしらえ！甘めのスープが特徴の「播州ラーメン」を代表する人気店。</p>
-                <div class="facility-details"><a href="https://local-prime.com/news/oohashiramen/" target="_blank"><i class="fa-solid fa-globe"></i>関連サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3268.5859421960495!2d134.97715426903386!3d34.99203479540781!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35553561d32e7bf1%3A0x2efaaf7cfea5982b!2z6KW_6ISH5aSn5qmL44Op44O844Oh44Oz!5e0!3m2!1sja!2sjp!4v1749886897725!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-            </ul>
-        </section>
+<h2>午前〜昼食</h2>
+<ol class="sched">
+<li><span class="tm">9:30</span><b>レンタカーを借りて出発</b><p>2 人で出て、1 人目を迎えに行く。</p></li>
+<li><span class="tm">9:45</span><b>1 人目と合流</b><p>3 人で次の場所へ。</p></li>
+<li><span class="tm">10:10</span><b>全員そろう</b><p>4 人で西脇へ。高速に乗るまでは一般道。</p></li>
+<li><span class="tm">10:20</span><b>一般道で池田へ</b><p>大阪市内から中国池田 IC まで約 1 時間 10 分。</p></li>
+<li><span class="tm">11:30</span><b>中国池田 IC → 滝野社 IC</b><p>中国自動車道で約 37 分。</p>
+<ul class="stops">
+<li>西宮名塩 SA<span>11:40</span>　最初の休憩</li>
+<li>赤松 PA<span>11:51</span>　ガソリンスタンドあり</li>
+<li>社 PA<span>12:04</span></li>
+<li>滝野社 IC<span>12:07</span></li>
+</ul></li>
+<li><span class="tm">12:30</span><b>昼食：西脇大橋ラーメン</b><p>甘めのスープの播州ラーメンの店。</p>
+<a href="https://local-prime.com/news/oohashiramen/" target="_blank" rel="noopener">紹介記事</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3268.5859421960495!2d134.97715426903386!3d34.99203479540781!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35553561d32e7bf1%3A0x2efaaf7cfea5982b!2z6KW_6ISH5aSn5qmL44Op44O844Oh44Oz!5e0!3m2!1sja!2sjp!4v1749886897725!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="西脇大橋ラーメンの地図"></iframe></details></li>
+</ol>
 
-        <section class="section">
-            <h2><i class="fa-solid fa-map-signs"></i>【午後】当日の天気でプランを選ぼう！</h2>
-            <div class="plan-selector">
-                <div class="plan-card plan-a"><div class="icon-main"><i class="fa-solid fa-sun"></i></div><span class="tag">晴れプラン</span><h4>アクティブ＆自然満喫</h4><p>闘竜灘の迫力と日本へそ公園で、西脇の自然を遊びつくす！</p><a href="#hare" class="button">このプランを見る</a></div>
-                <div class="plan-card plan-b"><div class="icon-main"><i class="fa-solid fa-cloud-rain"></i></div><span class="tag">雨プラン</span><h4>アート＆サイエンス探訪</h4><p>雨でもOK！アートと宇宙の不思議に触れる、インドア知的好奇心コース！</p><a href="#ame" class="button">このプランを見る</a></div>
-            </div>
-        </section>
+<h2>午後</h2>
+<div class="choices">
+<a class="card" href="#hare"><span class="k">晴れの日</span><span class="t">闘竜灘・日本へそ公園</span><span class="d">外を歩いて回る</span></a>
+<a class="card" href="#ame"><span class="k">雨の日</span><span class="t">美術館・プラネタリウム</span><span class="d">屋内だけで回る</span></a>
+</div>
 
-        <!-- 晴れプラン -->
-        <section id="hare" class="section">
-            <h2 style="border-color: var(--plan-a-color);"><i class="fa-solid fa-sun" style="color: var(--plan-a-color);"></i>【晴れプラン☀️】午後の観光</h2>
-            <ul class="timeline">
-                <li><div class="icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-water"></i></div><div class="content"><span class="time-info">13:45</span><h4><i class="fa-solid fa-camera-retro"></i> 観光① 闘龍灘</h4><p>奇岩の間を激流が走る景勝地。吊り橋からの眺めはスリル満点！入場無料。</p><div class="facility-details"><a href="https://www.kato-kanko.jp/2017/03/toryunada/" target="_blank"><i class="fa-solid fa-globe"></i>関連サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13081.819272458015!2d134.9529478724297!3d34.9452075544352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3555348a800204d5%3A0xf51bb5f2b769d89c!2z6ZeY56uc54GY!5e0!3m2!1sja!2sjp!4v1749887227419!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-                <li><div class="icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-location-crosshairs"></i></div><div class="content"><span class="time-info">15:00</span><h4><i class="fa-solid fa-monument"></i> 観光② 日本へそ公園</h4><p>日本の経緯度の中心「日本のへそ」で記念撮影はマスト！</p><div class="facility-details"><a href="https://www.city.nishiwaki.lg.jp/shisetsuannai/kouencamp/1359286909070.html" target="_blank"><i class="fa-solid fa-globe"></i>関連サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13081.819272458015!2d134.9529478724297!3d34.9452075544352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554ab55965c405%3A0xb024e41124512931!2z5pel5pys44G444Gd5YWs5ZyS!5e0!3m2!1sja!2sjp!4v1749887281062!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-                <li><div class="icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-store"></i></div><div class="content"><span class="time-info">16:15</span><h4><i class="fa-solid fa-leaf"></i> 観光③ 道の駅 北はりまエコミュージアム</h4><p>地元の新鮮な野菜や特産品が揃う。ドライブの休憩やお土産探しにぴったり！</p><div class="facility-details"><a href="https://michinoeki-kitaharima.com/" target="_blank"><i class="fa-solid fa-globe"></i>公式サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13071.847042659569!2d134.97687597253508!3d35.00766234068079!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554ac71616ae43%3A0x94ebd28d5f633c70!2z6YGT44Gu6aeFIOWMl-OBr-OCiuOBvuOCqOOCs-ODn-ODpeODvOOCuOOCouODoA!5e0!3m2!1sja!2sjp!4v1749887578622!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-            </ul>
-        </section>
+<h3 id="hare">晴れの日</h3>
+<ol class="sched">
+<li><span class="tm">13:45</span><b>闘竜灘</b><p>岩の間を急流が流れる場所。吊り橋から見下ろせる。無料。</p>
+<a href="https://www.kato-kanko.jp/2017/03/toryunada/" target="_blank" rel="noopener">紹介ページ</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13081.819272458015!2d134.9529478724297!3d34.9452075544352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3555348a800204d5%3A0xf51bb5f2b769d89c!2z6ZeY56uc54GY!5e0!3m2!1sja!2sjp!4v1749887227419!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="闘竜灘の地図"></iframe></details></li>
+<li><span class="tm">15:00</span><b>日本へそ公園</b><p>日本の経緯度の中心（東経 135 度・北緯 35 度）。</p>
+<a href="https://www.city.nishiwaki.lg.jp/shisetsuannai/kouencamp/1359286909070.html" target="_blank" rel="noopener">市のページ</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13081.819272458015!2d134.9529478724297!3d34.9452075544352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554ab55965c405%3A0xb024e41124512931!2z5pel5pys44G444Gd5YWs5ZyS!5e0!3m2!1sja!2sjp!4v1749887281062!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="日本へそ公園の地図"></iframe></details></li>
+<li><span class="tm">16:15</span><b>道の駅 北はりまエコミュージアム</b><p>地元の野菜や特産品。休憩とお土産。</p>
+<a href="https://michinoeki-kitaharima.com/" target="_blank" rel="noopener">公式サイト</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13071.847042659569!2d134.97687597253508!3d35.00766234068079!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554ac71616ae43%3A0x94ebd28d5f633c70!2z6YGT44Gu6aeFIOWMl-OBr-OCiuOBvuOCqOOCs-ODn-ODpeODvOOCuOOCouODoA!5e0!3m2!1sja!2sjp!4v1749887578622!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="道の駅 北はりまエコミュージアムの地図"></iframe></details></li>
+</ol>
 
-        <!-- 雨プラン -->
-        <section id="ame" class="section">
-            <h2 style="border-color: var(--plan-b-color);"><i class="fa-solid fa-cloud-rain" style="color: var(--plan-b-color);"></i>【雨プラン☔️】午後の観光</h2>
-             <ul class="timeline">
-                <li><div class="icon" style="background-color: var(--plan-b-color);"><i class="fa-solid fa-palette"></i></div><div class="content"><span class="time-info">13:45</span><h4><i class="fa-solid fa-building-columns"></i> 観光① 岡之山美術館</h4><p>横尾忠則の作品を展示。建物自体がアートで写真映えも◎。(入館料: 200円)</p><div class="facility-details"><a href="http://www.nishiwaki-cs.or.jp/okanoyama-museum/information/" target="_blank"><i class="fa-solid fa-globe"></i>公式サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13072.729149167622!2d134.9876421725259!3d35.002141741897816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554aca8bfb3c27%3A0x374e295f12dd69a7!2z6KW_6ISH5biC5bKh5LmL5bGx576O6KGT6aSo!5e0!3m2!1sja!2sjp!4v1749887903246!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-                <li><div class="icon" style="background-color: var(--plan-b-color);"><i class="fa-solid fa-satellite-dish"></i></div><div class="content"><span class="time-info">14:45</span><h4><i class="fa-solid fa-star"></i> 観光② テラ・ドーム</h4><p>大迫力のプラネタリウムで宇宙旅行へ！(入館料: 200円) ※美術館とのセット券300円がお得！</p><div class="facility-details"><a href="http://www.nishiwaki-cs.or.jp/terra/" target="_blank"><i class="fa-solid fa-globe"></i>公式サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13073.060830463797!2d134.98870717252234!3d35.00006574235496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554ab56a063b89%3A0x1606c6d087e899d4!2z44Gr44GX44KP44GN57WM57ev5bqm5Zyw55CD56eR5a2m6aSoIOODhuODqeODu-ODieODvOODoA!5e0!3m2!1sja!2sjp!4v1749888057819!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-                <li><div class="icon" style="background-color: var(--plan-b-color);"><i class="fa-solid fa-shirt"></i></div><div class="content"><span class="time-info">16:10</span><h4><i class="fa-solid fa-store"></i> 観光③ 播州織工房館</h4><p>西脇の伝統産業「播州織」に触れる。入場無料で、おしゃれな小物はお土産に最適！</p><div class="facility-details"><a href="http://www.umekichi-tmo.jp/kouboukan/" target="_blank"><i class="fa-solid fa-globe"></i>公式サイト</a><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13075.209121562106!2d134.96334047249968!3d34.986616945317685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x355535656503e9fb%3A0xa7d800a49d234d34!2z5pKt5bee57mU5bel5oi_6aSo!5e0!3m2!1sja!2sjp!4v1749888316802!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></li>
-            </ul>
-        </section>
+<h3 id="ame">雨の日</h3>
+<ol class="sched">
+<li><span class="tm">13:45</span><b>岡之山美術館</b><p>横尾忠則の作品を展示。入館料 200 円。</p>
+<a href="http://www.nishiwaki-cs.or.jp/okanoyama-museum/information/" target="_blank" rel="noopener">公式サイト</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13072.729149167622!2d134.9876421725259!3d35.002141741897816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554aca8bfb3c27%3A0x374e295f12dd69a7!2z6KW_6ISH5biC5bKh5LmL5bGx576O6KGT6aSo!5e0!3m2!1sja!2sjp!4v1749887903246!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="岡之山美術館の地図"></iframe></details></li>
+<li><span class="tm">14:45</span><b>テラ・ドーム</b><p>プラネタリウム。入館料 200 円、美術館とのセット券なら 2 館で 300 円。</p>
+<a href="http://www.nishiwaki-cs.or.jp/terra/" target="_blank" rel="noopener">公式サイト</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13073.060830463797!2d134.98870717252234!3d35.00006574235496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35554ab56a063b89%3A0x1606c6d087e899d4!2z44Gr44GX44KP44GN57WM57ev5bqm5Zyw55CD56eR5a2m6aSoIOODhuODqeODu-ODieODvOODoA!5e0!3m2!1sja!2sjp!4v1749888057819!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="テラ・ドームの地図"></iframe></details></li>
+<li><span class="tm">16:10</span><b>播州織工房館</b><p>西脇の播州織の店。無料。小物はお土産向き。</p>
+<a href="http://www.umekichi-tmo.jp/kouboukan/" target="_blank" rel="noopener">公式サイト</a>
+<details class="map"><summary>地図</summary><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13075.209121562106!2d134.96334047249968!3d34.986616945317685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x355535656503e9fb%3A0xa7d800a49d234d34!2z5pKt5bee57mU5bel5oi_6aSo!5e0!3m2!1sja!2sjp!4v1749888316802!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="播州織工房館の地図"></iframe></details></li>
+</ol>
 
-        <section class="section">
-            <h2><i class="fa-solid fa-route"></i>基本スケジュール (帰り〜解散)</h2>
-            <ul class="timeline">
-                <li><div class="icon"><i class="fa-solid fa-road"></i></div><div class="content"><span class="time-info">17:00</span><h4><i class="fa-solid fa-highway"></i> 帰り：滝野社IC → 中国池田IC</h4><p>中国自動車道を大阪方面へ。夕方の渋滞を考慮して、余裕をもって出発しましょう。</p>
-                <div class="highway-route">
-                 <ul>
-                    <li><div class="route-icon"><i class="fa-solid fa-car-on"></i></div><div class="route-info"><span class="location">滝野社IC</span><span class="road-name">中国自動車道</span></div></li>
-                    <li><div class="route-icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-mug-saucer"></i></div><div class="route-info"><span class="location">社PA (17:03頃)</span><span class="road-name">出発後すぐの休憩所</span></div></li>
-                    <li><div class="route-icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-mug-saucer"></i></div><div class="route-info"><span class="location">赤松PA (17:16頃)</span><span class="road-name">最後のお土産探しに</span></div></li>
-                    <li><div class="route-icon" style="background-color: var(--plan-a-color);"><i class="fa-solid fa-mug-saucer"></i></div><div class="route-info"><span class="location">西宮名塩SA (17:30頃)</span><span class="road-name">大阪まであと一息</span></div></li>
-                    <li><div class="route-icon"><i class="fa-solid fa-flag-checkered"></i></div><div class="route-info"><span class="location">中国池田IC</span><span class="road-name">到着 (17:53頃)</span></div></li>
-                 </ul>
-                </div>
-                <div class="sub-info">
-                    <p><i class="fa-solid fa-traffic-light"></i><span style="color:var(--warning-color); font-weight:bold;">渋滞予測：</span>西宮山口JCT〜宝塚IC間で渋滞の可能性大。特に宝塚西トンネル付近で混雑が予想され、通常37分のところ、<strong>約53分（+16分）</strong>かかる見込みです。</p>
-                    <p><i class="fa-solid fa-triangle-exclamation"></i><span style="font-weight:bold;">運転注意：</span>宝塚西トンネル付近は長い下り坂とカーブが連続します。渋滞時の追突事故に注意し、車間距離を十分に保ちましょう。</p>
-                </div>
-              </div></li>
-                <li><div class="icon"><i class="fa-solid fa-burger"></i></div><div class="content"><span class="time-info">18:15頃</span><h4><i class="fa-solid fa-comments"></i> 夕食</h4><p>中国池田ICで高速を降りて、駐車場のあるお店で夕食。ファミレスや焼肉など、気分で決めよう！</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-house-user"></i></div><div class="content"><span class="time-info">20:30頃</span><h4><i class="fa-solid fa-people-arrows"></i> メンバー降ろし①</h4><p>夕食後、下道で玉出周辺へ向かい、1人目を降ろします。</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-house-user"></i></div><div class="content"><span class="time-info">20:50頃</span><h4><i class="fa-solid fa-people-arrows"></i> メンバー降ろし②</h4><p>玉出周辺から平野駅周辺へ向かい、2人目を降ろします。</p></div></li>
-                <li><div class="icon"><i class="fa-solid fa-flag-checkered"></i></div><div class="content"><span class="time-info">21:30</span><h4><i class="fa-solid fa-moon"></i> レンタカー返却</h4><p>最後にレンタカーを返却。お疲れ様でした！</p></div></li>
-            </ul>
-        </section>
+<h2>帰り</h2>
+<ol class="sched">
+<li><span class="tm">17:00</span><b>滝野社 IC → 中国池田 IC</b><p>夕方は混むので早めに出る。</p>
+<ul class="stops">
+<li>社 PA<span>17:03</span></li>
+<li>赤松 PA<span>17:16</span></li>
+<li>西宮名塩 SA<span>17:30</span></li>
+<li>中国池田 IC<span>17:53</span></li>
+</ul></li>
+<li><span class="tm">18:15</span><b>夕食</b><p>池田 IC で降りて、駐車場のある店で。ファミレスか焼肉あたりをその場で決める。</p></li>
+<li><span class="tm">20:30</span><b>1 人目を送る</b><p>一般道で玉出のあたりへ。</p></li>
+<li><span class="tm">20:50</span><b>2 人目を送る</b><p>玉出から平野駅のあたりへ。</p></li>
+<li><span class="tm">21:30</span><b>レンタカーを返す</b></li>
+</ol>
+<div class="note"><b>渋滞</b>：西宮山口 JCT〜宝塚 IC の間、とくに宝塚西トンネルのあたりが混みやすく、37 分の予定が 53 分ほど（+16 分）になる見込み。長い下り坂とカーブが続くので、車間距離を多めにとる。</div>
 
-        <section class="section">
-            <h2><i class="fa-solid fa-calculator"></i>旅の費用サマリー</h2>
-            <div class="info-box">
-                <h3><i class="fa-solid fa-car"></i> 車関連費 (全体)</h3>
-                <table>
-                    <tr><th>レンタカー代 (12時間)</th><td>2,970円</td></tr>
-                    <tr><th>高速料金 (往復ETC休日)</th><td>2,180円</td></tr>
-                    <tr><th>ガソリン代 (約180km走行)</th><td>約 2,600円</td></tr>
-                    <tr class="total"><th>車関連費 合計</th><td><strong>7,750円</strong></td></tr>
-                </table>
-            </div>
-            <div class="info-box">
-                <h3><i class="fa-solid fa-user"></i> 1人あたりの費用 (目安)</h3>
-                <table>
-                    <tr><th>車関連費 (7,750円÷4人)</th><td>約 1,940円</td></tr>
-                    <tr><th>昼食代 (ラーメン)</th><td>約 1,000円</td></tr>
-                    <tr><th>夕食代 (チェーン店など)</th><td>約 1,500円</td></tr>
-                    <tr><th>観光費</th><td>0円 〜 300円</td></tr>
-                    <tr class="total"><th>1人あたり 合計</th><td><strong>約 4,440円 〜 4,740円</strong></td></tr>
-                </table>
-            </div>
-        </section>
-
-        <footer class="section" style="text-align:center; background-color:#eef7ff;">
-            <p style="font-family: 'M PLUS Rounded 1c', sans-serif; font-weight:700; font-size: 1.2em;">安全運転で、最高の思い出を！ 🚗💨</p>
-        </footer>
-
-    </div>
-
+<h2>費用</h2>
+<table class="t">
+<tr><th>車にかかるお金</th><th class="num">金額</th></tr>
+<tr><td>レンタカー（12 時間）</td><td class="num">2,970 円</td></tr>
+<tr><td>高速（往復・ETC 休日）</td><td class="num">2,180 円</td></tr>
+<tr><td>ガソリン（約 180 km）</td><td class="num">約 2,600 円</td></tr>
+<tr class="sum"><td>合計</td><td class="num">7,750 円</td></tr>
+</table>
+<table class="t">
+<tr><th>1 人あたり（目安）</th><th class="num">金額</th></tr>
+<tr><td>車（7,750 円 ÷ 4 人）</td><td class="num">約 1,940 円</td></tr>
+<tr><td>昼食（ラーメン）</td><td class="num">約 1,000 円</td></tr>
+<tr><td>夕食</td><td class="num">約 1,500 円</td></tr>
+<tr><td>観光</td><td class="num">0〜300 円</td></tr>
+<tr class="sum"><td>合計</td><td class="num">約 4,440〜4,740 円</td></tr>
+</table>
+</article>
+</main>
+<footer class="site">notes</footer>
 </body>
 </html>

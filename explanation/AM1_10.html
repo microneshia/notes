@@ -1,136 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>周期2πの区分的関数の複素フーリエ級数 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000010">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>複素フーリエ級数 | notes</title>
+<meta name="description" content="区分的な関数を複素形式で展開し、実数形式との対応を確かめる。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=応用数学Ⅰ#notes">応用数学Ⅰ</a></p><h1>複素フーリエ級数</h1>
+<p class="lead">区間ごとに式が変わる 2 つの関数を、複素フーリエ級数に展開します。求めた係数を実数の形に戻して答えを確かめ、2 つの関数の関係からも同じ結果が出ることを見ます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#formula">使う公式</a></li>
+<li><a href="#q1">問題 1：\(-1\) と \(1\) を繰り返す関数</a></li>
+<li><a href="#q2">問題 2：\(0\) と \(1\) を繰り返す関数</a></li>
+<li><a href="#summary">まとめ</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>周期2πの区分的関数の複素フーリエ級数</h1>
+<h2 id="formula">使う公式</h2>
+<div class="box"><span class="label">複素フーリエ級数（周期 2π）</span>
+\[
+f(x)\sim\sum_{n=-\infty}^{\infty}c_ne^{inx}
+\]
+\[
+c_n=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}\,dx
+\]
+</div>
+<p>実数の形の係数とは \(c_0=\dfrac{a_0}{2}\)、\(c_n=\dfrac{a_n-ib_n}{2}\)、\(c_{-n}=\overline{c_n}\)（\(f\) が実数値のとき）の関係があります。計算では次の 2 つをよく使います。</p>
+\[
+e^{\pm in\pi}=(-1)^n
+\]
+\[
+\int e^{-inx}\,dx=\frac{e^{-inx}}{-in}=\frac{i\,e^{-inx}}{n}\quad(n\ne0)
+\]
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q1">問題 1</h2>
+<div class="box problem"><span class="label">問題</span>
+周期 \(2\pi\) の関数
+\[
+f(x)=\begin{cases}-1&(-\pi&lt;x&lt;0)\\ \ \ 1&(0&lt;x&lt;\pi)\end{cases}
+\]
+を複素フーリエ級数に展開せよ。</div>
 
-        <p>
-            この記事では、周期が \(2\pi\) で区間によって定義が異なる2つの関数について、複素フーリエ級数を求める詳細な計算過程を解説します。
-        </p>
+<h3>\(n=0\) のとき</h3>
+\[
+\begin{aligned}
+c_0&=\frac{1}{2\pi}\left(\int_{-\pi}^{0}(-1)\,dx+\int_0^{\pi}1\,dx\right)\\
+&=\frac{1}{2\pi}(-\pi+\pi)=0
+\end{aligned}
+\]
 
-        <section id="section1">
-            <h2>1. 複素フーリエ級数の基本公式</h2>
-            <p>
-                周期が \(2\pi\) (\(L=\pi\)) の関数 \(f(x)\) の複素フーリエ級数は、係数 \(c_n\) を用いて次のように表されます。
-            </p>
-            <div class="math-block">
-                $$ f(x) = \sum_{n=-\infty}^{\infty} c_n e^{inx} \quad , \quad c_n = \frac{1}{2\pi} \int_{-\pi}^{\pi}
-                f(x) e^{-inx} dx $$
-            </div>
-        </section>
+<h3>\(n\ne0\) のとき</h3>
+<p>区間ごとに積分します。</p>
+\[
+\int_0^{\pi}e^{-inx}\,dx=\Bigl[\frac{i\,e^{-inx}}{n}\Bigr]_0^{\pi}=\frac{i\bigl((-1)^n-1\bigr)}{n}
+\]
+\[
+\int_{-\pi}^{0}e^{-inx}\,dx=\Bigl[\frac{i\,e^{-inx}}{n}\Bigr]_{-\pi}^{0}=\frac{i\bigl(1-(-1)^n\bigr)}{n}
+\]
+<p>1 つ目から 2 つ目を引いて \(2\pi\) で割ります。</p>
+\[
+c_n=\frac{1}{2\pi}\cdot\frac{2i\bigl((-1)^n-1\bigr)}{n}=\frac{i\bigl((-1)^n-1\bigr)}{\pi n}
+\]
+<div class="box answer"><span class="label">答え</span>
+\[
+c_n=\begin{cases}-\dfrac{2i}{\pi n}&(n\text{ が奇数})\\[2mm] 0&(n\text{ が偶数、}n=0\text{ も含む})\end{cases}
+\]
+\[
+f(x)\sim-\frac{2i}{\pi}\sum_{n\text{ 奇数}}\frac{e^{inx}}{n}
+\]
+</div>
 
-        <section id="section2">
-            <h2>2. 問題 (a) の解説と解答</h2>
-            <p><strong>関数:</strong></p>
-            <div class="math-block">
-                $$ f(x) = \begin{cases} -1 & (-\pi &lt; x &lt; 0) \\ 1 & (0 &lt; x &lt; \pi) \end{cases} $$ </div>
-                    <p>
-                        この関数は<span class="important">奇関数</span>なので、計算すると \(c_0 = 0\)、そして \(c_n\) は純虚数になることが予想されます。
-                    </p>
-                    <h3>フーリエ係数 \(c_n\) の計算</h3>
-                    <p>
-                        \(n=0\) の場合、\(c_0 = \frac{1}{2\pi} (\int_{-\pi}^{0} (-1)dx + \int_{0}^{\pi} 1 dx) = 0\)。<br>
-                        \(n \neq 0\) の場合、
-                    </p>
-                    <div class="math-block">
-                        $$ c_n = \frac{1}{2\pi} \left( \int_{-\pi}^{0} (-1)e^{-inx} dx + \int_{0}^{\pi} (1)e^{-inx} dx
-                        \right) = \frac{i}{\pi n} ((-1)^n - 1) $$
-                    </div>
-                    <h3>結論 (a)</h3>
-                    <p>
-                        \(n\)が偶数のとき\(c_n=0\)、奇数のとき\(c_n = -\frac{2i}{\pi n}\)となります。
-                    </p>
-                    <div class="math-block">
-                        $$ c_n = \begin{cases} -\frac{2i}{\pi n} & (n \text{ が奇数}) \\ 0 & (n \text{ が偶数}) \end{cases} $$
-                    </div>
-        </section>
+<h3>実数の形に戻して確かめる</h3>
+<p>\(n\) と \(-n\) の項を組にすると、\(e^{inx}-e^{-inx}=2i\sin nx\) より</p>
+\[
+\begin{aligned}
+c_ne^{inx}+c_{-n}e^{-inx}&=-\frac{2i}{\pi n}\bigl(e^{inx}-e^{-inx}\bigr)\\
+&=\frac{4}{\pi n}\sin nx
+\end{aligned}
+\]
+\[
+f(x)\sim\frac4\pi\left(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots\right)
+\]
+<p>奇関数なので sin の項だけになり、これは方形波のよく知られた展開と一致します。跳びのある \(x=0,\ \pm\pi\) では平均の 0 に収束します。</p>
+<div class="plot" id="p1"></div>
 
-        <section id="section3">
-            <h2>3. 問題 (b) の解説と解答</h2>
-            <p><strong>関数:</strong></p>
-            <div class="math-block">
-                $$ f(x) = \begin{cases} 0 & (-\pi &lt; x &lt; 0) \\ 1 & (0 &lt; x &lt; \pi) \end{cases} $$ </div>
-                    <h3>フーリエ係数 \(c_n\) の計算</h3>
-                    <p>
-                        \(n=0\) の場合、\(c_0 = \frac{1}{2\pi} \int_{0}^{\pi} 1 dx = \frac{1}{2}\)。<br>
-                        \(n \neq 0\) の場合、
-                    </p>
-                    <div class="math-block">
-                        $$ c_n = \frac{1}{2\pi} \int_{0}^{\pi} (1)e^{-inx} dx = \frac{i}{2\pi n} ((-1)^n - 1) $$
-                    </div>
-                    <h3>結論 (b)</h3>
-                    <p>
-                        \(n\)が偶数のとき\(c_n=0\)、奇数のとき\(c_n = -\frac{i}{\pi n}\)となります。
-                    </p>
-                    <div class="math-block">
-                        $$ c_0 = \frac{1}{2}, \quad c_n = \begin{cases} -\frac{i}{\pi n} & (n \text{ が奇数}) \\ 0 & (n
-                        \text{ が偶数}, n \neq 0) \end{cases} $$
-                    </div>
-        </section>
+<h2 id="q2">問題 2</h2>
+<div class="box problem"><span class="label">問題</span>
+周期 \(2\pi\) の関数
+\[
+f(x)=\begin{cases}0&(-\pi&lt;x&lt;0)\\ 1&(0&lt;x&lt;\pi)\end{cases}
+\]
+を複素フーリエ級数に展開せよ。</div>
 
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>この記事では、2つの区分的な周期関数について、複素フーリエ級数を求める手順を解説しました。計算の要点は以下の通りです。</p>
-            <ul>
-                <li>周期 \(2\pi\) の関数の複素フーリエ係数の公式を正しく適用する。</li>
-                <li>\(c_0\) と \(c_n\) (\(n \neq 0\)) は分けて計算する。</li>
-                <li><span class="highlight">\(e^{\pm in\pi} = (-1)^n\)</span> を活用する。</li>
-                <li>関数の対称性（偶関数・奇関数）に注目すると、計算の見通しが良くなる。</li>
-            </ul>
-        </section>
-    </main>
+<h3>係数を求める</h3>
+\[
+c_0=\frac{1}{2\pi}\int_0^{\pi}1\,dx=\frac12
+\]
+<p>\(n\ne0\) では、問題 1 で求めた \((0,\pi)\) の積分だけが残ります。</p>
+\[
+c_n=\frac{1}{2\pi}\cdot\frac{i\bigl((-1)^n-1\bigr)}{n}=\frac{i\bigl((-1)^n-1\bigr)}{2\pi n}
+\]
+<div class="box answer"><span class="label">答え</span>
+\[
+c_0=\frac12,\qquad c_n=\begin{cases}-\dfrac{i}{\pi n}&(n\text{ が奇数})\\[2mm] 0&(n\text{ が 0 でない偶数})\end{cases}
+\]
+\[
+f(x)\sim\frac12+\frac2\pi\left(\sin x+\frac{\sin3x}{3}+\cdots\right)
+\]
+</div>
 
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
+<h3>問題 1 との関係</h3>
+<p>問題 1 の関数を \(g(x)\) とすると、\(f(x)=\dfrac{1+g(x)}{2}\) です。定数 1 は \(c_0\) にだけ効くので、\(f\) の係数は「\(c_0\) は \(\frac12\)、それ以外は \(g\) の係数の半分」になり、上の答えと一致します。</p>
+<div class="plot" id="p2"></div>
 
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
+<h2 id="summary">まとめ</h2>
+<ul>
+<li>\(c_0\) は \(e^{-inx}\) の積分公式が使えない（\(n\) で割れない）ので、別に計算する。</li>
+<li>端点の値は \(e^{\pm in\pi}=(-1)^n\) でまとめる。</li>
+<li>\(n\) と \(-n\) の項を組にすると実数の形に戻せる。答えの確かめに使える。</li>
+</ul>
 
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var PI = Math.PI;
+  fourierPlot(document.getElementById("p1"), {
+    f: function (x) { return x < 0 ? -1 : 1; }, a0: 0, b: function (n) { return n % 2 ? 4 / (PI * n) : 0; },
+    yRange: [-1.5, 1.5], yTicks: [{ v: 1, label: "1" }, { v: -1, label: "−1" }], start: 5 });
+  fourierPlot(document.getElementById("p2"), {
+    f: function (x) { return x < 0 ? 0 : 1; }, a0: 1, b: function (n) { return n % 2 ? 2 / (PI * n) : 0; },
+    yRange: [-0.3, 1.3], yTicks: [{ v: 1, label: "1" }], start: 5 });
+});
+</script>
+
+<nav class="pager"><a class="prev" href="AM1_09.html"><small>前</small>半区間展開</a><a class="next" href="AM1_11.html"><small>次</small>RLC 回路の強制振動</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

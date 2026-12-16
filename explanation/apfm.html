@@ -1,161 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>AM波、PM波、FM波の違い - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000012">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AM・PM・FM の違い | notes</title>
+<meta name="description" content="振幅・位相・周波数のどれを変えるかで、波形と性質がどう変わるか。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=情報通信工学#notes">情報通信工学</a></p><h1>AM・PM・FM の違い</h1>
+<p class="lead">搬送波 \(A_c\cos(2\pi f_ct)\) の振幅・位相・周波数のどれを信号で動かすかで、AM・PM・FM に分かれます。式と波形を並べて比べ、帯域幅や雑音への強さの違いがどこから来るのかをまとめます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#why">変調とは</a></li>
+<li><a href="#am">AM（振幅変調）</a></li>
+<li><a href="#fm">FM（周波数変調）</a></li>
+<li><a href="#pm">PM（位相変調）</a></li>
+<li><a href="#compare">比較</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>AM波、PM波、FM波の違い</h1>
+<h2 id="why">変調とは</h2>
+<p>音声などの信号（ベースバンド信号）は周波数が低く、そのままでは効率よく電波として送れません。そこで高い周波数の搬送波に信号を乗せて送ります。これが変調です。以下では次の 2 つを使います。</p>
+\[
+\begin{aligned}
+c(t)&=A_c\cos(2\pi f_ct)\\
+m(t)&=A_m\cos(2\pi f_mt)\quad(f_m\ll f_c)
+\end{aligned}
+\]
+<p>どの方式も \(A(t)\cos\theta(t)\) の形をしていて、振幅 \(A(t)\) を動かすのが AM、位相 \(\theta(t)\) を動かすのが PM と FM です。位相を時間で微分したもの \(\frac{1}{2\pi}\frac{d\theta}{dt}\) を <b>瞬時周波数</b> といいます。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="am">AM（振幅変調）</h2>
+\[
+s_{\mathrm{AM}}(t)=\bigl[A_c+k_am(t)\bigr]\cos(2\pi f_ct)
+\]
+<p>包絡線（波の外形）が信号の形になります。\(m(t)\) が 1 本の余弦波なら、積和の公式で</p>
+\[
+\begin{aligned}
+s_{\mathrm{AM}}&=A_c\cos2\pi f_ct\\
+&\quad+\tfrac{k_aA_m}{2}\cos2\pi(f_c+f_m)t\\
+&\quad+\tfrac{k_aA_m}{2}\cos2\pi(f_c-f_m)t
+\end{aligned}
+\]
+<p>となり、周波数は \(f_c\) とその両側 \(f_c\pm f_m\) だけです。帯域幅は信号の最高周波数の 2 倍、\(B_{\mathrm{AM}}=2f_{m,\max}\) です。</p>
+<div class="plot" id="pam"></div>
 
-        <p>
-            AM波、PM波、FM波は、情報を電波に乗せて送るための「変調方式」の一種です。本解説では、それぞれの基本的な仕組みから、情報通信工学の観点からの詳細な特性までを、数式を交えて深く掘り下げていきます。
-        </p>
+<h2 id="fm">FM（周波数変調）</h2>
+<p>瞬時周波数が信号に比例して動くようにします。位相は周波数の積分なので、信号を積分したものを位相に入れます。</p>
+\[
+s_{\mathrm{FM}}(t)=A_c\cos\Bigl(2\pi f_ct+2\pi k_f\int_0^tm(\tau)\,d\tau\Bigr)
+\]
+<p>瞬時周波数は \(f_c+k_fm(t)\) で、最大の周波数のずれ（周波数偏移）は \(\Delta f=k_fA_m\) です。振幅は一定で、信号が大きいところで波が詰まり、小さいところで疎になります。</p>
+<p>スペクトルは理論上どこまでも広がりますが、実際に必要な帯域幅はカーソンの法則で見積もります。</p>
+\[
+B_{\mathrm{FM}}\approx2(\Delta f+f_{m,\max})
+\]
+<div class="plot" id="pfm"></div>
 
-        <section id="s1">
-            <h2>変調 (Modulation) の基礎</h2>
-            <p>音声やデータなどの情報信号（ベースバンド信号）は、そのままでは遠くまで効率的に伝送できません。そこで、情報を「キャリア波（搬送波）」と呼ばれる高周波の電波に乗せることで、伝送に適した形に変換します。この操作を「変調」と呼びます。
-            </p>
+<h2 id="pm">PM（位相変調）</h2>
+<p>位相そのものを信号に比例させます。</p>
+\[
+s_{\mathrm{PM}}(t)=A_c\cos\bigl(2\pi f_ct+k_pm(t)\bigr)
+\]
+<p>瞬時周波数は \(f_c+\dfrac{k_p}{2\pi}\dfrac{dm}{dt}\) で、信号の<b>変化の速さ</b>に比例します。余弦波の信号では、周波数が最も高くなるのは信号が最大のときではなく、最も速く増えているとき（下のグラフでは \(t=0.75\) 付近）です。</p>
+<div class="plot" id="ppm"></div>
+<p>FM と PM は、信号を積分するか微分するかの違いだけで、同じ仲間（角度変調）です。</p>
+<ul>
+<li>信号を積分してから PM にかけると FM になる。</li>
+<li>信号を微分してから FM にかけると PM になる。</li>
+</ul>
 
-            <h3>基本となる波の表現</h3>
-            <p>変調を理解するために、キャリア波と情報信号の基本式を確認します。</p>
-            <div class="math-block">
-                $$ c(t) = A_c \cos(2\pi f_c t), \quad m(t) = A_m \cos(2\pi f_m t) $$
-            </div>
-        </section>
+<h2 id="compare">比較</h2>
+<table class="t">
+<tr><th></th><th>AM</th><th>FM</th><th>PM</th></tr>
+<tr><td>動かすもの</td><td>振幅</td><td>周波数</td><td>位相</td></tr>
+<tr><td>信号との関係</td><td>線形</td><td>非線形</td><td>非線形</td></tr>
+<tr><td>帯域幅</td><td>\(2f_m\)（狭い）</td><td>\(2(\Delta f+f_m)\)（広い）</td><td>FM と同程度</td></tr>
+<tr><td>雑音</td><td>弱い</td><td>強い</td><td>強い</td></tr>
+<tr><td>送信電力</td><td>多くが搬送波に使われる</td><td>振幅一定で効率よく増幅できる</td><td>同左</td></tr>
+<tr><td>主な用途</td><td>AM ラジオ、航空無線</td><td>FM ラジオ、無線機</td><td>デジタル通信（PSK など）</td></tr>
+</table>
+<p>雑音の多くは振幅を乱します。AM は振幅に情報があるので、雑音がそのまま信号に混ざります。FM・PM は振幅に情報がないので、受信側で振幅をそろえれば（リミッタ）振幅の雑音を取り除けます。そのかわり、広い帯域幅が必要です。</p>
 
-        <section id="s2">
-            <h2>各変調方式の詳細解説</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var PI = Math.PI, fc = 12, fm = 1, xt = [0, 0.5, 1, 1.5, 2].map(function (v) { return { v: v, label: String(v) }; });
+  var m = function (t) { return Math.cos(2 * PI * fm * t); };
+  var base = { xmin: 0, xmax: 2, yRange: [-1.7, 1.7], xTicks: xt, yTicks: [{ v: 1, label: "1" }, { v: -1, label: "−1" }], xLabel: "t" };
+  curvePlot(document.getElementById("pam"), Object.assign({ curves: [
+    { f: function (t) { return (1 + 0.5 * m(t)) * Math.cos(2 * PI * fc * t); }, label: "AM 波", color: "--plot-s", width: 1.3 },
+    { f: function (t) { return 1 + 0.5 * m(t); }, label: "包絡線（信号）", color: "--warn", dash: [6, 4] }] }, base));
+  curvePlot(document.getElementById("pfm"), Object.assign({ curves: [
+    { f: function (t) { return Math.cos(2 * PI * fc * t + 5 * Math.sin(2 * PI * fm * t)); }, label: "FM 波", color: "--plot-s", width: 1.3 },
+    { f: function (t) { return 1.3 * m(t); }, label: "信号", color: "--warn", dash: [6, 4] }] }, base));
+  curvePlot(document.getElementById("ppm"), Object.assign({ curves: [
+    { f: function (t) { return Math.cos(2 * PI * fc * t + 5 * m(t)); }, label: "PM 波", color: "--plot-s", width: 1.3 },
+    { f: function (t) { return 1.3 * m(t); }, label: "信号", color: "--warn", dash: [6, 4] }] }, base));
+});
+</script>
 
-            <h3>1. AM波 (Amplitude Modulation: 振幅変調)</h3>
-            <p>情報信号 $m(t)$ の振幅に応じて、キャリア波の<span class="highlight">振幅</span>を変化させます。AM波 $s_{AM}(t)$ は次のように表されます。</p>
-            <div class="math-block">
-                $$s_{AM}(t) = [A_c + k_a m(t)] \cos(2\pi f_c t)$$
-            </div>
-            <p>AM波の帯域幅は情報信号の最高周波数の2倍、\(B_{AM} = 2f_{m,max}\) となります。</p>
-
-            <h3>2. FM波 (Frequency Modulation: 周波数変調)</h3>
-            <p>情報信号 $m(t)$ の振幅に応じて、キャリア波の<span class="highlight">瞬時周波数</span>を変化させます。振幅は一定です。</p>
-            <div class="math-block">
-                $$s_{FM}(t) = A_c \cos \left( 2\pi f_c t + k_f \int m(t) dt \right)$$
-            </div>
-            <p>FM波のスペクトルは理論上無限に広がりますが、実効的な帯域幅は<span class="important">カーソンの法則</span> \(B_{FM} \approx 2(\Delta f +
-                f_{m,max})\) で近似されます。</p>
-
-            <h3>3. PM波 (Phase Modulation: 位相変調)</h3>
-            <p>情報信号 $m(t)$ の振幅に応じて、キャリア波の<span class="highlight">位相</span>を変化させます。振幅は一定です。</p>
-            <div class="math-block">
-                $$s_{PM}(t) = A_c \cos(2\pi f_c t + k_p m(t))$$
-            </div>
-            <p>PM波は、情報信号を<span class="important">微分してからFM変調</span>するのと等価であり、FM波は情報信号を<span
-                    class="important">積分してからPM変調</span>するのと等価という密接な関係があります。</p>
-        </section>
-
-        <section id="s3">
-            <h2>情報通信工学の視点からの比較</h2>
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>特徴</th>
-                            <th>AM波</th>
-                            <th>FM波</th>
-                            <th>PM波</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>変調の分類</strong></td>
-                            <td>線形変調</td>
-                            <td>非線形変調</td>
-                            <td>非線形変調</td>
-                        </tr>
-                        <tr>
-                            <td><strong>ノイズ耐性</strong></td>
-                            <td>弱い</td>
-                            <td>強い</td>
-                            <td>強い</td>
-                        </tr>
-                        <tr>
-                            <td><strong>帯域幅</strong></td>
-                            <td>狭い</td>
-                            <td>広い</td>
-                            <td>広い</td>
-                        </tr>
-                        <tr>
-                            <td><strong>電力効率</strong></td>
-                            <td>悪い (キャリアに電力集中)</td>
-                            <td>良い</td>
-                            <td>良い</td>
-
-                        </tr>
-                        <tr>
-                            <td><strong>回路の複雑さ</strong></td>
-                            <td>比較的シンプル</td>
-                            <td>複雑</td>
-                            <td>複雑</td>
-                        </tr>
-                        <tr>
-                            <td><strong>主な用途</strong></td>
-                            <td>AMラジオ放送、航空無線</td>
-                            <td>FMラジオ放送、テレビ音声</td>
-                            <td>デジタル通信(PSK, QAM)の基礎</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>AMは狭帯域で回路が単純ですがノイズに弱く、FM/PMは広帯域を必要としますがノイズに強く高品質な通信が可能です。これらの特性が、それぞれの方式が特定のアプリケーションに適している理由となっています。</p>
-        </section>
-
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="next" href="IC_10.html"><small>次</small>変調とスペクトル（演習 10）</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

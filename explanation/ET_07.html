@@ -1,155 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>ベクトル解析 問題と詳細解答 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000011">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- このページ固有のスタイル -->
-    <style>
-        /* 元のファイルにあった .equation スタイルを .math-block に近づけて適用 */
-        .equation {
-            background: #f5f5f5;
-            padding: 10px 15px;
-            border-radius: 6px;
-            margin: 10px 0 20px 0;
-            overflow-x: auto;
-            font-size: 1.1em;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ベクトル解析の演習 | notes</title>
+<meta name="description" content="発散・回転・ガウスの定理・ストークスの定理の計算練習。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=電磁界理論#notes">電磁界理論</a></p><h1>ベクトル解析の演習</h1>
+<p class="lead">勾配の線積分、ガウスの発散定理、ストークスの定理を、それぞれ両辺を実際に計算して確かめます。どれも「領域の中での微分の積分＝境界での値」という同じ形の定理です。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#q1">問題 1：勾配の線積分</a></li>
+<li><a href="#q2">問題 2：ガウスの発散定理</a></li>
+<li><a href="#q3">問題 3：ストークスの定理</a></li>
+<li><a href="#summary">まとめ</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>ベクトル解析の問題と詳細解答</h1>
+<h2 id="q1">問題 1：勾配の線積分</h2>
+<div class="box problem"><span class="label">問題</span>
+\(T(x,y)=xy^2+x^2y\)、経路 \(C\)：\(O(0,0)\to A(1,0)\to B(1,1)\)（線分）について
+<ol style="margin:6px 0 0"><li>\(\nabla T\) を求めよ。</li><li>\(\int_C\nabla T\cdot d\mathbf{r}\) を計算せよ。</li><li>\(T(B)-T(O)\) と比べよ。</li></ol></div>
+<h3>勾配</h3>
+\[
+\nabla T=\left(\frac{\partial T}{\partial x},\frac{\partial T}{\partial y}\right)=\bigl(y^2+2xy,\ 2xy+x^2\bigr)
+\]
+<h3>線積分</h3>
+<p>2 本の線分に分けます。</p>
+<ul>
+<li>\(O\to A\)：\(y=0\)、\(x\) が 0 から 1。\(d\mathbf{r}=(dx,0)\) で、\(x\) 成分は \(y^2+2xy=0\) なので積分は 0。</li>
+<li>\(A\to B\)：\(x=1\)、\(y\) が 0 から 1。\(d\mathbf{r}=(0,dy)\) で、\(y\) 成分は \(2y+1\)。</li>
+</ul>
+\[
+\int_C\nabla T\cdot d\mathbf{r}=0+\int_0^1(2y+1)\,dy=\Bigl[y^2+y\Bigr]_0^1=2
+\]
+<h3>端の値との比較</h3>
+<p>\(T(B)=1+1=2\)、\(T(O)=0\) なので \(T(B)-T(O)=2\) で、線積分と一致します。</p>
+<div class="box answer"><span class="label">ポイント</span>
+\[
+\int_C\nabla T\cdot d\mathbf{r}=T(\text{終点})-T(\text{始点})
+\]
+勾配の線積分は経路によらず、端の値だけで決まる。</div>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q2">問題 2：ガウスの発散定理</h2>
+<div class="box problem"><span class="label">問題</span>
+\(\mathbf{E}=(1/x,\,0,\,0)\)、領域 \(V\)：立方体 \(1\le x,y,z\le3\) でガウスの定理
+\[
+\int_V\nabla\cdot\mathbf{E}\,dV=\oint_S\mathbf{E}\cdot\mathbf{n}\,dS
+\]
+を確かめよ。</div>
+<h3>体積積分</h3>
+\[
+\nabla\cdot\mathbf{E}=\frac{\partial}{\partial x}\frac1x=-\frac{1}{x^2}
+\]
+<p>\(y,z\) 方向の積分はそれぞれ長さ 2 を掛けるだけです。</p>
+\[
+\begin{aligned}
+\int_V\nabla\cdot\mathbf{E}\,dV&=2\cdot2\int_1^3\left(-\frac1{x^2}\right)dx\\
+&=4\Bigl[\frac1x\Bigr]_1^3=4\left(\frac13-1\right)=-\frac83
+\end{aligned}
+\]
+<h3>表面積分</h3>
+<p>\(\mathbf{E}\) は \(x\) 成分しかないので、\(y\)・\(z\) が一定の面では \(\mathbf{E}\cdot\mathbf{n}=0\) です。残る 2 面（面積はどちらも 4）は</p>
+<ul>
+<li>\(x=1\)：外向き法線 \(\mathbf{n}=(-1,0,0)\)、\(\mathbf{E}\cdot\mathbf{n}=-1\)。積分は \(-4\)。</li>
+<li>\(x=3\)：外向き法線 \(\mathbf{n}=(1,0,0)\)、\(\mathbf{E}\cdot\mathbf{n}=\tfrac13\)。積分は \(\tfrac43\)。</li>
+</ul>
+<p>合計 \(-4+\tfrac43=-\tfrac83\) で、体積積分と一致します。</p>
+<p class="note">場が \(x\) とともに弱くなるので、入ってくる量（\(x=1\) の面）のほうが出ていく量（\(x=3\) の面）より多く、正味は負（吸い込み）になります。発散が負であることと対応しています。</p>
 
-        <p>
-            この記事では、電磁気学の基礎となるベクトル解析の重要な定理である「勾配の線積分」「ガウスの発散定理」「ストークスの回転定理」について、具体的な問題とその詳細な解答を通して理解を深めます。
-        </p>
+<h2 id="q3">問題 3：ストークスの定理</h2>
+<div class="box problem"><span class="label">問題</span>
+\(\mathbf{E}=(z,\,x,\,y)\)、平面 \(z=3\) 上の正方形 \(S\)（頂点 \((1,1,3),(3,1,3),(3,3,3),(1,3,3)\)）とその周 \(C\) について
+\[
+\int_S(\nabla\times\mathbf{E})\cdot\mathbf{n}\,dS=\oint_C\mathbf{E}\cdot d\mathbf{r}
+\]
+を確かめよ。</div>
+<h3>面積分</h3>
+\[
+\nabla\times\mathbf{E}=\begin{pmatrix}\partial_yE_z-\partial_zE_y\\ \partial_zE_x-\partial_xE_z\\ \partial_xE_y-\partial_yE_x\end{pmatrix}=\begin{pmatrix}1-0\\ 1-0\\ 1-0\end{pmatrix}
+\]
+<p>上から見て反時計回りに周を回るので、法線は \(\mathbf{n}=(0,0,1)\) です。面積は 4 なので</p>
+\[
+\int_S(\nabla\times\mathbf{E})\cdot\mathbf{n}\,dS=\int_S1\,dS=4
+\]
+<h3>線積分</h3>
+<p>4 辺に分けます。\(z=3\) なので \(\mathbf{E}=(3,x,y)\) です。</p>
+<table class="t">
+<tr><th>辺</th><th>動く変数</th><th>使う成分</th><th>積分</th></tr>
+<tr><td>\((1,1)\to(3,1)\)</td><td>\(x:1\to3\)</td><td>\(E_x=3\)</td><td>\(6\)</td></tr>
+<tr><td>\((3,1)\to(3,3)\)</td><td>\(y:1\to3\)</td><td>\(E_y=x=3\)</td><td>\(6\)</td></tr>
+<tr><td>\((3,3)\to(1,3)\)</td><td>\(x:3\to1\)</td><td>\(E_x=3\)</td><td>\(-6\)</td></tr>
+<tr><td>\((1,3)\to(1,1)\)</td><td>\(y:3\to1\)</td><td>\(E_y=x=1\)</td><td>\(-2\)</td></tr>
+</table>
+<p>合計 \(6+6-6-2=4\) で、面積分と一致します。</p>
+<p class="note">\(E_x\) の寄与は行きと帰りで打ち消し合い、残るのは \(E_y=x\) が右の辺（\(x=3\)）と左の辺（\(x=1\)）で違う分です。これが回転の \(z\) 成分 \(\partial_xE_y=1\) に面積 4 を掛けたものになっています。</p>
 
-        <section id="problem1">
-            <h2>問題1：勾配ベクトルとその線積分</h2>
-            <p>スカラー関数 \(T(x, y) = xy^2 + x^2 y\) と、経路 C: O(0,0) → A(1,0) → B(1,1) について考えます。</p>
-            <ol>
-                <li>勾配ベクトル \(\nabla T(x, y)\) を求めよ。</li>
-                <li>経路 C に沿った線積分 \(\displaystyle \int_C (\nabla T) \cdot d\mathbf{r}\) を計算せよ。</li>
-                <li>\(T(B) - T(O)\) を計算し、線積分の値と比較せよ。</li>
-            </ol>
+<h2 id="summary">まとめ</h2>
+<table class="t">
+<tr><th>定理</th><th>左辺（中）</th><th>右辺（境界）</th></tr>
+<tr><td>勾配の線積分</td><td>経路上の \(\nabla T\)</td><td>両端の \(T\)</td></tr>
+<tr><td>ガウス</td><td>体積内の \(\nabla\cdot\mathbf{E}\)</td><td>閉曲面を出る量</td></tr>
+<tr><td>ストークス</td><td>面上の \(\nabla\times\mathbf{E}\)</td><td>周に沿った線積分</td></tr>
+</table>
 
-            <h3>解答</h3>
-            <h4>1. 勾配ベクトルの計算</h4>
-            <div class="math-block">$$ \nabla T(x, y) = \left( \frac{\partial T}{\partial x}, \frac{\partial T}{\partial
-                y} \right) = (y^2 + 2xy, 2xy + x^2) $$</div>
-
-            <h4>2. 経路 C に沿った線積分</h4>
-            <p>経路をO→AとA→Bに分けて計算します。</p>
-            <ul>
-                <li><strong>O→A:</strong> \(y=0, dy=0\)。 \(\int_0^1 (0, t^2) \cdot (dt, 0) = \int_0^1 0 \,dt = 0\)。</li>
-                <li><strong>A→B:</strong> \(x=1, dx=0\)。 \(\int_0^1 (t^2+2t, 2t+1) \cdot (0, dt) = \int_0^1 (2t+1) dt =
-                    [t^2+t]_0^1 = 2\)。</li>
-            </ul>
-            <p>合計の線積分は \(0 + 2 = 2\) となります。</p>
-
-            <h4>3. 関数値の差の計算</h4>
-            <p>\(T(B) = T(1,1) = 1 \cdot 1^2 + 1^2 \cdot 1 = 2\)。<br>
-                \(T(O) = T(0,0) = 0\)。<br>
-                よって、\(T(B) - T(O) = 2\)。</p>
-            <p><span class="highlight">線積分の値と関数値の差が一致し、勾配の線積分が経路に依らない性質が確認できました。</span></p>
-        </section>
-
-        <section id="problem2">
-            <h2>問題2：ガウスの発散定理の確認</h2>
-            <p>ベクトル場 \(\mathbf{E} = (\frac{1}{x}, 0, 0)\) と、領域V: 立方体 \( 1 \leq x,y,z \leq 3 \) でガウスの定理を確認します。</p>
-
-            <h3>解答</h3>
-            <h4>1. 発散の計算と体積積分</h4>
-            <div class="math-block">$$ \nabla \cdot \mathbf{E} = \frac{\partial}{\partial x}\left(\frac{1}{x}\right) =
-                -\frac{1}{x^2} $$</div>
-            <div class="math-block">$$ \int_V \nabla \cdot \mathbf{E} \, dV = \int_1^3\int_1^3\int_1^3
-                \left(-\frac{1}{x^2}\right) dx\,dy\,dz = \left[\frac{1}{x}\right]_1^3 \times (3-1) \times (3-1) =
-                \left(\frac{1}{3}-1\right) \times 4 = -\frac{8}{3} $$</div>
-
-            <h4>2. 表面積分</h4>
-            <p>ベクトル場がx成分しか持たないため、x=1とx=3の面からの流出のみを考えます。</p>
-            <ul>
-                <li><strong>面 x=1:</strong> 法線ベクトル \(\mathbf{n}=(-1,0,0)\)。 \(\iint \mathbf{E} \cdot \mathbf{n} \,dS =
-                    \iint (1,0,0)\cdot(-1,0,0) \,dS = -1 \times (\text{面積}) = -4\)。</li>
-                <li><strong>面 x=3:</strong> 法線ベクトル \(\mathbf{n}=(1,0,0)\)。 \(\iint \mathbf{E} \cdot \mathbf{n} \,dS =
-                    \iint (\frac{1}{3},0,0)\cdot(1,0,0) \,dS = \frac{1}{3} \times (\text{面積}) = \frac{4}{3}\)。</li>
-            </ul>
-            <p>合計の表面積分は \(-4 + \frac{4}{3} = -\frac{8}{3}\) となります。</p>
-            <p><span class="highlight">体積積分と表面積分の値が一致し、ガウスの定理が確認できました。</span></p>
-        </section>
-
-        <section id="problem3">
-            <h2>問題3：ストークスの回転定理の確認</h2>
-            <p>ベクトル場 \(\mathbf{E} = (z, x, y)\) と、\(z=3\) 平面上の正方形Sの境界Cでストークスの定理を確認します。（正方形の頂点: (1,1,3)～(3,3,3)）</p>
-
-            <h3>解答</h3>
-            <h4>1. 回転の計算と面積積分</h4>
-            <div class="math-block">$$ \nabla \times \mathbf{E} = (1, 1, 1) $$</div>
-            <p>面積Sの法線ベクトルは \(\mathbf{n}=(0,0,1)\)。面積は \(2 \times 2 = 4\)。</p>
-            <div class="math-block">$$ \int_S (\nabla \times \mathbf{E}) \cdot \mathbf{n} \,dS = \int_S
-                (1,1,1)\cdot(0,0,1) \,dS = \int_S 1 \,dS = 4 $$</div>
-
-            <h4>2. 線積分</h4>
-            <p>正方形の4辺に沿って線積分を計算します。</p>
-            <ul>
-                <li>(1,1,3)→(3,1,3): \(\int_1^3 (3,t,1)\cdot(dt,0,0) = \int_1^3 3\,dt = 6\)</li>
-                <li>(3,1,3)→(3,3,3): \(\int_1^3 (3,3,t)\cdot(0,dt,0) = \int_1^3 3\,dt = 6\)</li>
-                <li>(3,3,3)→(1,3,3): \(\int_3^1 (3,t,3)\cdot(dt,0,0) = \int_3^1 3\,dt = -6\)</li>
-                <li>(1,3,3)→(1,1,3): \(\int_3^1 (3,1,t)\cdot(0,dt,0) = \int_3^1 1\,dt = -2\)</li>
-            </ul>
-            <p>合計の線積分は \(6 + 6 - 6 - 2 = 4\) となります。</p>
-            <p><span class="highlight">面積積分と線積分の値が一致し、ストークスの定理が確認できました。</span></p>
-        </section>
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="ET_06.html"><small>前</small>重ね合わせの原理とポテンシャル</a><a class="next" href="ET_09.html"><small>次</small>帯電球の電場と電位</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

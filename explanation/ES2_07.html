@@ -1,167 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>電機システムII 宿題7 詳細解説 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000006">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>誘導電動機（宿題 7） | notes</title>
+<meta name="description" content="等価回路から滑り・トルク・効率を求める。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=電機システムⅡ#notes">電機システムⅡ</a></p><h1>誘導電動機（宿題 7）</h1>
+<p class="lead">三相誘導機の宿題 7 の 6 問です。すべり、比例推移による二次抵抗の決め方、損失から効率とトルクを出す計算、拘束試験からの始動トルクの推定、逆相制動での電力の流れを扱います。どの問題も、最初にまとめる電力の流れの関係を使います。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#base">基本の関係</a></li>
+<li><a href="#q1">問題 1：最大トルクと始動抵抗</a></li>
+<li><a href="#q2">問題 2・3：負荷に合わせた二次抵抗</a></li>
+<li><a href="#q4">問題 4：効率とトルク</a></li>
+<li><a href="#q5">問題 5：拘束試験から始動トルク</a></li>
+<li><a href="#q6">問題 6：逆相制動</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>電機システムII 宿題7 詳細解説</h1>
+<h2 id="base">基本の関係</h2>
+<h3>同期速度とすべり</h3>
+\[
+N_s=\frac{120f}{p}\ [\mathrm{rpm}],\qquad s=\frac{N_s-N}{N_s}
+\]
+<p>\(p\) は極数、\(N\) は回転子の速さです。</p>
+<h3>電力の流れ</h3>
+<p>一次側に入った電力から一次銅損と鉄損を引いた残りが、ギャップを通って二次側へ渡ります（二次入力 \(P_{ag}\)）。これがすべりの割合で二次銅損と機械出力に分かれます。</p>
+\[
+P_{c2}=sP_{ag},\qquad P_m=(1-s)P_{ag}
+\]
+<p>したがって \(P_{c2}:P_m=s:(1-s)\) です。トルクは機械出力を回転子の角速度で割ったもので、同じことですが二次入力を同期角速度で割っても求まります。</p>
+\[
+T=\frac{P_m}{\omega}=\frac{P_{ag}}{\omega_s}
+\]
+<h3>比例推移</h3>
+<p>トルクは二次抵抗 \(R_2\) とすべり \(s\) を \(R_2/s\) の形でしか含みません。そのため、二次抵抗を \(k\) 倍にすると、同じトルクが \(k\) 倍のすべりで出ます。すべりが小さい範囲ではトルクは \(s/R_2\) にほぼ比例します。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q1">問題 1：最大トルクと始動抵抗</h2>
+<div class="box problem"><span class="label">条件</span>
+4 極、20 kW、200 V、50 Hz の巻線形三相誘導機。二次巻線を短絡すると 1380 rpm で最大トルクを出す。二次巻線抵抗は 1 相 0.40 Ω。
+<ol style="margin:6px 0 0"><li>最大トルクを出すすべりを求めよ。</li><li>始動時に最大トルクを出すには、二次側に 1 相あたり何 Ω の抵抗を加えればよいか。</li></ol></div>
+<h3>(1) すべり</h3>
+\[
+N_s=\frac{120\times50}{4}=1500\ \mathrm{rpm}
+\]
+\[
+s_m=\frac{1500-1380}{1500}=0.08
+\]
+<div class="box answer"><span class="label">答え</span>\(s_m=0.08\)</div>
+<h3>(2) 外付け抵抗</h3>
+<p>比例推移より、最大トルクを出すすべりは二次抵抗に比例します。始動時（\(s=1\)）に最大トルクを出すには、二次抵抗を \(1/0.08=12.5\) 倍にします。</p>
+\[
+R_2+R=12.5\times0.40=5.0\ \Omega\quad\text{より}\quad R=4.6\ \Omega
+\]
+<div class="box answer"><span class="label">答え</span>1 相あたり 4.6 Ω</div>
 
-        <p>
-            この記事では、電機システムIIの宿題7で出題された三相誘導電動機に関する問題について、詳細な解説を行います。
-            この記事を読むことで、誘導電動機の特性計算（すべり、トルク、効率、抵抗制御など）についての理解を深めることができます。
-        </p>
+<h2 id="q2">問題 2・3：負荷に合わせた二次抵抗</h2>
+<div class="box problem"><span class="label">条件</span>
+すべり 1% で運転している誘導機の二次抵抗を変えて、すべりを 2% にしたい。誘導機のトルクはすべりに比例する範囲とする。二次抵抗を何倍にすればよいか。負荷トルクが (2) 回転数に比例する場合、(3) 回転数の 2 乗に比例する場合について求めよ。</div>
+<p>誘導機のトルクは \(T\propto s/R_2\)、回転数は \(N\propto1-s\) です。前後で「誘導機のトルク＝負荷トルク」が成り立つので、比をとります。</p>
+<h3>問題 2：\(T_L\propto N\)</h3>
+\[
+\frac{s_2/R_2'}{s_1/R_2}=\frac{1-s_2}{1-s_1}
+\]
+\[
+\frac{R_2'}{R_2}=\frac{s_2}{s_1}\cdot\frac{1-s_1}{1-s_2}=2\times\frac{0.99}{0.98}\approx2.02
+\]
+<div class="box answer"><span class="label">答え</span>約 2.02 倍</div>
+<h3>問題 3：\(T_L\propto N^2\)</h3>
+\[
+\frac{R_2'}{R_2}=\frac{s_2}{s_1}\left(\frac{1-s_1}{1-s_2}\right)^2=2\times\left(\frac{0.99}{0.98}\right)^2\approx2.04
+\]
+<div class="box answer"><span class="label">答え</span>約 2.04 倍</div>
+<p>すべりを 2 倍にするだけなら二次抵抗も 2 倍ですが、速度が少し落ちるぶん負荷トルクが減るので、そのぶんだけ余計に抵抗を大きくします。</p>
 
-        <section id="problem1">
-            <h2>問題1. 巻線形誘導機の最大トルクと始動時抵抗</h2>
-            <p><strong>問題文:</strong> 4極、20kW、200V、50Hzの巻線形三相誘導機があり、二次巻線を短絡すると1380rpmで最大トルクを発生する。</p>
-            <section id="problem1-1">
-                <h3>(1-1) 最大トルクを発生するすべり</h3>
-                <p>同期速度 \(N_s = 120f/p = 120 \times 50 / 4 = 1500 \, \text{rpm}\) です。
-                    最大トルク発生時のすべり \(s_m\) は、</p>
-                <div class="math-block">
-                    $$ s_m = \frac{N_s - N_m}{N_s} = \frac{1500 - 1380}{1500} = 0.08 $$
-                </div>
-                <p><strong>解答:</strong> <span class="highlight">0.08</span></p>
-            </section>
-            <section id="problem1-2">
-                <h3>(1-2) 始動時に最大トルクを出すための外付け抵抗</h3>
-                <p>二次巻線抵抗 \(R_2 = 0.40 \, \Omega\) とします。比例推移の原理 \(s_m = R_{2,total} / X_{20}\) を利用します。</p>
-                <p>まず、二次回路の漏れリアクタンス \(X_{20}\) を求めます。</p>
-                <div class="math-block">
-                    $$ X_{20} = \frac{R_2}{s_m} = \frac{0.40 \, \Omega}{0.08} = 5.0 \, \Omega $$
-                </div>
-                <p>始動時(\(s=1\))に最大トルクを出すには、全抵抗が \(R_{2,total}' = 1 \times X_{20} = 5.0 \, \Omega\) となる必要があります。
-                    よって、必要な外付け抵抗 \(R_{ext}\) は、</p>
-                <div class="math-block">
-                    $$ R_{ext} = R_{2,total}' - R_2 = 5.0 - 0.40 = 4.6 \, \Omega $$
-                </div>
-                <p><strong>解答:</strong> <span class="highlight">4.6 Ω</span></p>
-            </section>
-        </section>
+<h2 id="q4">問題 4：効率とトルク</h2>
+<div class="box problem"><span class="label">条件</span>
+5 kW、4 極、60 Hz の誘導機が、定格負荷で 1728 rpm で回っている。一次銅損は二次銅損の 1/2、無負荷損（鉄損と機械損）は 200 W とする。効率とトルクを求めよ。</div>
+<h3>すべりと二次銅損</h3>
+\[
+N_s=\frac{120\times60}{4}=1800\ \mathrm{rpm}
+\]
+\[
+s=\frac{1800-1728}{1800}=0.04
+\]
+<p>\(P_{c2}:P_m=s:(1-s)\) で、機械出力を 5 kW とすると</p>
+\[
+P_{c2}=5000\times\frac{0.04}{0.96}\approx208\ \mathrm W
+\]
+<h3>入力と効率</h3>
+<table class="t">
+<tr><th>項目</th><th>電力</th></tr>
+<tr><td>出力</td><td>5000 W</td></tr>
+<tr><td>二次銅損</td><td>208 W</td></tr>
+<tr><td>一次銅損（二次の 1/2）</td><td>104 W</td></tr>
+<tr><td>無負荷損</td><td>200 W</td></tr>
+<tr><td>入力（合計）</td><td>5512 W</td></tr>
+</table>
+\[
+\eta=\frac{5000}{5512}\approx0.907
+\]
+<h3>トルク</h3>
+\[
+T=\frac{P}{\omega}=\frac{5000}{2\pi\times1728/60}\approx27.6\ \mathrm{N\cdot m}
+\]
+<div class="box answer"><span class="label">答え</span>効率 約 90.7%、トルク 約 27.6 N·m</div>
 
-        <section id="problem2">
-            <h2>問題2. 回転数比例負荷時の抵抗制御</h2>
-            <p>負荷トルクが回転数に比例 (\(T_L \propto N\))、誘導機トルクがすべりに比例 (\(T_M \propto s\)) する場合、すべりを1%から2%に変更するのに必要な二次抵抗の倍率を求めます。
-            </p>
-            <p>回転数 \(N = N_s(1-s)\) の関係から、トルクの比は \(T_2/T_1 = N_2/N_1 = (1-s_2)/(1-s_1) = 0.98/0.99\) となります。
-                抵抗一定の場合、トルクはすべりに比例するため、\(T_2/T_1 = s_{0}/s_1\) とも書けます。ここで \(s_0\) は元の抵抗でトルク \(T_2\) を出すための仮想的なすべりです。
-                よって、\(s_0 = s_1 \times (0.98/0.99) = 0.01 \times (0.98/0.99) \approx 0.0099\)。</p>
-            <p>比例推移より、同じトルクを発生させるには \(R_{2,new}/R_{2,orig} = s_2/s_0\)。</p>
-            <div class="math-block">
-                $$ \frac{R_{2,new}}{R_{2,orig}} = \frac{s_2}{s_0} = \frac{0.02}{0.0099} \approx 2.02 $$
-            </div>
-            <p><strong>解答:</strong> <span class="highlight">2.02 倍</span></p>
-        </section>
+<h2 id="q5">問題 5：拘束試験から始動トルク</h2>
+<div class="box problem"><span class="label">条件</span>
+同期速度 1000 rpm のかご形誘導機（定格電圧 440 V）で拘束試験を行い、電圧 60 V、電流 60 A、入力 3200 W を得た。一次巻線の端子間抵抗は 0.212 Ω（Y 結線）。定格電圧での始動トルクを求めよ。</div>
+<p>拘束試験は回転子を止めた状態、つまり \(s=1\) で、そのままで始動時の状態です。</p>
+<h3>二次入力</h3>
+<p>Y 結線の端子間抵抗は 2 相分なので、1 相は \(0.212/2=0.106\ \Omega\) です。</p>
+\[
+P_{c1}=3\times60^2\times0.106\approx1145\ \mathrm W
+\]
+<p>拘束時は電圧が低く鉄損は小さいので無視すると、二次入力は</p>
+\[
+P_{ag}=3200-1145=2055\ \mathrm W
+\]
+<h3>試験時のトルク</h3>
+\[
+\omega_s=2\pi\times\frac{1000}{60}\approx104.7\ \mathrm{rad/s}
+\]
+\[
+T=\frac{2055}{104.7}\approx19.6\ \mathrm{N\cdot m}
+\]
+<h3>定格電圧に換算する</h3>
+<p>\(s\) が同じなら電流は電圧に比例し、トルクは電圧の 2 乗に比例します。</p>
+\[
+T_{\mathrm{st}}=19.6\times\left(\frac{440}{60}\right)^2\approx19.6\times53.8\approx1055\ \mathrm{N\cdot m}
+\]
+<div class="box answer"><span class="label">答え</span>約 1055 N·m</div>
 
-        <section id="problem3">
-            <h2>問題3. 回転数二乗比例負荷時の抵抗制御</h2>
-            <p>負荷トルクが回転数の二乗に比例 (\(T_L \propto N^2\)) する以外は問題2と同じ条件です。</p>
-            <p>トルクの比は \(T_2/T_1 = (N_2/N_1)^2 = ((1-s_2)/(1-s_1))^2 = (0.98/0.99)^2\) となります。
-                仮想すべり \(s_0\) は \(s_0 = s_1 \times (0.98/0.99)^2 \approx 0.009799\)。</p>
-            <p>比例推移より、</p>
-            <div class="math-block">
-                $$ \frac{R_{2,new}}{R_{2,orig}} = \frac{s_2}{s_0} = \frac{0.02}{0.009799} \approx 2.04 $$
-            </div>
-            <p><strong>解答:</strong> <span class="highlight">2.04 倍</span></p>
-        </section>
+<h2 id="q6">問題 6：逆相制動</h2>
+<div class="box problem"><span class="label">条件</span>
+12 極、60 Hz の誘導機で、重さ \(W\) の荷を速さ \(v\) で下ろしている。回転子は回転磁界と逆向きに 400 rpm で回されている。一次入力と二次銅損を \(Wgv\) で表せ（一次側の損失は無視）。</div>
+<h3>すべり</h3>
+<p>回転磁界と逆向きに回るので、\(N=-400\) rpm として</p>
+\[
+N_s=\frac{120\times60}{12}=600\ \mathrm{rpm}
+\]
+\[
+s=\frac{600-(-400)}{600}=\frac53
+\]
+<h3>電力の流れ</h3>
+<p>機械出力は \(P_m=(1-s)P_{ag}=-\frac23P_{ag}\) で負、つまり機械側から電力が入ってきます。その大きさが荷の失う位置エネルギーの割合 \(Wgv\) です。</p>
+\[
+\frac23P_{ag}=Wgv\quad\text{より}\quad P_{ag}=1.5\,Wgv
+\]
+\[
+P_{c2}=sP_{ag}=\frac53\times1.5\,Wgv=2.5\,Wgv
+\]
+<div class="box answer"><span class="label">答え</span>一次入力 \(1.5\,Wgv\)、二次銅損 \(2.5\,Wgv\)</div>
+<p>二次銅損 \(2.5Wgv\) は、電源から来る \(1.5Wgv\) と荷から来る \(Wgv\) の合計です。逆相制動では、電気の側と機械の側の両方から入った電力がすべて回転子の抵抗で熱になります。</p>
 
-        <section id="problem4">
-            <h2>問題4. 定格負荷運転時の特性計算</h2>
-            <p>5kW, 4極, 60Hzの誘導機が定格負荷で1728rpmで運転している場合の特性を計算します。</p>
-            <p>同期速度 \(N_s=1800\,\text{rpm}\)、すべり \(s=0.04\)。二次銅損 \(P_{c2}' = P_{out} \frac{s}{1-s} \approx
-                208\,\text{W}\)。
-                抵抗比より一次銅損 \(P_{c1} = P_{c2}'/2 = 104\,\text{W}\)。無負荷損 \(P_{noload}=200\,\text{W}\)。
-                一次入力 \(P_{in} = P_{out} + P_{c1} + P_{c2}' + P_{noload} = 5000+104+208+200=5512\,\text{W}\)。</p>
-            <p><strong>効率 \(\eta\):</strong></p>
-            <div class="math-block">$$ \eta = \frac{P_{out}}{P_{in}} = \frac{5000}{5512} \approx 0.907 \rightarrow
-                90.7\% $$</div>
-            <p><strong>トルク \(T_{out}\):</strong></p>
-            <div class="math-block">$$ T_{out} = \frac{P_{out}}{\omega_r} = \frac{5000}{2\pi \times 1728/60} \approx
-                27.6 \, \text{Nm} $$</div>
-            <p><strong>解答:</strong> 効率 <span class="highlight">90.7 %</span>、トルク <span class="highlight">27.6 Nm</span>
-            </p>
-        </section>
-
-        <section id="problem5">
-            <h2>問題5. かご形誘導機の拘束試験</h2>
-            <p>拘束試験 (\(s=1\)) のデータから定格電圧印加時の始動トルクを推定します。</p>
-            <p>一次抵抗 \(R_1 = 0.212/2 = 0.106\,\Omega\)。一次銅損 \(P_{c1,br} = 3 \times 60^2 \times 0.106 = 1145\,\text{W}\)。
-                二次入力 \(P_{ag,br} = 3200 - 1145 = 2055\,\text{W}\)。
-                同期角速度 \(\omega_s = 2\pi(1000/60) \approx 104.7\,\text{rad/s}\)。</p>
-            <p><strong>拘束試験時のトルク \(T_{br}\):</strong></p>
-            <div class="math-block">$$ T_{br} = \frac{P_{ag,br}}{\omega_s} = \frac{2055}{104.7} \approx 19.6 \,
-                \text{Nm} $$</div>
-            <p><strong>定格電圧印加時の始動トルク \(T_{start}\):</strong></p>
-            <p>トルクは電圧の二乗に比例します。</p>
-            <div class="math-block">$$ T_{start} = T_{br} \times \left(\frac{440}{60}\right)^2 \approx 19.6 \times 53.78
-                \approx 1055 \, \text{Nm} $$</div>
-            <p><strong>解答:</strong> <span class="highlight">1055 Nm</span></p>
-        </section>
-
-        <section id="problem6">
-            <h2>問題6. 誘導機の逆相制動運転</h2>
-            <p>12極、60Hzの誘導機が逆方向に400rpmで回転している場合。</p>
-            <p>同期速度 \(N_s = 120 \times 60 / 12 = 600\,\text{rpm}\)。
-                逆相制動時のすべり \(s = (N_s - (-N_r)) / N_s = (600 - (-400))/600 = 1000/600 \approx 1.67\)。</p>
-            <p>機械的入力 \(P_{m,abs} = Wgv\)。一次入力 \(P_1\) はギャップパワー \(P_{ag}\) に等しく、\(P_{m,dev} = P_{ag}(1-s)\)。
-                ここで \(P_{m,dev} = -P_{m,abs}\) なので、</p>
-            <div class="math-block">$$ -Wgv = P_{ag}(1 - 1.67) = P_{ag}(-0.67) \implies P_1 = P_{ag} \approx 1.5 Wgv $$
-            </div>
-            <p>二次銅損 \(P_{c2}' = s \times P_{ag} \approx 1.67 \times 1.5 Wgv \approx 2.5 Wgv\)。</p>
-            <p><strong>解答:</strong> 一次入力 <span class="highlight">1.5 Wgv</span>, 二次銅損 <span class="highlight">2.5
-                    Wgv</span></p>
-        </section>
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

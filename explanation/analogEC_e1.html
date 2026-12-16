@@ -1,135 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>アナログ電子回路演習問題① 徹底解説 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000008">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>オペアンプの演習（1） | notes</title>
+<meta name="description" content="仮想短絡を使って基本的な増幅回路の利得を求める。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=アナログ電子回路#notes">アナログ電子回路</a></p><h1>オペアンプの演習（1）</h1>
+<p class="lead">理想オペアンプの「仮想短絡」と「入力端子に電流が流れない」の 2 つだけを使って、反転・非反転増幅回路、ボルテージフォロア、加減算回路を解きます。最後に、利得が有限の実際のオペアンプでも、利得が大きければ同じ結果に近づくことを確かめます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#ideal">理想オペアンプの使い方</a></li>
+<li><a href="#q1">問 1：反転・非反転増幅回路</a></li>
+<li><a href="#q2">問 2：出力波形</a></li>
+<li><a href="#q3">問 3：ボルテージフォロア</a></li>
+<li><a href="#q4">問 4：加減算回路</a></li>
+<li><a href="#q5">問 5：実際のオペアンプのモデル</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>アナログ電子回路演習問題① 徹底解説</h1>
+<h2 id="ideal">理想オペアンプの使い方</h2>
+<p>理想オペアンプは、入力インピーダンスが無限大、出力インピーダンスが 0、利得（オープンループゲイン）が無限大です。ここから回路を解くための 2 つのルールが出ます。</p>
+<ol>
+<li><b>入力端子に電流は流れない</b>（入力インピーダンスが無限大だから）</li>
+<li><b>負帰還がかかっていれば \(V_+=V_-\)</b>（仮想短絡）。出力は有限なのに利得が無限大なので、入力の差 \(V_+-V_-\) は 0 でなければならない。</li>
+</ol>
+<p>あとは入力端子の節点でキルヒホッフの電流則を立てるだけです。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q1">問 1：反転・非反転増幅回路</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 300 170" role="img" aria-label="反転増幅回路：入力 V_s から R_s を通って反転入力へ、出力から R_F で反転入力へ帰還、非反転入力は接地">
+<path class="w" d="M150 50V130L220 90Z"/>
+<path class="w" d="M23 70H55M95 70H150M120 70V25H160M200 25H245V90M220 90H272M150 110H130V140M118 140H142M123 146H137M128 152H132"/>
+<rect class="w" x="55" y="63" width="40" height="14"/><rect class="w" x="160" y="18" width="40" height="14"/>
+<circle class="f" cx="120" cy="70" r="2.6"/><circle class="f" cx="245" cy="90" r="2.6"/>
+<circle class="w" cx="20" cy="70" r="3"/><circle class="w" cx="275" cy="90" r="3"/>
+<text x="156" y="76">−</text><text x="155" y="115">+</text>
+<text x="64" y="58" class="i">R</text><text x="74" y="62" class="m">s</text><text x="170" y="13" class="i">R</text><text x="180" y="17" class="m">F</text>
+<text x="6" y="58" class="i">V</text><text x="16" y="62" class="m">s</text><text x="264" y="78" class="i">V</text><text x="274" y="82" class="m">o</text>
+</svg>
+<figcaption>反転増幅回路</figcaption></figure>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 300 170" role="img" aria-label="非反転増幅回路：入力 V_s を非反転入力へ、反転入力と接地の間に R_s、出力から R_F で反転入力へ帰還">
+<path class="w" d="M150 50V130L220 90Z"/>
+<path class="w" d="M23 110H150M150 70H120V25H160M200 25H245V90M220 90H272M120 70V95M120 125V145M108 145H132M113 151H127M118 157H122"/>
+<rect class="w" x="113" y="95" width="14" height="30"/><rect class="w" x="160" y="18" width="40" height="14"/>
+<circle class="f" cx="120" cy="70" r="2.6"/><circle class="f" cx="245" cy="90" r="2.6"/>
+<circle class="w" cx="20" cy="110" r="3"/><circle class="w" cx="275" cy="90" r="3"/>
+<text x="156" y="76">−</text><text x="155" y="115">+</text>
+<text x="92" y="115" class="i">R</text><text x="102" y="119" class="m">s</text><text x="170" y="13" class="i">R</text><text x="180" y="17" class="m">F</text>
+<text x="6" y="98" class="i">V</text><text x="16" y="102" class="m">s</text><text x="264" y="78" class="i">V</text><text x="274" y="82" class="m">o</text>
+</svg>
+<figcaption>非反転増幅回路</figcaption></figure>
+</div>
 
-        <p>
-            この記事では、アナログ電子回路の基礎であるオペアンプを用いた各種回路に関する演習問題の解答と詳細な解説を提供します。理想オペアンプの特性から非理想特性まで、理論と計算の両面から深く理解することを目指します。
-        </p>
+<h3>反転増幅回路の利得</h3>
+<p>\(V_+=0\)（接地）なので、仮想短絡より \(V_-=0\) です。\(R_s\) を流れる電流は入力端子に入れないので、すべて \(R_F\) へ流れます。</p>
+\[
+\frac{V_s-0}{R_s}=\frac{0-V_o}{R_F}\quad\text{より}\quad A_v=\frac{V_o}{V_s}=-\frac{R_F}{R_s}
+\]
+<h3>非反転増幅回路の利得</h3>
+<p>\(V_+=V_s\) なので \(V_-=V_s\) です。\(V_o\) を \(R_F\) と \(R_s\) で分圧したものが \(V_-\) になります。</p>
+\[
+V_s=\frac{R_s}{R_s+R_F}V_o\quad\text{より}\quad A_v=\frac{V_o}{V_s}=1+\frac{R_F}{R_s}
+\]
+<h3>各問の答え</h3>
+<table class="t">
+<tr><th></th><th>与えられた値</th><th>答え</th></tr>
+<tr><td>(A) 反転</td><td>\(R_s=5\,\mathrm{k\Omega}\)、\(R_F=10\,\mathrm{k\Omega}\)、\(V_s=5\,\mathrm V\)</td><td>\(V_o=-10\,\mathrm V\)</td></tr>
+<tr><td>(B) 反転</td><td>\(R_s=3\,\mathrm{k\Omega}\)、\(V_s=2\,\mathrm V\)、\(V_o=-6\,\mathrm V\)</td><td>\(R_F=9\,\mathrm{k\Omega}\)</td></tr>
+<tr><td>(C) 反転</td><td>\(R_s=4\,\mathrm{k\Omega}\)、\(R_F=12\,\mathrm{k\Omega}\)、\(V_o=9\,\mathrm V\)</td><td>\(V_s=-3\,\mathrm V\)</td></tr>
+<tr><td>(D) 非反転</td><td>\(R_s=5\,\mathrm{k\Omega}\)、\(R_F=10\,\mathrm{k\Omega}\)、\(V_s=2\,\mathrm V\)</td><td>\(V_o=6\,\mathrm V\)</td></tr>
+<tr><td>(E) 非反転</td><td>\(R_s=4\,\mathrm{k\Omega}\)、\(V_s=2\,\mathrm V\)、\(V_o=7\,\mathrm V\)</td><td>\(R_F=10\,\mathrm{k\Omega}\)</td></tr>
+<tr><td>(F) 非反転</td><td>\(R_s=4\,\mathrm{k\Omega}\)、\(R_F=8\,\mathrm{k\Omega}\)、\(V_o=9\,\mathrm V\)</td><td>\(V_s=3\,\mathrm V\)</td></tr>
+</table>
 
-        <section id="Q1">
-            <h2>問1. オペアンプの基礎回路</h2>
-            <p>理想オペアンプの重要特性は「入力インピーダンス無限大」「出力インピーダンスゼロ」「オープンループゲイン無限大」の3点です。特にゲインが無限大であることから、負帰還がかかった回路では入力端子間の電位差がゼロになる<span
-                    class="important">イマジナリショート</span>が成立します。</p>
+<h2 id="q2">問 2：出力波形</h2>
+<p>利得を求めて、入力波形に掛けるだけです。</p>
+<ul>
+<li>反転増幅回路（図 1、\(A_v=-1\)）：振幅は同じで、上下が反転した波形。</li>
+<li>非反転増幅回路（図 3、\(A_v=2\)）：同じ向きで、振幅が 2 倍の波形。</li>
+</ul>
+<p>ただし出力は電源電圧を超えられません。利得を掛けた結果が電源電圧を超える部分は、頭が平らに切られます（飽和）。</p>
 
-            <h4>反転増幅回路</h4>
-            <p>電圧利得 \(A_v = \frac{V_o}{V_s} = -\frac{R_F}{R_s}\) となります。</p>
-            <ul>
-                <li>(A) \(V_o = (-10\text{k}\Omega / 5\text{k}\Omega) \times 5\text{V} = -10\text{V}\)</li>
-                <li>(B) \(R_F = -(-6\text{V} / 2\text{V}) \times 3\text{k}\Omega = 9\text{k}\Omega\)</li>
-                <li>(C) \(V_s = 9\text{V} / (-12\text{k}\Omega / 4\text{k}\Omega) = -3\text{V}\)</li>
-            </ul>
+<h2 id="q3">問 3：ボルテージフォロア</h2>
+<p>非反転増幅回路で \(R_F=0\)、\(R_s=\infty\) としたもので、利得は 1 です。出力は入力と同じ電圧になりますが、入力端子には電流が流れないので、信号源から電流をとりません。</p>
+<ul>
+<li>図 5（フォロアあり）：信号源の内部抵抗 10 kΩ には電流が流れず電圧降下がないので、\(V_o=V_s=3\) V。</li>
+<li>図 6（フォロアなし）：10 kΩ と負荷 1 kΩ の分圧になり、\(V_o=3\times\dfrac{1}{10+1}\approx0.27\) V。</li>
+</ul>
+<p>内部抵抗の大きい信号源に小さい負荷をつなぐと、電圧のほとんどが内部抵抗で失われます。フォロアを間に入れると、信号源からは電流をとらずに、負荷へはオペアンプの出力から電流を供給できます（バッファ）。</p>
 
-            <h4>非反転増幅回路</h4>
-            <p>電圧利得 \(A_v = \frac{V_o}{V_s} = 1 + \frac{R_F}{R_s}\) となります。</p>
-            <ul>
-                <li>(D) \(V_o = (1 + 10\text{k}\Omega / 5\text{k}\Omega) \times 2\text{V} = 6\text{V}\)</li>
-                <li>(E) \(R_F = (7\text{V} / 2\text{V} - 1) \times 4\text{k}\Omega = 10\text{k}\Omega\)</li>
-                <li>(F) \(V_s = 9\text{V} / (1 + 8\text{k}\Omega / 4\text{k}\Omega) = 3\text{V}\)</li>
-            </ul>
-        </section>
+<h2 id="q4">問 4：加減算回路</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 230" style="max-width:440px" role="img" aria-label="加減算回路：V_1 と V_2 をそれぞれ R_1 を通して反転入力へ、V_3 と V_4 をそれぞれ R_1 を通して非反転入力へ。反転入力から出力へ R_F、非反転入力から接地へ R_F">
+<path class="w" d="M200 70V150L270 110Z"/>
+<path class="w" d="M23 60H70M110 60H160M23 95H70M110 95H160M160 60V95M160 90H200M160 60V25H220M260 25H300V110M270 110H332"/>
+<path class="w" d="M23 130H70M110 130H160M23 165H70M110 165H160M160 130V165M160 130H200M180 130V170M180 200V212M168 212H192M173 218H187M178 224H182"/>
+<rect class="w" x="70" y="53" width="40" height="14"/><rect class="w" x="70" y="88" width="40" height="14"/>
+<rect class="w" x="70" y="123" width="40" height="14"/><rect class="w" x="70" y="158" width="40" height="14"/>
+<rect class="w" x="220" y="18" width="40" height="14"/><rect class="w" x="173" y="170" width="14" height="30"/>
+<circle class="f" cx="160" cy="90" r="2.6"/><circle class="f" cx="160" cy="60" r="2.6"/><circle class="f" cx="160" cy="130" r="2.6"/><circle class="f" cx="180" cy="130" r="2.6"/><circle class="f" cx="300" cy="110" r="2.6"/>
+<circle class="w" cx="20" cy="60" r="3"/><circle class="w" cx="20" cy="95" r="3"/><circle class="w" cx="20" cy="130" r="3"/><circle class="w" cx="20" cy="165" r="3"/><circle class="w" cx="335" cy="110" r="3"/>
+<text x="206" y="95">−</text><text x="205" y="135">+</text>
+<g class="m"><text x="30" y="52">V₁</text><text x="30" y="87">V₂</text><text x="30" y="122">V₃</text><text x="30" y="157">V₄</text>
+<text x="80" y="49">R₁</text><text x="80" y="84">R₁</text><text x="80" y="119">R₁</text><text x="80" y="154">R₁</text>
+<text x="230" y="13">R<tspan font-size="9" dy="3">F</tspan></text><text x="192" y="190">R<tspan font-size="9" dy="3">F</tspan></text><text x="318" y="100">V<tspan font-size="9" dy="3">o</tspan></text></g>
+</svg>
+<figcaption>入力抵抗はすべて \(R_1\)、帰還抵抗と＋側の接地抵抗は \(R_F\)</figcaption>
+</figure>
+<p>入力端子に電流は流れないので、各節点で「流れ込む電流の和＝0」を立てます。</p>
+<h3>＋側</h3>
+\[
+\frac{V_3-V_+}{R_1}+\frac{V_4-V_+}{R_1}=\frac{V_+}{R_F}
+\]
+\[
+V_+\left(\frac{2}{R_1}+\frac{1}{R_F}\right)=\frac{V_3+V_4}{R_1}
+\]
+<h3>−側</h3>
+\[
+\frac{V_1-V_-}{R_1}+\frac{V_2-V_-}{R_1}+\frac{V_o-V_-}{R_F}=0
+\]
+\[
+V_-\left(\frac{2}{R_1}+\frac{1}{R_F}\right)=\frac{V_1+V_2}{R_1}+\frac{V_o}{R_F}
+\]
+<h3>仮想短絡で結ぶ</h3>
+<p>\(V_+=V_-\) なので、2 つの式の右辺が等しくなります。</p>
+\[
+\frac{V_3+V_4}{R_1}=\frac{V_1+V_2}{R_1}+\frac{V_o}{R_F}
+\]
+<div class="box answer"><span class="label">答え</span>
+\[
+V_o=\frac{R_F}{R_1}\bigl(V_3+V_4-V_1-V_2\bigr)
+\]
+</div>
+<p>＋側に入れた電圧は足され、−側に入れた電圧は引かれます。両側の抵抗の比をそろえておくことで、きれいな加減算になります。</p>
 
-        <section id="Q2">
-            <h2>問2. 回路の動作波形</h2>
-            <p>各回路の電圧利得を計算し、入力波形に適用します。</p>
-            <ul>
-                <li><strong>反転増幅回路(図1):</strong> 利得は-1倍。出力波形は入力波形を上下反転させたものになります。</li>
-                <li><strong>非反転増幅回路(図3):</strong> 利得は2倍。出力波形は入力波形の振幅を2倍にしたものになります。</li>
-            </ul>
-        </section>
+<h2 id="q5">問 5：実際のオペアンプのモデル</h2>
+<p>反転増幅回路のオペアンプを、利得 \(A_v\)（有限）、入力インピーダンス \(Z_i\)、出力インピーダンス \(Z_o\) をもつモデルに置き換えます。反転入力端子の電圧を \(V_a\) とすると、オペアンプの内部には電圧 \(-A_vV_a\) の電源があり、それが \(Z_o\) を通して出力につながっています。</p>
+<h3>出力の節点</h3>
+<p>\(Z_o\) を通って出てくる電流が、そのまま \(R_F\) を通って \(V_a\) へ戻ります。</p>
+\[
+\frac{-A_vV_a-V_o}{Z_o}=\frac{V_o-V_a}{R_F}
+\]
+<p>\(V_a\) について解くと</p>
+\[
+V_a=V_o\,\frac{Z_o+R_F}{Z_o-A_vR_F}
+\]
+<h3>入力側の節点</h3>
+<p>\(R_s\) と \(R_F\) から入る電流が \(Z_i\) へ流れます。</p>
+\[
+\frac{V_s-V_a}{R_s}+\frac{V_o-V_a}{R_F}=\frac{V_a}{Z_i}
+\]
+<p>この 2 式から \(V_a\) を消すと、利得は</p>
+\[
+\frac{V_o}{V_s}=-\frac{R_F-Z_o/A_v}{R_s+K/(A_vZ_i)}
+\]
+\[
+K=R_FR_s+R_FZ_i+R_sZ_i+R_sZ_o+Z_iZ_o
+\]
+<div class="box answer"><span class="label">極限</span>
+\(A_v\to\infty\) で \(V_a\to0\)（仮想短絡）となり、利得は \(-\dfrac{R_F}{R_s}\) に近づく。</div>
+<p>式からわかるように、\(Z_o\) や \(Z_i\) が理想的でなくても、\(A_v\) さえ十分大きければ理想の値に近づきます。たとえば \(A_v=10^5\)、\(Z_i=1\,\mathrm{M\Omega}\)、\(Z_o=100\,\Omega\)、\(R_F=10\,\mathrm{k\Omega}\)、\(R_s=5\,\mathrm{k\Omega}\) で利得は \(-1.99994\) となり、理想の \(-2\) との差は 0.003% です。負帰還が、オペアンプ自体のばらつきを回路の性能から切り離していることがわかります。</p>
 
-        <section id="Q3">
-            <h2>問3. ボルテージフォロア</h2>
-            <p>ボルテージフォロアは、電圧利得が1の非反転増幅回路です。主な役割は、信号源に負荷をかけずに電圧を伝達する<span class="highlight">バッファ</span>として機能することです。</p>
-            <ul>
-                <li><strong>(図5) ボルテージフォロアあり:</strong> 出力は入力と等しく \(V_o = V_s = 3\text{V}\)。</li>
-                <li><strong>(図6) ボルテージフォロアなし:</strong> 単純な抵抗分圧となり、\(V_o = 3\text{V} \times
-                    \frac{1\text{k}\Omega}{10\text{k}\Omega + 1\text{k}\Omega} \approx 0.27\text{V}\)。</li>
-            </ul>
-        </section>
-
-        <section id="Q4">
-            <h2>問4. 加減算回路</h2>
-            <p>理想オペアンプのイマジナリショート (\(V_+ = V_-\)) と、入力端子に電流が流れない性質を利用し、各入力ノードでキルヒホッフの電流則を立てて解きます。</p>
-            <p>V-端子とV+端子それぞれの電位を計算し、それらを等しいと置くことで、最終的に以下の出力電圧式が導出されます。</p>
-            <div class="math-block">
-                $$ V_o = \frac{R_F}{R_1} (V_3 + V_4 - V_1 - V_2) $$
-            </div>
-        </section>
-
-        <section id="Q5">
-            <h2>問5. 実際のオペアンプの等価回路</h2>
-            <p>有限のゲイン\(A_v\)、入力インピーダンス\(Z_i\)、出力インピーダンス\(Z_o\)を持つ現実的なモデルで解析します。</p>
-            <p>ノードX (Va) と出力ノードでキルヒホッフの電流則を適用し、連立方程式を解くことで、\(V_a\) は \(V_o\) を用いて次のように表せます。</p>
-            <div class="math-block">
-                $$ V_a = V_o \frac{Z_o + R_F}{Z_o - A_v R_F} $$
-            </div>
-            <p>ここで、理想オペアンプの条件 \(A_v \to \infty\), \(Z_o \to 0\), \(Z_i \to \infty\) を適用すると、\(V_a \to 0\) となり、回路全体の電圧利得は
-                \(\frac{V_o}{V_s} = -\frac{R_F}{R_s}\) に収束します。これは理想的な反転増幅回路の利得と一致します。</p>
-        </section>
-
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>
-                本解説では、オペアンプの基本回路の動作原理と計算方法を詳述しました。特に、理想オペアンプの特性である「<span
-                    class="important">イマジナリショート</span>」が回路解析においていかに重要であるかを理解いただけたことと思います。
-            </p>
-        </section>
-
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="next" href="analogEC_09.html"><small>次</small>CR 移相形発振回路はなぜ 3 段か</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

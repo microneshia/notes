@@ -1,244 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>スクリーンセーバー</title>
-    <meta name="article-number" content="000007">
-    <meta name="description" content="スクリーンセーバーと時計。集中力を上げたい時に。">
-
-    <!-- フローティングナビゲーションメニュー用のCSS -->
-    <link rel="stylesheet" href="../css/nav-menu.css">
-
-    <!-- このコンテンツ固有のスタイル（変更なし） -->
-    <style>
-        body,
-        html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            cursor: pointer;
-            transition: background-color 0.8s ease;
-        }
-
-        #clock {
-            font-size: 10vw;
-            font-weight: bold;
-            z-index: 10;
-            transition: color 0.8s ease, text-shadow 0.8s ease;
-        }
-
-        @media (min-width: 768px) {
-            #clock {
-                font-size: 80px;
-            }
-        }
-
-        #screensaverCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>スクリーンセーバー | notes</title>
+<meta name="description" content="ゆっくり漂う粒と時計を表示するスクリーンセーバー。全画面にもできる。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
 </head>
-
 <body>
-    <!-- フローティングナビゲーションメニュー -->
-    <div id="menu-toggle-icon">≡</div>
-    <div id="floating-menu">
-        <a href="../index.html">トップページへ</a>
-        <a href="../contents.html">コンテンツ一覧へ</a>
-    </div>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes">解説</a><a href="../index.html#made" aria-current="page">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / 画面</p><style>
+.ss{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05070f;cursor:pointer}
+.ss:fullscreen{border-radius:0;aspect-ratio:auto}
+.ss canvas{position:absolute;inset:0;width:100%;height:100%}
+.ss .clk{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--c);text-shadow:0 0 24px var(--g)}
+.ss .t{font-family:var(--f-num);font-weight:500;font-size:clamp(40px,12vw,150px);letter-spacing:.04em;line-height:1}
+.ss:not(:fullscreen) .t{font-size:clamp(36px,9vw,96px)}
+.ss .d{font-size:clamp(13px,2vw,20px);opacity:.75;margin-top:6px;letter-spacing:.08em}
+.ss.idle{cursor:none}
+</style>
 
-    <!-- 元のコンテンツHTML（変更なし） -->
-    <canvas id="screensaverCanvas"></canvas>
-    <div id="clock"></div>
+<h1>スクリーンセーバー</h1>
+<p class="lead">粒がゆっくり漂い、近くの粒どうしが線でつながります。画面を押すと色が変わり、全画面にすると 3 秒ほどでカーソルが消えます。</p>
 
-    <!-- 統合されたJavaScript -->
-    <script>
-        // --- ナビゲーションメニューのロジック ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const menuToggleIcon = document.getElementById('menu-toggle-icon');
-            const floatingMenu = document.getElementById('floating-menu');
+<div class="ss" id="ss" title="押すと色が変わります">
+  <canvas id="cv"></canvas>
+  <div class="clk"><div class="t" id="t"></div><div class="d" id="d"></div></div>
+</div>
+<div class="row" style="margin-top:12px">
+  <button class="btn primary" id="fs" type="button">全画面にする</button>
+  <label class="small muted">色 <select id="theme"></select></label>
+  <label class="small muted">粒の数 <input type="range" id="num" min="30" max="260" step="10" value="120"></label>
+  <label class="check"><input type="checkbox" id="sec" checked> 秒を表示</label>
+</div>
 
-            if (menuToggleIcon && floatingMenu) {
-                menuToggleIcon.addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    floatingMenu.classList.toggle('show');
-                });
-                document.addEventListener('click', (event) => {
-                    if (floatingMenu.classList.contains('show')) {
-                        if (!menuToggleIcon.contains(event.target) && !floatingMenu.contains(event.target)) {
-                            floatingMenu.classList.remove('show');
-                        }
-                    }
-                });
-            }
-        });
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  const THEMES = [
+    { name: "夜", bg: "#05070f", c: "#cfd8ff", g: "rgba(130,150,255,.45)", p: ["#8ea2ff", "#c3ccff", "#6f7ee8", "#ffffff"] },
+    { name: "森", bg: "#050f0a", c: "#cfe6d3", g: "rgba(120,190,140,.4)", p: ["#7fbf8e", "#b5dcb9", "#4f8f62", "#e1f3d8"] },
+    { name: "夕焼け", bg: "#160805", c: "#ffe3c2", g: "rgba(255,150,80,.45)", p: ["#ffb26b", "#ff8a5c", "#ffd59e", "#ff6f61"] },
+    { name: "桜", bg: "#12060d", c: "#ffd9e6", g: "rgba(255,150,190,.45)", p: ["#ffc0d6", "#ff9fc0", "#ffe4ee", "#f7a8c8"] },
+    { name: "海", bg: "#020c14", c: "#c9f0ff", g: "rgba(90,190,230,.45)", p: ["#7fd4f5", "#b8ecff", "#3aa9d9", "#e6fbff"] },
+    { name: "黒", bg: "#000000", c: "#e8e6e1", g: "rgba(255,255,255,.25)", p: ["#ffffff", "#bfbfbf", "#8a8a8a"] }];
+  const KEY = "notes-ss";
+  const $ = (id) => document.getElementById(id);
+  const ss = $("ss"), cv = $("cv"), ctx = cv.getContext("2d");
+  let ti = 0, ps = [], W = 0, H = 0, dpr = 1;
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { ti = s.ti % THEMES.length; $("num").value = s.n; $("sec").checked = s.sec; } } catch (e) { /* 初期値のまま */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ti, n: +$("num").value, sec: $("sec").checked })); } catch (e) { /* 保存できなくても動く */ } };
+  $("theme").innerHTML = THEMES.map((t, i) => `<option value="${i}">${t.name}</option>`).join("");
 
-        // --- 元のコンテンツロジック（変更なし） ---
-        const clockElement = document.getElementById('clock');
-        const canvas = document.getElementById('screensaverCanvas');
-        const ctx = canvas.getContext('2d');
-        const bodyElement = document.body;
+  function applyTheme() {
+    const t = THEMES[ti];
+    ss.style.background = t.bg; ss.style.setProperty("--c", t.c); ss.style.setProperty("--g", t.g);
+    $("theme").value = ti;
+    ps.forEach((p) => (p.col = t.p[Math.floor(Math.random() * t.p.length)]));
+    save();
+  }
+  function resize() {
+    dpr = window.devicePixelRatio || 1; W = ss.clientWidth; H = ss.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    makeParticles();
+  }
+  function makeParticles() {
+    const n = Math.round(+$("num").value * (W * H) / (900 * 506)) || 10, t = THEMES[ti];
+    ps = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      r: Math.random() * 1.8 + .6, col: t.p[Math.floor(Math.random() * t.p.length)] }));
+  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const L = Math.min(130, Math.max(70, W / 9));
+    for (let i = 0; i < ps.length; i++) {
+      const a = ps[i];
+      if (!reduce) { a.x += a.vx; a.y += a.vy; }
+      if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+      for (let j = i + 1; j < ps.length; j++) {
+        const b = ps[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < L * L) { ctx.strokeStyle = a.col; ctx.globalAlpha = (1 - Math.sqrt(d2) / L) * .35; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (const a of ps) { ctx.fillStyle = a.col; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill(); }
+    requestAnimationFrame(frame);
+  }
+  function tick() {
+    const n = new Date(), p = (v) => String(v).padStart(2, "0");
+    $("t").textContent = `${p(n.getHours())}:${p(n.getMinutes())}` + ($("sec").checked ? `:${p(n.getSeconds())}` : "");
+    $("d").textContent = n.toLocaleDateString("ja-JP", { month: "long", day: "numeric", weekday: "short" });
+  }
 
-        let currentThemeIndex = 1;
-
-        const themes = [
-            { name: "Cyber Green+", bodyBgColor: "#000500", clockColor: "#00FF00", clockShadow: "0 0 7px #00FF00, 0 0 15px #00FF00, 0 0 25px #00CF00, 0 0 35px #009F00", particleColors: ['#00FF00', '#00DD00', '#00AA00', '#33FF33', '#66FF66', '#008800', '#006600'], canvasBgColor: "#000500" },
-            { name: "Cosmic Blue+", bodyBgColor: "#01001A", clockColor: "#A0CAFF", clockShadow: "0 0 8px #82AAFF, 0 0 18px #536DFE, 0 0 28px #3D5AFE, 0 0 40px #7E57C2", particleColors: ['#82AAFF', '#536DFE', '#3D5AFE', '#7E57C2', '#A0CAFF', '#C5CAE9', '#E1F5FE', '#FFFFFF'], canvasBgColor: "#01001A" },
-            { name: "Sunset Orange+", bodyBgColor: "#3B1200", clockColor: "#FFFACD", clockShadow: "0 0 10px #FFD700, 0 0 20px #FFA500, 0 0 35px #FF7F50, 0 0 50px #FF4500", particleColors: ['#FFD700', '#FFA500', '#FF8C00', '#FF7F50', '#FF6347', '#FFEC8B', '#FFDEAD'], canvasBgColor: "#3B1200" },
-            { name: "Forest Mist+", bodyBgColor: "#001A0F", clockColor: "#C1D8C3", clockShadow: "0 0 10px #A2B5A4, 0 0 20px #6A8C69, 0 0 30px #4B6C4A", particleColors: ['#A2B5A4', '#86A888', '#6A8C69', '#4B6C4A', '#DAF7A6', '#B4CBB0'], canvasBgColor: "#001A0F" },
-            { name: "Aurora Borealis", bodyBgColor: "#010115", clockColor: "#98FB98", clockShadow: "0 0 10px #40E0D0, 0 0 20px #98FB98, 0 0 30px #BA55D3, 0 0 40px #87CEEB", particleColors: ['#40E0D0', '#98FB98', '#BA55D3', '#87CEEB', '#FF69B4', '#7FFF00'], canvasBgColor: "#010115" },
-            { name: "Retro Arcade", bodyBgColor: "#000000", clockColor: "#FFD300", clockShadow: "0 0 5px #FF8C00, 0 0 10px #FF4500, 0 0 15px #FF0000", particleColors: ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF', '#FFA500'], canvasBgColor: "#000000" },
-            { name: "Deep Sea", bodyBgColor: "#000020", clockColor: "#B0E0E6", clockShadow: "0 0 12px #ADD8E6, 0 0 22px #87CEFA, 0 0 32px #00BFFF, 0 0 45px #1E90FF", particleColors: ['#AFEEEE', '#7FFFD4', '#B0E0E6', '#E0FFFF', '#F0FFFF', '#FFFFFF', '#6495ED'], canvasBgColor: "#000020" },
-            { name: "Night Sakura", bodyBgColor: "#100018", clockColor: "#FFC0CB", clockShadow: "0 0 8px #FFB6C1, 0 0 16px #FF69B4, 0 0 24px #DB7093, 0 0 32px #C71585", particleColors: ['#FFC0CB', '#FFB6C1', '#FFDAE9', '#FFE4E1', '#FFF0F5', '#FFFFFF', '#F8BBD0'], canvasBgColor: "#100018" },
-            { name: "Volcanic Ember", bodyBgColor: "#180500", clockColor: "#FF7F00", clockShadow: "0 0 10px #FF4500, 0 0 20px #FF6347, 0 0 30px #DC143C, 0 0 40px #8B0000", particleColors: ['#FF4500', '#FF6347', '#FF8C00', '#FFA500', '#FFD700', '#FF0000', '#CD5C5C', '#B22222'], canvasBgColor: "#180500" }
-        ];
-
-        let particlesArray = [];
-        let animationFrameId;
-
-        function updateClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            clockElement.textContent = `${hours}:${minutes}:${seconds}`;
-        }
-
-        class Particle {
-            constructor(x, y, directionX, directionY, size, initialTheme) {
-                this.x = x; this.y = y; this.directionX = directionX; this.directionY = directionY;
-                this.size = size; this.color = initialTheme.particleColors[Math.floor(Math.random() * initialTheme.particleColors.length)];
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-            update() {
-                if (this.x + this.size > canvas.width || this.x - this.size < 0) {
-                    this.directionX = -this.directionX;
-                    if (this.x + this.size > canvas.width) this.x = canvas.width - this.size;
-                    if (this.x - this.size < 0) this.x = this.size;
-                }
-                if (this.y + this.size > canvas.height || this.y - this.size < 0) {
-                    this.directionY = -this.directionY;
-                    if (this.y + this.size > canvas.height) this.y = canvas.height - this.size;
-                    if (this.y - this.size < 0) this.y = this.size;
-                }
-                this.x += this.directionX; this.y += this.directionY;
-            }
-            render() { this.draw(); }
-            updateColor(theme) { this.color = theme.particleColors[Math.floor(Math.random() * theme.particleColors.length)]; }
-        }
-
-        function initParticles() {
-            particlesArray = [];
-            const currentTheme = themes[currentThemeIndex];
-            const numberOfParticles = Math.max(200, Math.floor((canvas.width * canvas.height) / 9000));
-            for (let i = 0; i < numberOfParticles; i++) {
-                let size = (Math.random() < 0.15) ? Math.random() * 10 + 12 : Math.random() * 8 + 2;
-                let x, y, validPosition, attempts = 0;
-                do {
-                    validPosition = true;
-                    x = Math.random() * (canvas.width - size * 2) + size;
-                    y = Math.random() * (canvas.height - size * 2) + size;
-                    for (let j = 0; j < particlesArray.length; j++) {
-                        const other = particlesArray[j];
-                        const distance = Math.sqrt((x - other.x) ** 2 + (y - other.y) ** 2);
-                        if (distance < size + other.size + 2) { validPosition = false; break; }
-                    }
-                    attempts++;
-                } while (!validPosition && attempts < 100);
-                if (!validPosition) { x = Math.random() * (canvas.width - size * 2) + size; y = Math.random() * (canvas.height - size * 2) + size; }
-                const angle = Math.random() * Math.PI * 2;
-                let speedMagnitude = (size >= 12) ? Math.random() * 0.3 + 0.2 : Math.random() * 0.5 + 0.25;
-                const directionX = Math.cos(angle) * speedMagnitude;
-                const directionY = Math.sin(angle) * speedMagnitude;
-                particlesArray.push(new Particle(x, y, directionX, directionY, size, currentTheme));
-            }
-        }
-
-        function animateParticles() {
-            const currentTheme = themes[currentThemeIndex];
-            ctx.fillStyle = currentTheme.canvasBgColor;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); }
-            for (let i = 0; i < particlesArray.length; i++) {
-                for (let j = i + 1; j < particlesArray.length; j++) {
-                    const p1 = particlesArray[i]; const p2 = particlesArray[j];
-                    const distance = Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2);
-                    const minDistance = p1.size + p2.size;
-                    if (distance < minDistance) {
-                        const overlap = minDistance - distance;
-                        const nx = (p2.x - p1.x) / distance; const ny = (p2.y - p1.y) / distance;
-                        p1.x -= nx * overlap / 2; p1.y -= ny * overlap / 2;
-                        p2.x += nx * overlap / 2; p2.y += ny * overlap / 2;
-                        const tempDirX_p1 = p1.directionX; const tempDirY_p1 = p1.directionY;
-                        p1.directionX = p2.directionX; p1.directionY = p2.directionY;
-                        p2.directionX = tempDirX_p1; p2.directionY = tempDirY_p1;
-                    }
-                }
-            }
-            for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].render(); }
-            animationFrameId = requestAnimationFrame(animateParticles);
-        }
-
-        function applyTheme(theme) {
-            bodyElement.style.backgroundColor = theme.bodyBgColor;
-            clockElement.style.color = theme.clockColor;
-            clockElement.style.textShadow = theme.clockShadow;
-            ctx.fillStyle = theme.canvasBgColor;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            if (particlesArray && particlesArray.length > 0) {
-                particlesArray.forEach(p => p.updateColor(theme));
-            } else { initParticles(); }
-            if (!animationFrameId) { animateParticles(); }
-        }
-
-        function changeTheme(event) {
-            // メニューアイコンやメニュー自体がクリックされた場合はテーマを変更しない
-            const menuToggle = document.getElementById('menu-toggle-icon');
-            const floatingMenu = document.getElementById('floating-menu');
-            if (menuToggle.contains(event.target) || floatingMenu.contains(event.target)) {
-                return;
-            }
-            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-            const nextTheme = themes[currentThemeIndex];
-            console.log("Changing theme to:", nextTheme.name);
-            applyTheme(nextTheme);
-        }
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            if (animationFrameId) { cancelAnimationFrame(animationFrameId); animationFrameId = null; }
-            initParticles();
-            if (!animationFrameId && particlesArray.length > 0) { animateParticles(); }
-        }
-        window.addEventListener('resize', resizeCanvas);
-
-        updateClock();
-        setInterval(updateClock, 1000);
-        resizeCanvas();
-        applyTheme(themes[currentThemeIndex]);
-        document.addEventListener('click', changeTheme);
-    </script>
+  ss.addEventListener("click", () => { ti = (ti + 1) % THEMES.length; applyTheme(); });
+  $("theme").addEventListener("change", (e) => { ti = +e.target.value; applyTheme(); });
+  $("num").addEventListener("input", () => { makeParticles(); save(); });
+  $("sec").addEventListener("change", () => { tick(); save(); });
+  $("fs").addEventListener("click", () => { if (ss.requestFullscreen) ss.requestFullscreen().catch(() => {}); else if (ss.webkitRequestFullscreen) ss.webkitRequestFullscreen(); });
+  let idleT = 0;
+  ss.addEventListener("mousemove", () => { ss.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => ss.classList.add("idle"), 3000); });
+  new ResizeObserver(resize).observe(ss);
+  applyTheme(); tick(); setInterval(tick, 1000); requestAnimationFrame(frame);
+});
+</script>
+</div>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

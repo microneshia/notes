@@ -1,137 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>演習問題(6)：重ね合わせの原理とポテンシャルの導入 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000003">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>重ね合わせの原理とポテンシャル | notes</title>
+<meta name="description" content="複数の電荷による場を足し合わせる。ポテンシャルを使うと計算が楽になる。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=電磁界理論#notes">電磁界理論</a></p><h1>重ね合わせの原理とポテンシャル</h1>
+<p class="lead">演習 6 の 4 問です。演算子が線形かどうかの判定、電場の重ね合わせとエネルギー、ベクトル解析の恒等式 3 つの証明、ゲージ変換で電場と磁場が変わらないことの確認を行います。恒等式は成分を書き出して示します。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#q1">問題 1：線形かどうか</a></li>
+<li><a href="#q2">問題 2：重ね合わせの原理</a></li>
+<li><a href="#q3">問題 3：ベクトルの恒等式</a></li>
+<li><a href="#q4">問題 4：ゲージ変換</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>演習問題(6)：重ね合わせの原理とポテンシャルの導入</h1>
+<h2 id="q1">問題 1：線形かどうか</h2>
+<p>演算子 \(L\) が線形とは、任意の関数 \(X,Y\) と定数 \(a\) について次の 2 つが成り立つことです。</p>
+\[
+L(X+Y)=L(X)+L(Y),\qquad L(aX)=aL(X)
+\]
+<h3>(1) \(L(X)=3X+\dfrac{dX}{dt}\)</h3>
+<p>微分は和を和に、定数倍を定数倍に移すので</p>
+\[
+\begin{aligned}
+L(X+Y)&=3X+3Y+\frac{dX}{dt}+\frac{dY}{dt}\\
+&=L(X)+L(Y)
+\end{aligned}
+\]
+<p>\(L(aX)=aL(X)\) も同様に成り立ちます。<b>線形</b>です。</p>
+<h3>(2) \(L(X)=X\dfrac{dX}{dt}\)</h3>
+\[
+L(aX)=aX\cdot a\frac{dX}{dt}=a^2X\frac{dX}{dt}=a^2L(X)
+\]
+<p>\(a\ne0,1\) で \(aL(X)\) と一致しないので、<b>線形でない</b>です。</p>
+<h3>(3) \(L(X)=\sin X\)</h3>
+<p>たとえば \(X=\pi/2,\ a=2\) とすると \(\sin\pi=0\) ですが \(2\sin(\pi/2)=2\) です。<b>線形でない</b>です。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q2">問題 2：重ね合わせの原理</h2>
+<div class="box problem"><span class="label">問題</span>
+電荷分布 \(\rho_1\) が作る電場を \(\mathbf{E}_1\)、\(\rho_2\) が作る電場を \(\mathbf{E}_2\) とする。電荷分布が \(\rho_1+\rho_2\) のときの電場、その根拠、電場のエネルギー密度について答えよ。</div>
+<h3>電場</h3>
+<p>\(\mathbf{E}=\mathbf{E}_1+\mathbf{E}_2\) です。</p>
+<h3>根拠</h3>
+<p>静電場の方程式 \(\nabla\cdot\mathbf{E}=\rho/\varepsilon_0\)、\(\nabla\times\mathbf{E}=\mathbf{0}\) が \(\mathbf{E}\) と \(\rho\) について線形だからです。\(\mathbf{E}_1,\mathbf{E}_2\) がそれぞれの方程式を満たせば、足し合わせると</p>
+\[
+\nabla\cdot(\mathbf{E}_1+\mathbf{E}_2)=\frac{\rho_1}{\varepsilon_0}+\frac{\rho_2}{\varepsilon_0}=\frac{\rho_1+\rho_2}{\varepsilon_0}
+\]
+<p>となり、和 \(\mathbf{E}_1+\mathbf{E}_2\) が \(\rho_1+\rho_2\) の場の方程式を満たします（回転も同様に 0）。</p>
+<h3>エネルギー密度</h3>
+<p>エネルギー密度は電場の 2 乗に比例するので、和にはなりません。</p>
+\[
+\begin{aligned}
+u&=\frac{\varepsilon_0}{2}|\mathbf{E}_1+\mathbf{E}_2|^2\\
+&=u_1+u_2+\varepsilon_0\,\mathbf{E}_1\cdot\mathbf{E}_2
+\end{aligned}
+\]
+<p>最後の項（2 つの場の相互作用）が加わるため、エネルギーについては重ね合わせが成り立ちません。</p>
 
-        <p>
-            この演習問題は、講義で学んだ「重ね合わせの原理」と「ポテンシャルの導入」に関する理解度を測るものです。以下に各問題の詳しい解答と解説を示します。
-        </p>
+<h2 id="q3">問題 3：ベクトルの恒等式</h2>
+<p>どの関数も 2 回連続微分可能とし、偏微分の順番を入れ替えてよい（\(\partial_x\partial_y=\partial_y\partial_x\)）ことを使います。\(\partial_x=\partial/\partial x\) と書きます。</p>
 
-        <section id="problem1">
-            <h2>1. 問題1：線形性の確認</h2>
-            <p>
-                演算子 \(L\) が線形であるためには、斉次性 \(L(aX) = aL(X)\) と加法性 \(L(X+Y) = L(X) + L(Y)\) を満たす必要があります。
-            </p>
-            <h3>1.1. (1) \(L(X) = 3X + \frac{dX}{dt}\)</h3>
-            <p>この演算子は斉次性と加法性を両方満たすため、<strong class="highlight">線形</strong>です。</p>
+<h3>(1) \(\nabla\times(\nabla\phi)=\mathbf{0}\)</h3>
+<p>\(\nabla\phi=(\partial_x\phi,\partial_y\phi,\partial_z\phi)\) の回転の各成分は</p>
+\[
+\begin{aligned}
+x:&\ \partial_y\partial_z\phi-\partial_z\partial_y\phi=0\\
+y:&\ \partial_z\partial_x\phi-\partial_x\partial_z\phi=0\\
+z:&\ \partial_x\partial_y\phi-\partial_y\partial_x\phi=0
+\end{aligned}
+\]
 
-            <h3>1.2. (2) \(L(X) = X\frac{dX}{dt}\)</h3>
-            <p>\(L(aX) = a^2 X\frac{dX}{dt} \neq aL(X)\) となるため、斉次性を満たさず、<strong class="highlight">非線形</strong>です。</p>
+<h3>(2) \(\nabla\cdot(\nabla\times\mathbf{A})=0\)</h3>
+\[
+\nabla\times\mathbf{A}=\begin{pmatrix}\partial_yA_z-\partial_zA_y\\ \partial_zA_x-\partial_xA_z\\ \partial_xA_y-\partial_yA_x\end{pmatrix}
+\]
+<p>この発散は</p>
+\[
+\begin{aligned}
+&\partial_x\partial_yA_z-\partial_x\partial_zA_y+\partial_y\partial_zA_x\\
+&\quad-\partial_y\partial_xA_z+\partial_z\partial_xA_y-\partial_z\partial_yA_x
+\end{aligned}
+\]
+<p>で、同じ成分を含む項が 2 つずつ打ち消し合って 0 になります。</p>
 
-            <h3>1.3. (3) \(L(X) = \sin(X)\)</h3>
-            <p>一般に \(\sin(aX) \neq a\sin(X)\) であるため、斉次性を満たさず、<strong class="highlight">非線形</strong>です。</p>
-        </section>
+<h3>(3) \(\nabla\times(\nabla\times\mathbf{A})=\nabla(\nabla\cdot\mathbf{A})-\nabla^2\mathbf{A}\)</h3>
+<p>\(\mathbf{C}=\nabla\times\mathbf{A}\) とおき、左辺の \(x\) 成分 \(\partial_yC_z-\partial_zC_y\) を計算します。</p>
+\[
+\begin{aligned}
+&\partial_y(\partial_xA_y-\partial_yA_x)-\partial_z(\partial_zA_x-\partial_xA_z)\\
+&=\partial_x\partial_yA_y+\partial_x\partial_zA_z-\partial_y^2A_x-\partial_z^2A_x
+\end{aligned}
+\]
+<p>ここに \(\partial_x^2A_x\) を足して引きます。</p>
+\[
+\begin{aligned}
+&=\partial_x\bigl(\partial_xA_x+\partial_yA_y+\partial_zA_z\bigr)\\
+&\quad-\bigl(\partial_x^2+\partial_y^2+\partial_z^2\bigr)A_x\\
+&=\partial_x(\nabla\cdot\mathbf{A})-\nabla^2A_x
+\end{aligned}
+\]
+<p>これは右辺の \(x\) 成分です。\(y,z\) 成分も文字を入れ替えれば同じです。</p>
 
-        <section id="problem2">
-            <h2>2. 問題2：重ね合わせの原理</h2>
-            <p><strong>全電場 \(\boldsymbol{E}\) の表現:</strong><br>
-                電荷密度が \(\rho_1 + \rho_2\) の場合、全電場は \(\boldsymbol{E} = \boldsymbol{E}_1 + \boldsymbol{E}_2\)
-                と表されます。これは<span class="highlight">重ね合わせの原理</span>に基づきます。
-            </p>
-            <p><strong>原理の根拠:</strong><br>
-                マクスウェル方程式が線形な方程式であるためです。例えばガウスの法則 \(\nabla \cdot \boldsymbol{E} = \rho / \varepsilon_0\)
-                は、\(\boldsymbol{E}\) と \(\rho\) に対して線形です。
-            </p>
-            <p><strong>電場のエネルギー密度について:</strong><br>
-                全エネルギー密度 \(u\) は、\(u = u_1 + u_2 + \varepsilon_0 \boldsymbol{E}_1 \cdot \boldsymbol{E}_2\)
-                となります。相互作用項が加わるため、エネルギー密度については重ね合わせの原理は<strong class="highlight">成り立ちません</strong>。
-            </p>
-        </section>
+<h2 id="q4">問題 4：ゲージ変換</h2>
+<div class="box problem"><span class="label">問題</span>
+任意の関数 \(\chi(\mathbf{r},t)\) で
+\[
+\phi'=\phi-\frac{\partial\chi}{\partial t},\qquad\mathbf{A}'=\mathbf{A}+\nabla\chi
+\]
+と置き換えても、\(\mathbf{E}=-\nabla\phi-\partial\mathbf{A}/\partial t\)、\(\mathbf{B}=\nabla\times\mathbf{A}\) が変わらないことを示せ。</div>
+<h3>磁場</h3>
+<p>問題 3 (1) より \(\nabla\times\nabla\chi=\mathbf{0}\) なので</p>
+\[
+\mathbf{B}'=\nabla\times\mathbf{A}+\nabla\times\nabla\chi=\mathbf{B}
+\]
+<h3>電場</h3>
+\[
+\begin{aligned}
+\mathbf{E}'&=-\nabla\phi'-\frac{\partial\mathbf{A}'}{\partial t}\\
+&=-\nabla\phi+\nabla\frac{\partial\chi}{\partial t}-\frac{\partial\mathbf{A}}{\partial t}-\frac{\partial}{\partial t}\nabla\chi\\
+&=\mathbf{E}
+\end{aligned}
+\]
+<p>時間微分と空間微分は順番を入れ替えられるので、2 つ目と 4 つ目の項が打ち消し合います。</p>
+<div class="box answer"><span class="label">答え</span>\(\mathbf{E}'=\mathbf{E}\)、\(\mathbf{B}'=\mathbf{B}\)。ポテンシャルには \(\chi\) の分だけ選び方の自由があるが、観測される電場と磁場は変わらない。</div>
+<p class="note">この自由を使って \(\nabla\cdot\mathbf{A}=0\)（クーロンゲージ）などの条件を課し、計算を簡単にします。ポテンシャルを置く理由は「<a href="SPE.html">スカラーポテンシャルの導入</a>」を参照してください。</p>
 
-        <section id="problem3">
-            <h2>3. 問題3：ベクトルの恒等式の証明</h2>
-            <p>各恒等式は、成分計算によって証明できます。</p>
-            <h3>3.1. (1) \({\boldsymbol \nabla}\times({\boldsymbol \nabla}\phi)={\boldsymbol 0}\)</h3>
-            <p>スカラー関数の2階偏微分の順序が交換可能であることから、各成分がゼロとなり、恒等式が成り立ちます。</p>
-            <h3>3.2. (2) \({\boldsymbol \nabla}\cdot({\boldsymbol \nabla}\times{\boldsymbol A})={\boldsymbol 0}\)</h3>
-            <p>こちらも同様に、2階偏微分の順序交換可能性により、各項が打ち消し合ってゼロとなり、恒等式が成り立ちます。</p>
-            <h3>3.3. (3) \({\boldsymbol \nabla}\times({\boldsymbol \nabla}\times {\boldsymbol A})={\boldsymbol
-                \nabla}({\boldsymbol \nabla}\cdot{\boldsymbol A})-{\boldsymbol \nabla}^2{\boldsymbol A}\)</h3>
-            <p>左辺のx成分を計算し、\(\frac{\partial^2 A_x}{\partial x^2}\) を足し引きすることで、右辺のx成分と一致することを示せます。y, z成分も同様です。</p>
-        </section>
-
-        <section id="problem4">
-            <h2>4. 問題4：ゲージ変換</h2>
-            <p>
-                ゲージ変換後のポテンシャル \(\phi' = \phi - \frac{\partial \chi}{\partial t}\) と \(\boldsymbol{A}' = \boldsymbol{A} +
-                \boldsymbol{\nabla} \chi\) を用いて、新しい電磁場 \(\boldsymbol{E'}\), \(\boldsymbol{B'}\) を計算します。
-            </p>
-            <p><strong>磁場 \(\boldsymbol{B'}\) の計算:</strong></p>
-            <div class="math-block">
-                $$ \boldsymbol{B'} = \boldsymbol{\nabla} \times \boldsymbol{A'} = \boldsymbol{\nabla} \times
-                \boldsymbol{A} + \boldsymbol{\nabla} \times (\boldsymbol{\nabla} \chi) = \boldsymbol{B} + \boldsymbol{0}
-                = \boldsymbol{B} $$
-            </div>
-            <p><strong>電場 \(\boldsymbol{E'}\) の計算:</strong></p>
-            <div class="math-block">
-                $$ \boldsymbol{E'} = -\boldsymbol{\nabla} \phi' - \frac{\partial \boldsymbol{A'}}{\partial t} =
-                \left(-\boldsymbol{\nabla}\phi - \frac{\partial \boldsymbol{A}}{\partial t}\right) +
-                \boldsymbol{\nabla}\left(\frac{\partial \chi}{\partial t}\right) - \frac{\partial}{\partial
-                t}(\boldsymbol{\nabla}\chi) = \boldsymbol{E} $$
-            </div>
-            <p><span class="important">結論:</span> \(\boldsymbol{E'} = \boldsymbol{E}\), \(\boldsymbol{B'} =
-                \boldsymbol{B}\) となり、電場と磁場はゲージ変換に対して不変です。</p>
-        </section>
-
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>以上が演習問題の解答解説です。講義資料の内容と照らし合わせながら、線形性、重ね合わせの原理、ベクトル恒等式、そしてポテンシャルとゲージ変換についての理解を深めてください。</p>
-        </section>
-
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="vector.html"><small>前</small>ベクトル場の線積分</a><a class="next" href="ET_07.html"><small>次</small>ベクトル解析の演習</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

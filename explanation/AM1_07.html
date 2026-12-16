@@ -1,125 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>フーリエ級数の問題解説 (周期2π) - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000005">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>フーリエ級数（周期 2π） | notes</title>
+<meta name="description" content="x と x² を展開する。偶奇性の使い方、区間の違い、級数の和 Σ1/n² = π²/6 まで。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=応用数学Ⅰ#notes">応用数学Ⅰ</a></p><h1>フーリエ級数（周期 2π）</h1>
+<p class="lead">周期 2π の関数を 3 つ、フーリエ級数に展開します。偶関数・奇関数を見分けると計算がどれだけ減るか、同じ式でも定義する区間が変わると別の級数になることを確かめます。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#formula">使う公式</a></li>
+<li><a href="#q1">問題 1：\(f(x)=x\ (-\pi&lt;x&lt;\pi)\)</a></li>
+<li><a href="#q2">問題 2：\(f(x)=x\ (0&lt;x&lt;2\pi)\)</a></li>
+<li><a href="#q3">問題 3：\(f(x)=x^2\ (-\pi&lt;x&lt;\pi)\)</a></li>
+<li><a href="#summary">まとめ</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>フーリエ級数の問題解説 (周期2πの関数)</h1>
+<h2 id="formula">使う公式</h2>
+<p>周期 \(2\pi\) の関数 \(f(x)\) のフーリエ級数は次のとおりです。積分は長さ \(2\pi\) の区間ならどこでとっても同じ値になります。</p>
+<div class="box"><span class="label">フーリエ級数（周期 2π）</span>
+\[
+f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos nx + b_n\sin nx\right)
+\]
+\[
+a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx \quad (n\ge 0)
+\]
+\[
+b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx \quad (n\ge 1)
+\]
+</div>
+<p>偶奇性がわかると、積分が半分になります。</p>
+<ul>
+<li>偶関数なら \(b_n=0\)、\(\displaystyle a_n=\frac{2}{\pi}\int_0^{\pi} f(x)\cos nx\,dx\)</li>
+<li>奇関数なら \(a_n=0\)、\(\displaystyle b_n=\frac{2}{\pi}\int_0^{\pi} f(x)\sin nx\,dx\)</li>
+</ul>
+<p>計算の途中では \(\cos n\pi=(-1)^n\)、\(\sin n\pi=0\)、\(\sin 2n\pi=0\)、\(\cos 2n\pi=1\) をよく使います。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q1">問題 1</h2>
+<div class="box problem"><span class="label">問題</span>
+\(f(x)=x\ \ (-\pi&lt;x&lt;\pi)\)、\(f(x+2\pi)=f(x)\) をフーリエ級数に展開せよ。</div>
 
-        <p>
-            このページでは、フーリエ級数に関する問題の解法を詳しく解説します。これらの問題はすべて周期 \(2\pi\) の関数を扱います。
-        </p>
-        <p>
-            周期が \(2\pi\) の場合、フーリエ級数および係数は次のようになります (\(L=\pi\)):
-        </p>
-        <div class="math-block">
-            $$ f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos(nx) + b_n \sin(nx)) $$
-            $$ a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos(nx) dx, \quad b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x)
-            \sin(nx) dx $$
-        </div>
+<h3>係数を求める</h3>
+<p>\(f(x)=x\) は奇関数なので \(a_n=0\)（\(a_0\) も 0）です。\(b_n\) だけを計算します。</p>
+<p>部分積分で \(\int x\sin nx\,dx\) を求めます。</p>
+\[
+\begin{aligned}
+&\int_0^{\pi} x\sin nx\,dx \\
+&\quad= \Bigl[-\frac{x\cos nx}{n}\Bigr]_0^{\pi} + \frac{1}{n}\int_0^{\pi}\cos nx\,dx \\
+&\quad= -\frac{\pi\cos n\pi}{n} + \frac{1}{n}\Bigl[\frac{\sin nx}{n}\Bigr]_0^{\pi} \\
+&\quad= -\frac{\pi(-1)^n}{n}
+\end{aligned}
+\]
+<p>したがって</p>
+\[
+b_n = \frac{2}{\pi}\cdot\left(-\frac{\pi(-1)^n}{n}\right) = \frac{2(-1)^{n+1}}{n}
+\]
 
-        <section id="problem5">
-            <h2>1. \(f(x) = x \quad (-\pi \lt x \lt \pi)\) のフーリエ級数</h2>
-            <p>この関数は<span class="highlight">奇関数</span>であるため、\(a_0 = 0, a_n = 0\) となり、\(b_n\) のみを計算します。</p>
-            <h3>フーリエ係数の計算</h3>
-            <div class="math-block">
-                $$ b_n = \frac{2}{\pi} \int_{0}^{\pi} x \sin(nx) dx = \frac{2}{n}(-1)^{n+1} $$
-            </div>
-            <h3>フーリエ級数</h3>
-            <div class="math-block">$$ f(x) \sim \sum_{n=1}^{\infty} \frac{2}{n}(-1)^{n+1} \sin(nx) = 2 \left( \sin(x) -
-                \frac{1}{2}\sin(2x) + \frac{1}{3}\sin(3x) - \dots \right) $$</div>
-            <p>この級数は不連続点 \(x = \pm \pi\) でギブス現象を示し、その点では \(0\) に収束します。</p>
-        </section>
+<div class="box answer"><span class="label">答え</span>
+\[
+\begin{aligned}
+x &\sim 2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin nx \\
+&= 2\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \cdots\right)
+\end{aligned}
+\]
+</div>
 
-        <section id="problem6">
-            <h2>2. \(f(x) = x \quad (0 \lt x \lt 2\pi)\) のフーリエ級数</h2>
-            <p>この関数は奇関数でも偶関数でもありません。積分区間は \((0, 2\pi)\) です。</p>
-            <h3>フーリエ係数の計算</h3>
-            <p>\(a_0 = 2\pi\), \(a_n = 0\), \(b_n = -\frac{2}{n}\) と計算されます。</p>
-            <h3>フーリエ級数</h3>
-            <div class="math-block">$$ f(x) \sim \pi - 2 \sum_{n=1}^{\infty} \frac{\sin(nx)}{n} = \pi - 2 \left( \sin(x)
-                + \frac{1}{2}\sin(2x) + \frac{1}{3}\sin(3x) + \dots \right) $$</div>
-            <p>不連続点 \(x=2k\pi\) では、左右の極限の平均値である \(\pi\) に収束します。</p>
-        </section>
+<h3>不連続点での値</h3>
+<p>周期的に延長すると、\(x=\pm\pi\) で値が \(\pi\) から \(-\pi\) へ跳びます。級数はこの点で左右の値の平均 \(0\) に収束します。実際、右辺に \(x=\pi\) を代入するとすべての項が \(\sin n\pi=0\) になります。</p>
+<p>跳びの近くでは、部分和が跳びの大きさの約 9% だけ行き過ぎます（ギブス現象）。項数を増やしても行き過ぎの高さは減らず、幅が狭くなるだけです。下のグラフで項数を変えて確かめられます。</p>
+<div class="plot" id="p1"></div>
 
-        <section id="problem7">
-            <h2>3. \(f(x) = x^2 \quad (-\pi \lt x \lt \pi)\) のフーリエ級数</h2>
-            <p>この関数は<span class="highlight">偶関数</span>であるため、\(b_n = 0\) となり、\(a_0\) と \(a_n\) のみを計算します。</p>
-            <h3>フーリエ係数の計算</h3>
-            <p>\(a_0 = \frac{2\pi^2}{3}\), \(a_n = \frac{4}{n^2}(-1)^n\) と計算されます。</p>
-            <h3>フーリエ級数</h3>
-            <div class="math-block">$$ f(x) \sim \frac{\pi^2}{3} + \sum_{n=1}^{\infty} \frac{4}{n^2}(-1)^n \cos(nx) =
-                \frac{\pi^2}{3} - 4\cos(x) + \cos(2x) - \frac{4}{9}\cos(3x) + \dots $$</div>
-            <p>この関数は周期的拡張後も連続であるため、フーリエ級数は一様に収束します。</p>
-        </section>
+<h2 id="q2">問題 2</h2>
+<div class="box problem"><span class="label">問題</span>
+\(f(x)=x\ \ (0&lt;x&lt;2\pi)\)、\(f(x+2\pi)=f(x)\) をフーリエ級数に展開せよ。</div>
 
-        <section id="comparison">
-            <h2>定義区間の重要性</h2>
-            <p>問題1と問題2は、同じ \(f(x)=x\) という式でも、<span
-                    class="highlight">定義区間が異なる</span>と全く異なる周期関数となり、そのフーリエ級数も異なるものになることを示しています。これはフーリエ係数の積分区間が変わるためです。
-            </p>
-        </section>
+<h3>係数を求める</h3>
+<p>この関数は偶関数でも奇関数でもないので、\(a_n\) と \(b_n\) を両方、区間 \((0,2\pi)\) で計算します。</p>
+\[
+a_0 = \frac{1}{\pi}\int_0^{2\pi} x\,dx = \frac{1}{\pi}\cdot\frac{(2\pi)^2}{2} = 2\pi
+\]
+<p>\(n\ge 1\) では、部分積分で</p>
+\[
+\begin{aligned}
+a_n &= \frac{1}{\pi}\int_0^{2\pi} x\cos nx\,dx \\
+&= \frac{1}{\pi}\left(\Bigl[\frac{x\sin nx}{n}\Bigr]_0^{2\pi} - \frac{1}{n}\int_0^{2\pi}\sin nx\,dx\right) \\
+&= \frac{1}{\pi}\left(0 + \frac{1}{n^2}\Bigl[\cos nx\Bigr]_0^{2\pi}\right) \\
+&= \frac{1}{\pi}\cdot\frac{1-1}{n^2} = 0
+\end{aligned}
+\]
+\[
+\begin{aligned}
+b_n &= \frac{1}{\pi}\int_0^{2\pi} x\sin nx\,dx \\
+&= \frac{1}{\pi}\left(\Bigl[-\frac{x\cos nx}{n}\Bigr]_0^{2\pi} + \frac{1}{n}\int_0^{2\pi}\cos nx\,dx\right) \\
+&= \frac{1}{\pi}\left(-\frac{2\pi}{n} + 0\right) = -\frac{2}{n}
+\end{aligned}
+\]
 
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>フーリエ級数を求める際には、以下の点が重要です。</p>
-            <ul>
-                <li>関数の<span class="important">偶奇性</span>を確認し、計算を簡略化する。</li>
-                <li>関数の<span class="important">定義域と周期</span>を正しく把握し、積分区間を設定する。</li>
-                <li><span class="highlight">部分積分</span>を正確に実行する。</li>
-            </ul>
-        </section>
-    </main>
+<div class="box answer"><span class="label">答え</span>
+\[
+\begin{aligned}
+x &\sim \pi - 2\sum_{n=1}^{\infty}\frac{\sin nx}{n} \\
+&= \pi - 2\left(\sin x + \frac{\sin 2x}{2} + \frac{\sin 3x}{3} + \cdots\right)
+\end{aligned}
+\]
+</div>
 
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
+<h3>問題 1 の結果からも求められる</h3>
+<p>\(t=x-\pi\) とおくと \(t\) は \((-\pi,\pi)\) を動き、\(f(x)-\pi=t\) は問題 1 と同じ関数です。問題 1 の答えに \(\sin n t=\sin(nx-n\pi)=(-1)^n\sin nx\) を入れると</p>
+\[
+\begin{aligned}
+x-\pi &\sim 2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}(-1)^n\sin nx \\
+&= -2\sum_{n=1}^{\infty}\frac{\sin nx}{n}
+\end{aligned}
+\]
+<p>となり、上の答えと一致します。</p>
+<p>跳びは \(x=0,\ 2\pi,\ \dots\) で起こり、級数はそこで左右の平均 \((0+2\pi)/2=\pi\) に収束します。</p>
+<div class="plot" id="p2"></div>
 
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
+<h2 id="q3">問題 3</h2>
+<div class="box problem"><span class="label">問題</span>
+\(f(x)=x^2\ \ (-\pi&lt;x&lt;\pi)\)、\(f(x+2\pi)=f(x)\) をフーリエ級数に展開せよ。</div>
 
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<h3>係数を求める</h3>
+<p>\(x^2\) は偶関数なので \(b_n=0\) です。</p>
+\[
+a_0 = \frac{2}{\pi}\int_0^{\pi} x^2\,dx = \frac{2}{\pi}\cdot\frac{\pi^3}{3} = \frac{2\pi^2}{3}
+\]
+<p>\(n\ge 1\) では部分積分を 1 回行い、残った積分に問題 1 の結果 \(\int_0^{\pi}x\sin nx\,dx=-\pi(-1)^n/n\) を使います。</p>
+\[
+\begin{aligned}
+&\int_0^{\pi} x^2\cos nx\,dx \\
+&\quad= \Bigl[\frac{x^2\sin nx}{n}\Bigr]_0^{\pi} - \frac{2}{n}\int_0^{\pi} x\sin nx\,dx \\
+&\quad= 0 - \frac{2}{n}\cdot\left(-\frac{\pi(-1)^n}{n}\right) = \frac{2\pi(-1)^n}{n^2}
+\end{aligned}
+\]
+\[
+a_n = \frac{2}{\pi}\cdot\frac{2\pi(-1)^n}{n^2} = \frac{4(-1)^n}{n^2}
+\]
+
+<div class="box answer"><span class="label">答え</span>
+\[
+\begin{aligned}
+x^2 &\sim \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos nx \\
+&= \frac{\pi^2}{3} - 4\left(\cos x - \frac{\cos 2x}{4} + \frac{\cos 3x}{9} - \cdots\right)
+\end{aligned}
+\]
+</div>
+
+<p>周期的に延長しても \(x=\pm\pi\) で値がつながる（どちらも \(\pi^2\)）ので、級数はすべての \(x\) で \(f(x)\) に収束します。係数が \(1/n^2\) で小さくなるため、問題 1・2 より少ない項数でグラフに近づき、ギブス現象も起きません。</p>
+<div class="plot" id="p3"></div>
+
+<h3>級数の和を求める</h3>
+<p>答えの式に特定の \(x\) を入れると、有名な級数の和が出ます。</p>
+<p>\(x=\pi\) とおくと \(\cos n\pi=(-1)^n\) なので</p>
+\[
+\pi^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty}\frac{1}{n^2}
+\quad\text{より}\quad
+\sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\pi^2}{6}
+\]
+<p>\(x=0\) とおくと</p>
+\[
+0 = \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}
+\quad\text{より}
+\]
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2} = 1 - \frac{1}{4} + \frac{1}{9} - \cdots = \frac{\pi^2}{12}
+\]
+
+<h2 id="summary">まとめ</h2>
+<ul>
+<li>偶関数は cos の項だけ、奇関数は sin の項だけになり、積分を \(0\)〜\(\pi\) で済ませられる。</li>
+<li>同じ \(f(x)=x\) でも、定義する区間が違えば別の周期関数になり、級数も変わる（問題 1 と 2）。</li>
+<li>不連続点では左右の値の平均に収束する。値が途切れない関数（問題 3）は係数が速く小さくなり、少ない項数でよく近づく。</li>
+</ul>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var PI = Math.PI;
+  fourierPlot(document.getElementById("p1"), {
+    f: function (x) { return x; }, a0: 0, b: function (n) { return 2 * (n % 2 ? 1 : -1) / n; },
+    yRange: [-4.2, 4.2], yTicks: [{ v: PI, label: "π" }, { v: -PI, label: "−π" }], start: 8 });
+  fourierPlot(document.getElementById("p2"), {
+    f: function (x) { return x; }, from: 0, a0: 2 * PI, b: function (n) { return -2 / n; },
+    yRange: [-1.2, 7.6], yTicks: [{ v: 2 * PI, label: "2π" }, { v: PI, label: "π" }], start: 8 });
+  fourierPlot(document.getElementById("p3"), {
+    f: function (x) { return x * x; }, a0: 2 * PI * PI / 3, a: function (n) { return 4 * (n % 2 ? -1 : 1) / (n * n); },
+    yRange: [-1.2, 11], yTicks: [{ v: PI * PI, label: "π²" }], start: 3, max: 30 });
+});
+</script>
+
+<nav class="pager"><a class="prev" href="AM1_06.html"><small>前</small>ラプラス変換で解く微分方程式</a><a class="next" href="AM1_08.html"><small>次</small>任意の周期のフーリエ級数</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

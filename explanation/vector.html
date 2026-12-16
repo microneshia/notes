@@ -1,152 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>ベクトル場の線積分の直感的解説 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000013">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- このページ固有のスタイル -->
-    <style>
-        .answer {
-            background-color: #e8f6fc;
-            border-left: 6px solid #2980b9;
-            padding: 15px 25px;
-            margin: 30px 0;
-            font-weight: bold;
-            font-size: 1.2em;
-            border-radius: 5px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ベクトル場の線積分 | notes</title>
+<meta name="description" content="線積分が何を足し合わせているのかを、仕事の例から考える。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=電磁界理論#notes">電磁界理論</a></p><h1>ベクトル場の線積分</h1>
+<p class="lead">線積分 \(I=\int_C\mathbf{A}\cdot d\mathbf{s}\) は、経路に沿って進むあいだに場から受ける「後押し」を足し合わせたものです。広がる場と渦を巻く場、円と扇形の経路の 4 通りで、\(I\) が正・負・0 のどれになるかを考え、実際の値も計算します。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#idea">線積分は何を足しているか</a></li>
+<li><a href="#fields">2 種類の場</a></li>
+<li><a href="#cases">4 つの場合</a></li>
+<li><a href="#stokes">ストークスの定理で確かめる</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>ベクトル場の線積分 $I = \int_C \mathbf{A} \cdot d\mathbf{s}$ の解説</h1>
+<h2 id="idea">線積分は何を足しているか</h2>
+<p>経路を細かく分け、各部分の移動 \(d\mathbf{s}\) とその場所の \(\mathbf{A}\) の内積を足します。力 \(\mathbf{A}\) のもとで物を動かしたときの仕事と同じ考え方です。</p>
+<ul>
+<li>\(\mathbf{A}\) と \(d\mathbf{s}\) が同じ向き：\(\mathbf{A}\cdot d\mathbf{s}&gt;0\)（後押しされる）</li>
+<li>逆向き：\(\mathbf{A}\cdot d\mathbf{s}&lt;0\)（押し戻される）</li>
+<li>直角：\(\mathbf{A}\cdot d\mathbf{s}=0\)（影響なし）</li>
+</ul>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="fields">2 種類の場</h2>
+<table class="t">
+<tr><th></th><th>広がる場</th><th>渦を巻く場</th></tr>
+<tr><td>例</td><td>\(\mathbf{A}=(x,\,y)\)</td><td>\(\mathbf{A}=(-y,\,x)\)</td></tr>
+<tr><td>向き</td><td>原点から外向き（半径方向）</td><td>原点のまわりを反時計回り（接線方向）</td></tr>
+<tr><td>大きさ</td><td>原点からの距離 \(r\)</td><td>原点からの距離 \(r\)</td></tr>
+<tr><td>回転 \(\nabla\times\mathbf{A}\)</td><td>\(0\)</td><td>\(2\)（\(z\) 成分）</td></tr>
+</table>
+<p>広がる場は \(\mathbf{A}=\nabla\bigl(\tfrac12(x^2+y^2)\bigr)\) と勾配で書けます。このような場（保存場）では、線積分は始点と終点だけで決まり、閉じた経路では必ず 0 になります。渦を巻く場は勾配で書けないので、閉じた経路でも 0 になるとは限りません。</p>
 
-        <p>
-            線積分 $I = \int_C \mathbf{A} \cdot d\mathbf{s}$ は、ベクトル場 $\mathbf{A}$ の中で、経路 $C$
-            に沿って移動するときに「どれだけの効果があったか」を示す量です。これは物理学における「仕事」の概念に非常に似ています。
-        </p>
+<h2 id="cases">4 つの場合</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:10px 0">
+<figure class="box" style="margin:0;text-align:center"><div id="fa"></div><figcaption class="small">(a) 広がる場・円</figcaption></figure>
+<figure class="box" style="margin:0;text-align:center"><div id="fb"></div><figcaption class="small">(b) 渦の場・円</figcaption></figure>
+<figure class="box" style="margin:0;text-align:center"><div id="fc"></div><figcaption class="small">(c) 広がる場・扇形</figcaption></figure>
+<figure class="box" style="margin:0;text-align:center"><div id="fd"></div><figcaption class="small">(d) 渦の場・扇形</figcaption></figure>
+</div>
+<p class="small muted">円は半径 \(R\) で反時計回り。扇形は、外側の弧（半径 \(b\)、反時計回り）→ 中心へ向かう線分 → 内側の弧（半径 \(a\)、時計回り）→ 外へ向かう線分、の順に一周します。開き角は \(\theta\)。</p>
 
-        <section id="s1">
-            <h2>線積分の直感的な理解</h2>
-            <p>線積分を理解するための最も簡単なイメージは、「力学における仕事」です。経路に沿った微小な移動 $d\mathbf{s}$ に対して、ベクトル場 $\mathbf{A}$
-                がどれだけ「後押し」または「邪魔」したかを経路全体で合計する操作です。</p>
-            <ul>
-                <li>$\mathbf{A}$ と $d\mathbf{s}$ が同じ方向 ⇒ 内積 $\mathbf{A} \cdot d\mathbf{s}$ は <span
-                        class="important">正</span></li>
-                <li>$\mathbf{A}$ と $d\mathbf{s}$ が逆方向 ⇒ 内積 $\mathbf{A} \cdot d\mathbf{s}$ は <span
-                        class="important">負</span></li>
-                <li>$\mathbf{A}$ と $d\mathbf{s}$ が直角 ⇒ 内積 $\mathbf{A} \cdot d\mathbf{s}$ は <span
-                        class="important">ゼロ</span></li>
-            </ul>
-        </section>
+<h3>(a) 広がる場・円</h3>
+<p>場は半径方向、進む向きは円の接線方向で、どこでも直角です。内積は常に 0 なので</p>
+<div class="box answer"><span class="label">答え</span>\(I=0\)</div>
 
-        <section id="s2">
-            <h2>問題のベクトル場の種類</h2>
-            <p>各問題で出てくるベクトル場は、大きく分けて2種類あります。</p>
-            <h3>1. 保存場 (例: 噴水のように広がるベクトル場)</h3>
-            <p>原点から放射状に外向きに広がるベクトル場です。例: $\mathbf{A} = (x, y)$。この種の場では、どんな経路をたどっても、最終的に出発点に戻ってくれば（閉経路）、線積分は<span
-                    class="highlight">必ずゼロ</span>になります。</p>
-            <h3>2. 非保存場 (例: 渦を巻くベクトル場)</h3>
-            <p>原点を中心に反時計回りに回転するベクトル場です。例: $\mathbf{A} = (-y, x)$。この種の場では、閉経路の線積分は経路に依存し、一般にゼロにはなりません。</p>
-        </section>
+<h3>(b) 渦の場・円</h3>
+<p>場も進む向きも反時計回りの接線方向で、常に後押しされます。円の上では \(|\mathbf{A}|=R\)、一周の長さは \(2\pi R\) なので</p>
+\[
+I=R\cdot2\pi R=2\pi R^2
+\]
+<div class="box answer"><span class="label">答え</span>\(I=2\pi R^2&gt;0\)</div>
 
-        <section id="problem-a">
-            <h2>(a) 保存場と円形の閉経路</h2>
-            <h4>問題の状況</h4>
-            <p>原点を中心に広がるベクトル場（保存場）の中を、反時計回りの円を描いて一周する。</p>
-            <h4>解説</h4>
-            <p>噴水の水が外向きに流れる中、その周りを円を描いて歩くイメージです。水の流れ（ベクトル場 $\mathbf{A}$）は常に半径方向、歩く方向（経路
-                $d\mathbf{s}$）は常に接線方向です。この2つは常に直交するため、内積 $\mathbf{A} \cdot d\mathbf{s}$ は常に0です。これを一周積分しても結果は0です。また、<span
-                    class="highlight">保存場における閉経路の線積分は常に0</span>という法則からも明らかです。</p>
-            <div class="answer"><strong>結論: ③ I = 0</strong></div>
-        </section>
+<h3>(c) 広がる場・扇形</h3>
+<p>保存場なので、どんな形でも閉じた経路なら 0 です。部分ごとに見ても、弧の上では直角で 0、外へ向かう線分で得た分を中心へ向かう線分でちょうど失います。</p>
+<div class="box answer"><span class="label">答え</span>\(I=0\)</div>
 
-        <section id="problem-b">
-            <h2>(b) 非保存場と円形の閉経路</h2>
-            <h4>問題の状況</h4>
-            <p>原点を中心に反時計回りに渦を巻くベクトル場（非保存場）の中を、同じく反時計回りの円を描いて一周する。</p>
-            <h4>解説</h4>
-            <p>反時計回りの渦の中で、同じ方向に泳ぐイメージです。流れの方向（ベクトル場 $\mathbf{A}$）と進む方向（経路
-                $d\mathbf{s}$）が常に一致するため、流れから常に「後押し」を受けます。したがって、内積 $\mathbf{A} \cdot d\mathbf{s}$
-                は常に正の値を取り、一周積分した結果も正になります。</p>
-            <div class="answer"><strong>結論: ① I &gt; 0</strong></div>
-        </section>
+<h3>(d) 渦の場・扇形</h3>
+<p>4 つの部分に分けます。</p>
+<ul>
+<li>外側の弧：場と同じ向き。大きさ \(b\)、長さ \(b\theta\) なので \(+b^2\theta\)</li>
+<li>中心へ向かう線分：場と直角なので \(0\)</li>
+<li>内側の弧：場と逆向き。大きさ \(a\)、長さ \(a\theta\) なので \(-a^2\theta\)</li>
+<li>外へ向かう線分：場と直角なので \(0\)</li>
+</ul>
+<p>場は外側ほど強いので、外側の弧で得る分のほうが大きくなります。</p>
+<div class="box answer"><span class="label">答え</span>\(I=\theta\,(b^2-a^2)&gt;0\)</div>
 
-        <section id="problem-c">
-            <h2>(c) 保存場と複雑な閉経路</h2>
-            <h4>問題の状況</h4>
-            <p>原点を中心に広がるベクトル場（保存場）の中を、扇形をくり抜いたような複雑な経路で一周し、元の場所に戻る。</p>
-            <h4>解説</h4>
-            <p>ベクトル場が<span class="important">保存場</span>である場合、経路がどんなに複雑でも、<span
-                    class="highlight">閉経路（出発点と終点が同じ）であれば線積分は必ず0</span>になります。経路の途中でプラスになっても、必ず同じだけマイナスになる部分があり、最終的に打ち消し合います。
-            </p>
-            <div class="answer"><strong>結論: ③ I = 0</strong></div>
-        </section>
+<h2 id="stokes">ストークスの定理で確かめる</h2>
+<p>閉じた経路の線積分は、その経路が囲む面での回転の面積分に等しくなります（平面ではグリーンの定理）。</p>
+\[
+\oint_C\mathbf{A}\cdot d\mathbf{s}=\iint_S(\nabla\times\mathbf{A})_z\,dS
+\]
+<ul>
+<li>広がる場は回転が 0 なので、(a)(c) とも \(I=0\)。</li>
+<li>渦の場は回転が 2 なので、\(I=2\times(\text{囲む面積})\)。円の面積は \(\pi R^2\) で \(I=2\pi R^2\)。扇形の面積は \(\tfrac12\theta(b^2-a^2)\) で \(I=\theta(b^2-a^2)\)。</li>
+</ul>
+<p>どちらも、部分ごとに足した結果と一致します。</p>
 
-        <section id="problem-d">
-            <h2>(d) 非保存場と複雑な閉経路</h2>
-            <h4>問題の状況</h4>
-            <p>原点を中心に反時計回りに渦を巻くベクトル場（非保存場）の中を、(c)と同じ複雑な経路で一周する。</p>
-            <h4>解説</h4>
-            <p>経路を4つの部分に分けて考えます。</p>
-            <ol>
-                <li><strong>外側の円弧（反時計回り）:</strong> 流れと同じ方向なので、寄与は<span class="important">正</span>。</li>
-                <li><strong>中心に向かう直線:</strong> 流れと直角なので、寄与は<span class="important">ゼロ</span>。</li>
-                <li><strong>内側の円弧（時計回り）:</strong> 流れと逆方向なので、寄与は<span class="important">負</span>。</li>
-                <li><strong>中心から遠ざかる直線:</strong> 流れと直角なので、寄与は<span class="important">ゼロ</span>。</li>
-            </ol>
-            <p>ベクトル場の強さは原点からの距離に比例するため、半径の大きい外側の円弧での「正の寄与」は、半径の小さい内側の円弧での「負の寄与」よりも大きくなります。結果として、全体の積分値は正になります。</p>
-            <div class="answer"><strong>結論: ① I &gt; 0</strong></div>
-        </section>
-    </main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  function fig(id, vortex, sector) {
+    var s = el("svg", { viewBox: "-100 -100 200 200", width: "100%", style: "max-width:170px;display:block;margin:auto" }, document.getElementById(id));
+    var d = el("defs", {}, s);
+    [["am", "var(--mut)"], ["ap", "var(--acc)"]].forEach(function (m) {
+      var mk = el("marker", { id: id + m[0], viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, d);
+      el("path", { d: "M0 0L10 5L0 10z", fill: m[1] }, mk);
+    });
+    for (var x = -80; x <= 80; x += 32) for (var y = -80; y <= 80; y += 32) {
+      if (!x && !y) continue;
+      var vx = vortex ? y : x, vy = vortex ? x : -y, k = 0.22;   // 数学の座標 (x, −y) での場。SVG は y が下向き
+      el("line", { x1: x, y1: y, x2: x + vx * k, y2: y - vy * k, stroke: "var(--mut)", "stroke-width": 1.4, "marker-end": "url(#" + id + "am)" }, s);
+    }
+    var p = { fill: "none", stroke: "var(--acc)", "stroke-width": 2.6, "marker-end": "url(#" + id + "ap)" };
+    var line = { fill: "none", stroke: "var(--acc)", "stroke-width": 2.6 };
+    var arrow = function (r, t0, t1) {   // 半径 r の円の上、角度 t0 から t1 へ（反時計回りが正）の短い矢印
+      el("path", Object.assign({ d: "M" + r * Math.cos(t0) + " " + (-r * Math.sin(t0)) + "A" + r + " " + r + " 0 0 " + (t1 > t0 ? 0 : 1) + " " + r * Math.cos(t1) + " " + (-r * Math.sin(t1)),
+        "marker-end": "url(#" + id + "ap)" }, line), s);
+    };
+    if (!sector) { el("circle", Object.assign({ cx: 0, cy: 0, r: 60 }, line), s); arrow(60, 0.7, 0.8); arrow(60, 3.84, 3.94); }
+    else {
+      var b = 82, a = 34, t = Math.PI / 3, c = Math.cos(t), sn = Math.sin(t);
+      el("path", Object.assign({ d: "M" + a + " 0L" + b + " 0A" + b + " " + b + " 0 0 0 " + b * c + " " + (-b * sn) + "L" + a * c + " " + (-a * sn) + "A" + a + " " + a + " 0 0 1 " + a + " 0" }, line), s);
+      arrow(b, 0.5, 0.6); arrow(a, 0.6, 0.5);
+    }
+    el("circle", { cx: 0, cy: 0, r: 2.5, fill: "var(--fg)" }, s);
+  }
+  fig("fa", false, false); fig("fb", true, false); fig("fc", false, true); fig("fd", true, true);
+});
+</script>
 
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="SPE.html"><small>前</small>スカラーポテンシャルの導入</a><a class="next" href="ET_06.html"><small>次</small>重ね合わせの原理とポテンシャル</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>

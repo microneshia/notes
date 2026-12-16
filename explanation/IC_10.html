@@ -1,273 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- 記事のタイトル -->
-    <title>情報通信工学 演習問題10 詳細解説 - 総合解説プラットフォーム</title>
-
-    <!-- 記事の連番 -->
-    <meta name="article-number" content="000018">
-
-    <!-- 共通CSSファイルの読み込み -->
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/article.css">
-
-    <!-- MathJax関連スクリプト -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script src="../js/mathjax-config.js"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-    <!-- このページ固有のスタイル -->
-    <style>
-        .problem-box {
-            background-color: #eef3f7;
-            border-left: 5px solid #007bff;
-            padding: 15px 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-
-        .how-to-draw {
-            background-color: #f8f9fa;
-            border: 1px dashed #ced4da;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 5px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>変調とスペクトル（演習 10） | notes</title>
+<meta name="description" content="変調波をフーリエ級数で分解し、帯域幅を求める。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
 </head>
-
 <body>
-    <!-- 共通ヘッダー -->
-    <header>
-        <a href="../index.html" class="header-link">
-            <h1>総合解説プラットフォーム <span class="subtitle">あらゆる疑問に、明快な解答を。</span></h1>
-        </a>
-    </header>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=情報通信工学#notes">情報通信工学</a></p><h1>変調とスペクトル（演習 10）</h1>
+<p class="lead">AM の 2 つの復調方法（包絡線検波・同期検波）、余弦波で変調した FM 波の瞬時周波数・帯域幅・狭帯域近似とスペクトル、FM 波の作り方と包絡線検波での復調を扱います。回路図・波形・スペクトルは図にしました。</p>
 
-    <!-- 共通ナビゲーションバー -->
-    <nav>
-        <ul>
-            <li><a href="../index.html">トップ</a></li>
-            <li><a href="../contents.html">コンテンツ</a></li>
-            <li><a href="../tags.html">タグ検索</a></li>
-        </ul>
-    </nav>
+<div class="toc"><b>目次</b><ol>
+<li><a href="#q1-1">問 1 (1)：包絡線検波</a></li>
+<li><a href="#q1-2">問 1 (2)：同期検波</a></li>
+<li><a href="#q2">問 2：FM 波の解析</a></li>
+<li><a href="#q3-1">問 3 (1)：LC 発振器で FM 波を作る</a></li>
+<li><a href="#q3-2">問 3 (2)：FM 波を包絡線検波で復調する</a></li>
+</ol></div>
 
-    <!-- メインコンテンツ -->
-    <main class="article-container">
-        <h1>情報通信工学 演習問題10 詳細解説</h1>
+<h2 id="q1-1">問 1 (1)：包絡線検波</h2>
+<div class="box problem"><span class="label">問題</span>包絡線検波回路とその出力波形を示し、動作を説明せよ。</div>
+<figure class="fig">
+<svg viewBox="0 0 300 130" style="max-width:420px" role="img" aria-label="包絡線検波回路：入力からダイオード D を通り、出力端子とグラウンドの間にコンデンサ C と抵抗 R を並列につなぐ">
+<path class="w" d="M23 30H80M104 30H247M160 30V62M160 70V110M210 30V52M210 80V110M23 110H247M148 62H172M148 70H172"/>
+<path class="w" d="M80 19L80 41L104 30Z M104 19V41"/>
+<rect class="w" x="202" y="52" width="16" height="28"/>
+<circle class="w" cx="20" cy="30" r="3"/><circle class="w" cx="20" cy="110" r="3"/>
+<circle class="w" cx="250" cy="30" r="3"/><circle class="w" cx="250" cy="110" r="3"/>
+<circle class="f" cx="160" cy="30" r="2.6"/><circle class="f" cx="210" cy="30" r="2.6"/><circle class="f" cx="160" cy="110" r="2.6"/><circle class="f" cx="210" cy="110" r="2.6"/>
+<text x="88" y="14">D</text><text x="178" y="71">C</text><text x="226" y="71">R</text>
+<text class="i" x="6" y="76">v</text><text class="m" x="15" y="80">in</text>
+<text class="i" x="262" y="76">v</text><text class="m" x="271" y="80">out</text>
+</svg>
+<figcaption>ダイオードで整流し、RC で平滑する</figcaption>
+</figure>
+<h3>動作</h3>
+<ol>
+<li><b>整流</b>：ダイオードは一方向にしか電流を流さないので、AM 波の正の部分だけが通ります。</li>
+<li><b>充電</b>：入力が出力電圧より高いあいだ、ダイオードを通して C がすばやく充電され、出力は入力の山の頂上まで上がります。</li>
+<li><b>放電</b>：入力が下がるとダイオードが切れ、C は R を通してゆっくり放電します。次の山が来るまで出力はあまり下がりません。</li>
+</ol>
+<p>この繰り返しで、出力は搬送波の山を結んだ線、つまり包絡線をたどります。時定数 \(RC\) は、搬送波の周期より十分長く（細かい揺れを残さない）、信号の周期より十分短く（包絡線の下がりに追いつける）選びます。</p>
+<div class="plot" id="pdet"></div>
+<p class="small muted">図は時定数を大きめにして、出力の細かいぎざぎざ（リプル）が見えるようにしています。</p>
 
-        <!-- タグはJavaScriptによってこの位置に自動挿入されます -->
+<h2 id="q1-2">問 1 (2)：同期検波</h2>
+<div class="box problem"><span class="label">問題</span>同期検波の構成を図示し、数式で動作を説明せよ。</div>
+<figure class="fig">
+<svg viewBox="0 0 380 140" style="max-width:460px" role="img" aria-label="同期検波：AM 波と局部発振器の出力を乗算器で掛け、低域通過フィルタ LPF を通して出力する">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f"/></marker></defs>
+<text x="4" y="45">AM 波</text>
+<path class="w" d="M52 40H120" marker-end="url(#ar)"/>
+<circle class="w" cx="140" cy="40" r="18"/><path class="w" d="M131 31L149 49M149 31L131 49"/>
+<path class="w" d="M158 40H218" marker-end="url(#ar)"/>
+<rect class="bx" x="220" y="22" width="64" height="36" rx="4"/><text x="240" y="45">LPF</text>
+<path class="w" d="M284 40H330" marker-end="url(#ar)"/><text x="334" y="45">出力</text>
+<rect class="bx" x="90" y="92" width="100" height="36" rx="4"/><text x="104" y="115">cos ω</text><text class="m" x="141" y="119">c</text><text x="149" y="115"> t</text>
+<path class="w" d="M140 92V60" marker-end="url(#ar)"/>
+<text class="m" x="196" y="114">局部発振器</text>
+</svg>
+<figcaption>受信側で同じ周波数・位相の搬送波を作って掛ける</figcaption>
+</figure>
+<h3>動作</h3>
+<p>信号を \(s(t)\) とした AM 波に、局部発振器の \(\cos\omega_ct\) を掛けます。</p>
+\[
+\begin{aligned}
+v(t)&=A_c\bigl(1+ks(t)\bigr)\cos\omega_ct\cdot\cos\omega_ct\\
+&=A_c\bigl(1+ks(t)\bigr)\cos^2\omega_ct
+\end{aligned}
+\]
+<p>\(\cos^2\theta=\frac{1+\cos2\theta}{2}\) を使うと</p>
+\[
+v(t)=\frac{A_c}{2}\bigl(1+ks(t)\bigr)+\frac{A_c}{2}\bigl(1+ks(t)\bigr)\cos2\omega_ct
+\]
+<p>第 2 項は \(2\omega_c\) 付近の高い周波数なので、LPF で取り除けます。残る \(\frac{A_c}{2}(1+ks(t))\) から直流分を除くと \(s(t)\) が得られます。</p>
+<p class="note">局部発振器の位相が \(\varphi\) ずれていると、出力は \(\cos\varphi\) 倍になります（\(\varphi=90^\circ\) なら 0）。同期検波で「同期」が必要なのはこのためです。</p>
 
-        <p>
-            本記事では、情報通信工学における重要なテーマである「変調」に焦点を当て、特にFM波の数学的表現、スペクトル、変復調方式について詳しく解説します。AM波の復調方式との比較を通じて、各変調技術の原理と特性への理解を深めます。
-        </p>
+<h2 id="q2">問 2：FM 波の解析</h2>
+<div class="box problem"><span class="label">問題</span>
+信号 \(s(t)=\cos\omega_st\) で搬送波 \(A_c\cos\omega_ct\) を周波数変調した
+\[
+f_{\mathrm{FM}}(t)=A_c\cos\Bigl[\omega_ct+m_f\int s(t)\,dt\Bigr]
+\]
+について、(1) 瞬時周波数、(2) 最大周波数偏移と変調指数、(3) カーソンの法則による帯域幅、(4) 狭帯域（\(m_F\ll1\)）での近似式、(5) そのスペクトルを求めよ。</div>
 
-        <section id="q1">
-            <h2>問1. AM信号の復調方法</h2>
+<h3>(1) 瞬時周波数</h3>
+\[
+\theta(t)=\omega_ct+m_f\int\cos\omega_st\,dt=\omega_ct+\frac{m_f}{\omega_s}\sin\omega_st
+\]
+<p>位相を微分すると瞬時角周波数になります。</p>
+\[
+\omega_i(t)=\frac{d\theta}{dt}=\omega_c+m_f\cos\omega_st
+\]
+<div class="box answer"><span class="label">答え</span>
+\[
+f_i(t)=\frac{\omega_i}{2\pi}=f_c+\frac{m_f}{2\pi}\cos\omega_st
+\]
+</div>
 
-            <h3>(1) 包絡線検波 (Envelope Detection)</h3>
-            <div class="problem-box">
-                <p><strong>問題1-(1):</strong> 包絡線検波回路とその出力波形を示し、回路の動作原理を説明せよ。</p>
-            </div>
+<h3>(2) 最大周波数偏移と変調指数</h3>
+<p>\(\omega_c\) からのずれ \(m_f\cos\omega_st\) は、\(\cos\) が 1 のとき最大です。</p>
+<div class="box answer"><span class="label">答え</span>
+\[
+\Delta\omega=m_f,\qquad\Delta f=\frac{m_f}{2\pi}
+\]
+\[
+m_F=\frac{\Delta\omega}{\omega_s}=\frac{m_f}{\omega_s}
+\]
+</div>
+<p>変調指数 \(m_F\) は、(1) の位相のずれ \(\frac{m_f}{\omega_s}\sin\omega_st\) の振幅、つまり位相の最大のずれ（ラジアン）でもあります。</p>
 
-            <div class="how-to-draw">
-                <h4>図の描き方：回路図と動作波形</h4>
-                <p><strong>【回路図】</strong></p>
-                <ol>
-                    <li><strong>入力端子 (Vin):</strong> 回路の左側に配置します。</li>
-                    <li><strong>ダイオード (D):</strong> 入力信号を一方向にのみ流す整流作用を持ちます。記号は三角形と縦線で表します。</li>
-                    <li><strong>出力端子 (Vout) と RC並列回路:</strong>
-                        ダイオードの後に、出力端子を設けます。その出力端子とグラウンド（回路の基準電位）の間に、コンデンサ(C)と抵抗(R)を並列に接続します。これが平滑化を行うローパスフィルタとなります。</li>
-                </ol>
-                <p><strong>【動作波形】</strong></p>
-                <p>一つのグラフに時間軸を共有して、以下の3つの波形を重ねて描くと分かりやすいです。</p>
-                <ul>
-                    <li><strong>入力AM波:</strong> 振幅がゆっくり変化する高周波の波形。上下対称に描きます。</li>
-                    <li><strong>整流波:</strong> 入力AM波の山の部分だけをなぞった波形。（点線などで表現）</li>
-                    <li><strong>出力波形:</strong> 整流波の山々をなだらかに結んだ線。これが元の信号の形です。（実線で表現）</li>
-                </ul>
-            </div>
+<h3>(3) カーソンの法則</h3>
+<div class="box answer"><span class="label">答え</span>
+\[
+B_{\mathrm{FM}}\approx2(\Delta\omega+\omega_s)=2(m_F+1)\,\omega_s
+\]
+</div>
 
-            <h4>動作原理</h4>
-            <ol>
-                <li><strong>整流:</strong> ダイオード(D)がAM波の正の部分だけを通過させます（半波整流）。これにより、波形の上半分（または下半分）のみが残ります。</li>
-                <li><strong>平滑化:</strong>
-                    RC並列回路がローパスフィルタとして機能します。ダイオードを通過した電圧が上昇するとコンデンサ(C)は急速に充電され、電圧が下降すると抵抗(R)を通じてゆっくり放電します。この充放電により、搬送波の高周波成分（細かいギザギザ）が取り除かれ、元の信号の形（包絡線）に近い滑らかな出力電圧が得られます。
-                </li>
-            </ol>
+<h3>(4) 狭帯域 FM</h3>
+<p>(2) より \(f_{\mathrm{FM}}=A_c\cos(\omega_ct+m_F\sin\omega_st)\) です。加法定理で分けます。</p>
+\[
+\begin{aligned}
+f_{\mathrm{FM}}&=A_c\cos\omega_ct\,\cos(m_F\sin\omega_st)\\
+&\quad-A_c\sin\omega_ct\,\sin(m_F\sin\omega_st)
+\end{aligned}
+\]
+<p>\(m_F\ll1\) なら \(|m_F\sin\omega_st|\ll1\) なので、\(\cos x\approx1\)、\(\sin x\approx x\) と近似できます。</p>
+\[
+f_{\mathrm{FM}}\approx A_c\cos\omega_ct-A_cm_F\sin\omega_ct\,\sin\omega_st
+\]
+<p>積和の公式 \(\sin a\sin b=\frac12\{\cos(a-b)-\cos(a+b)\}\) を使うと</p>
+<div class="box answer"><span class="label">答え</span>
+\[
+\begin{aligned}
+f_{\mathrm{FM}}&\approx A_c\cos\omega_ct\\
+&\quad-\frac{A_cm_F}{2}\cos(\omega_c-\omega_s)t\\
+&\quad+\frac{A_cm_F}{2}\cos(\omega_c+\omega_s)t
+\end{aligned}
+\]
+</div>
+<p>AM と同じく \(\omega_c\) と \(\omega_c\pm\omega_s\) の 3 本ですが、下側の成分の符号が逆です。</p>
 
-            <h3>(2) 同期検波 (Synchronous Detection)</h3>
-            <div class="problem-box">
-                <p><strong>問題1-(2):</strong> 同期検波の構成を図示し、数式を用いてその動作原理を説明せよ。</p>
-            </div>
+<h3>(5) スペクトル</h3>
+<p>\(\cos\omega t=\frac12(e^{i\omega t}+e^{-i\omega t})\) なので、正負の周波数に半分ずつの高さの線が立ちます。</p>
+<figure class="fig">
+<svg viewBox="0 0 420 180" style="max-width:520px" role="img" aria-label="狭帯域 FM の両側スペクトル。正負の搬送波の位置に高さ A_c/2 の線、上側波に高さ A_c m_F/4 の上向きの線、下側波に同じ大きさの下向きの線">
+<defs><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="f"/></marker></defs>
+<path class="w" d="M10 95H408" marker-end="url(#sp)"/><path class="w" d="M210 165V12" marker-end="url(#sp)"/>
+<text class="i" x="396" y="114">f</text><text x="214" y="112" class="m">0</text>
+<g class="a"><path d="M330 95V35M90 95V35M360 95V73M60 95V73M300 95V117M120 95V117"/></g>
+<g><circle class="f" cx="330" cy="35" r="2.5"/><circle class="f" cx="90" cy="35" r="2.5"/></g>
+<text x="322" y="28" class="m">A</text><text x="330" y="31" class="m" style="font-size:9px">c</text><text x="335" y="28" class="m">/2</text>
+<text x="82" y="28" class="m">A</text><text x="90" y="31" class="m" style="font-size:9px">c</text><text x="95" y="28" class="m">/2</text>
+<text x="318" y="112" class="m">f</text><text x="324" y="115" class="m" style="font-size:9px">c</text>
+<text x="74" y="112" class="m">−f</text><text x="86" y="115" class="m" style="font-size:9px">c</text>
+<text x="350" y="66" class="m">+</text><text x="46" y="66" class="m">+</text>
+<text x="292" y="132" class="m">−</text><text x="114" y="132" class="m">−</text>
+<text x="290" y="160" class="m">f</text><text x="296" y="163" class="m" style="font-size:9px">c</text><text x="302" y="160" class="m">−f</text><text x="317" y="163" class="m" style="font-size:9px">s</text>
+<text x="350" y="160" class="m">f</text><text x="356" y="163" class="m" style="font-size:9px">c</text><text x="362" y="160" class="m">+f</text><text x="377" y="163" class="m" style="font-size:9px">s</text>
+</svg>
+<figcaption>搬送波は高さ \(A_c/2\)、上側の成分は \(+A_cm_F/4\)、下側の成分は \(-A_cm_F/4\)。負の周波数側も同じ並び</figcaption>
+</figure>
+<p>AM では両側の成分がどちらも正ですが、狭帯域 FM では下側が負になります。これは、搬送波に対して 90° ずれた成分（\(\sin\omega_ct\) の項）で変調していることの表れです。</p>
 
-            <div class="how-to-draw">
-                <h4>構成図の描き方</h4>
-                <p>同期検波の構成は、以下の3つのブロックを左から右へ線でつなぐことで表現できます。</p>
-                <ol>
-                    <li><strong>乗算器 (Mixer):</strong> 入力AM波とローカルキャリアを掛け合わせるブロック。円の中に「×」を描いて表現します。2つの入力と1つの出力を持ちます。</li>
-                    <li><strong>ローカル発振器:</strong> 送信側と同一周波数・位相の搬送波 \(\cos(\omega_c t)\) を生成するブロック。この出力を乗算器の一方の入力に接続します。
-                    </li>
-                    <li><strong>ローパスフィルタ (LPF):</strong>
-                        高周波成分を除去し、低周波の信号成分のみを通過させるブロック。乗算器の出力をこのブロックの入力に接続します。このブロックの出力が、最終的な復調信号となります。</li>
-                </ol>
-            </div>
+<h2 id="q3-1">問 3 (1)：LC 発振器で FM 波を作る</h2>
+<div class="box problem"><span class="label">問題</span>LC 発振器を用いた FM 波の発生方法を説明せよ。</div>
+<p>LC 発振器の発振周波数は</p>
+\[
+f=\frac{1}{2\pi\sqrt{LC}}
+\]
+<p>なので、\(C\) を信号に合わせて変えれば周波数を変えられます。そこで \(C\) の一部に<b>可変容量ダイオード</b>（バラクタ）を使います。逆方向に加える電圧で容量が変わる素子で、ここに信号電圧 \(s(t)\) を加えると、容量が \(C_0+\Delta C(t)\) と変化します。\(\Delta C\ll C_0\) なら</p>
+\[
+f\approx\frac{1}{2\pi\sqrt{LC_0}}\left(1-\frac{\Delta C}{2C_0}\right)
+\]
+<p>となり、周波数のずれは \(\Delta C\)、つまり信号にほぼ比例します。これが FM 波です。</p>
 
-            <h4>動作原理（数式による説明）</h4>
-            <p>
-                信号を \(s(t)\) としたAM波 \(f_{AM}(t) = A_c (1 + k s(t)) \cos(\omega_c t)\) に、ローカルキャリア \(\cos(\omega_c t)\)
-                を乗算します。
-            </p>
-            <div class="math-block">
-                $$ v(t) = f_{AM}(t) \cdot \cos(\omega_c t) = A_c (1 + k s(t)) \cos^2(\omega_c t) $$
-            </div>
-            <p>三角関数の公式 \(\cos^2(\theta) = \frac{1+\cos(2\theta)}{2}\) を用いて変形すると、</p>
-            <div class="math-block">
-                $$ v(t) = \frac{A_c}{2} (1 + k s(t)) + \frac{A_c}{2} (1 + k s(t)) \cos(2\omega_c t) $$
-            </div>
-            <p>
-                この信号をローパスフィルタ（LPF）に通すと、高周波成分である第2項（\(2\omega_c\) の項）が除去され、出力は \(f_{out}(t) = \frac{A_c}{2} (1 + k
-                s(t))\) となります。この信号から直流成分を取り除けば、元の信号 \(s(t)\) が復元できます。
-            </p>
-        </section>
+<h2 id="q3-2">問 3 (2)：FM 波を包絡線検波で復調する</h2>
+<div class="box problem"><span class="label">問題</span>信号が余弦波のとき、FM 波を包絡線検波で復調できる理由を説明せよ。</div>
+<p>FM 波は振幅が一定なので、そのまま包絡線検波しても信号は出てきません。そこで先に微分します。\(f_{\mathrm{FM}}=A_c\cos\theta(t)\) を微分すると</p>
+\[
+\begin{aligned}
+\frac{d}{dt}f_{\mathrm{FM}}&=-A_c\,\theta'(t)\sin\theta(t)\\
+&=-A_c\bigl(\omega_c+m_f\cos\omega_st\bigr)\sin\theta(t)
+\end{aligned}
+\]
+<p>搬送波の周波数は周波数偏移よりずっと大きい（\(\omega_c&gt;m_f\)）ので、かっこの中はいつも正です。つまり微分した波は、振幅が \(A_c(\omega_c+m_f\cos\omega_st)\) で変化する AM 波と同じ形になっています。</p>
+<p>これを包絡線検波すると \(A_c(\omega_c+m_f\cos\omega_st)\) が取り出せ、直流分を除けば信号 \(\cos\omega_st\) が得られます。微分回路が「周波数の変化」を「振幅の変化」に変えている、というのがこの方法の要点です。</p>
 
-        <section id="q2">
-            <h2>問2. FM信号の数学的解析</h2>
-            <div class="problem-box">
-                <p><strong>問題2:</strong> 信号 \(s(t) = \cos(\omega_s t)\) で搬送波 \(f(t) = A_c \cos(\omega_c t)\)
-                    を周波数変調させたとき、変調後の信号 \(f_{FM}(t)\) は以下の式で表される。以下の(1)～(5)の問いに答えよ。</p>
-                <div class="math-block">$$ f_{FM}(t) = A_c\cos\left[\omega_c t + m_f\int s(t)dt\right] $$</div>
-            </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var PI = Math.PI, fc = 16, N = 4000, T = 2, tau = 0.12, ts = [], vin = [], vout = [], v = 0;
+  for (var i = 0; i <= N; i++) {
+    var t = T * i / N, x = (1 + 0.6 * Math.cos(2 * PI * t)) * Math.cos(2 * PI * fc * t);
+    v = x > v ? x : v * Math.exp(-(T / N) / tau);
+    ts.push(t); vin.push(x); vout.push(v);
+  }
+  var at = function (arr) { return function (t) { var k = Math.min(N, Math.max(0, Math.round(t / T * N))); return arr[k]; }; };
+  curvePlot(document.getElementById("pdet"), {
+    curves: [{ f: at(vin), label: "入力（AM 波）", color: "--plot-f", width: 1.1 }, { f: at(vout), label: "出力", color: "--plot-s", width: 2 }],
+    xmin: 0, xmax: 2, yRange: [-1.8, 1.8], xTicks: [0, 0.5, 1, 1.5, 2].map(function (v) { return { v: v, label: String(v) }; }),
+    yTicks: [{ v: 1.6, label: "1.6" }, { v: 0.4, label: "0.4" }], xLabel: "t" });
+});
+</script>
 
-            <h3>(1) 瞬間周波数の導出</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(1):</strong> \(f_{FM}(t)\) の瞬間周波数 \(f_i\) を求めよ。</p>
-            </div>
-            <p>波形の位相部分 \(\theta(t)\) を時間微分すると、瞬間角周波数 \(\omega_i(t)\) が得られます。</p>
-            <div class="math-block">
-                $$ \theta(t) = \omega_c t + m_f \int \cos(\omega_s t)dt = \omega_c t + \frac{m_f}{\omega_s}
-                \sin(\omega_s t) $$
-                $$ \omega_i(t) = \frac{d\theta(t)}{dt} = \omega_c + m_f \cos(\omega_s t) $$
-            </div>
-            <p>よって、瞬間周波数 \(f_i(t) = \omega_i(t) / 2\pi\) は以下のようになります。</p>
-            <div class="math-block">
-                $$ f_i(t) = f_c + \frac{m_f}{2\pi} \cos(\omega_s t) $$
-            </div>
-
-            <h3>(2) 最大周波数偏移と変調指数</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(2):</strong> \(m_f\) を用いて、\(f_{FM}(t)\) の最大周波数偏移 \(\Delta\omega\), \(\Delta f\) と、変調指数
-                    \(m_F\) をそれぞれ求めよ。</p>
-            </div>
-            <p>瞬間角周波数 \(\omega_i(t)\) の式から、中心角周波数 \(\omega_c\) からのズレは \(m_f \cos(\omega_s t)\) です。</p>
-            <ul>
-                <li><strong>最大角周波数偏移 \(\Delta\omega\):</strong> \(\cos(\omega_s t)\)の最大値が1なので、<span
-                        class="highlight">\(\Delta\omega = m_f\)</span> となります。</li>
-                <li><strong>最大周波数偏移 \(\Delta f\):</strong> \(\Delta f = \Delta\omega / 2\pi = m_f / 2\pi\)。</li>
-                <li><strong>変調指数 \(m_F\):</strong> \(m_F = \Delta\omega / \omega_s = m_f / \omega_s\)。</li>
-            </ul>
-
-            <h3>(3) カーソンの法則 (Carson's Rule)</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(3):</strong> カーソンの法則より、FM信号の(角)周波数帯域幅 \(B_{FM}\) を、変調指数 \(m_F\) と信号角周波数 \(\omega_s\)
-                    を用いて表せ。</p>
-            </div>
-            <p>FM信号の占有周波数帯域幅 \(B_{FM}\) を近似的に求める経験則です。角周波数で表すと次のようになります。</p>
-            <div class="math-block">
-                $$ B_{FM} \approx 2(\Delta\omega + \omega_s) = 2(m_F \omega_s + \omega_s) = 2(m_F + 1)\omega_s $$
-            </div>
-
-            <h3>(4) 狭帯域FMの近似 (Narrowband FM)</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(4):</strong> 狭帯域FM (\(m_F \ll 1\)) の \(f_{FM}(t)\) を求めよ。</p>
-            </div>
-            <p>変調指数 \(m_F \ll 1\) の場合、\(\cos(x) \approx 1\), \(\sin(x) \approx x\) の近似が使えます。FM波の式を展開し、この近似を適用すると、</p>
-            <div class="math-block">
-                \begin{align*}
-                f_{FM}(t) & = A_c [\cos(\omega_c t)\cos(m_F\sin(\omega_s t)) - \sin(\omega_c t)\sin(m_F\sin(\omega_s
-                t))] \\
-                & \approx A_c [\cos(\omega_c t) \cdot 1 - \sin(\omega_c t) \cdot (m_F\sin(\omega_s t))] \\
-                & = A_c\cos(\omega_c t) - A_c m_F \sin(\omega_c t)\sin(\omega_s t)
-                \end{align*}
-            </div>
-            <p>さらに積和の公式を適用すると、</p>
-            <div class="math-block">
-                $$ f_{FM}(t) \approx A_c\cos(\omega_c t) - \frac{A_c m_F}{2}\cos((\omega_c-\omega_s)t) + \frac{A_c
-                m_F}{2}\cos((\omega_c+\omega_s)t) $$
-            </div>
-
-            <h3>(5) 狭帯域FMの周波数スペクトラム</h3>
-            <div class="problem-box">
-                <p><strong>問題2-(5):</strong> 狭帯域 \(f_{FM}(t)\) の周波数スペクトラム（負の周波数も考慮）を図示せよ。</p>
-            </div>
-            <div class="how-to-draw">
-                <h4>スペクトラム図の描き方</h4>
-                <p>(4)で求めた式を元に、スペクトラム（周波数ごとの信号強度）を図示します。</p>
-                <ol>
-                    <li><strong>軸を描く:</strong> 横軸を周波数 \(f\)、縦軸を振幅とし、中央に原点(0)を置きます。</li>
-                    <li><strong>搬送波:</strong> 周波数 \(f_c\) の位置に、振幅 \(A_c/2\) の線スペクトルを上向きに描きます。</li>
-                    <li><strong>上側波帯 (USB):</strong> 周波数 \(f_c+f_s\) の位置に、振幅 \(A_c m_F/4\)
-                        の線スペクトルを上向きに描きます。通常、搬送波より小さい振幅になります。</li>
-                    <li><strong>下側波帯 (LSB):</strong> 周波数 \(f_c-f_s\) の位置に、振幅が \(-A_c m_F/4\) なので、<span
-                            class="important">下向き</span>に線スペクトルを描きます。この位相の反転がAMとの大きな違いです。</li>
-                    <li><strong>負の周波数:</strong> 上記の3つのスペクトルを、縦軸に対して線対称になるように、\(-f_c\)、\(-(f_c+f_s)\)、\(-(f_c-f_s)\)
-                        の位置にもそれぞれ描きます。</li>
-                </ol>
-            </div>
-        </section>
-
-        <section id="q3">
-            <h2>問3. FM信号の変復調技術</h2>
-
-            <h3>(1) LC発振器によるFM波の発生</h3>
-            <div class="problem-box">
-                <p><strong>問題3-(1):</strong> LC発振器を用いたFM波の発生方法について説明せよ。</p>
-            </div>
-            <p>LC発振器の発振周波数は \(f_c = 1 / (2\pi\sqrt{LC})\)
-                で決まります。この式から、L（インダクタンス）かC（キャパシタンス）の値を変化させれば、発振周波数を変えられることがわかります。この原理を利用するのがFM変調です。</p>
-            <p>具体的には、回路の \(C\) の部分に<span
-                    class="important">可変容量ダイオード（バラクタダイオード）</span>を接続します。バラクタダイオードは、加える逆方向の電圧によって静電容量が変化する特殊なダイオードです。ここに変調したい信号
-                \(s(t)\) を電圧として加えることで、\(s(t)\) の振幅に応じて発振周波数がリアルタイムに変動し、結果としてFM波が生成されます。</p>
-
-            <h3>(2) FM波と包絡線検波</h3>
-            <div class="problem-box">
-                <p><strong>問題3-(2):</strong> 信号が余弦波のとき、FM波を包絡線検波で復調できる理由を説明せよ。</p>
-            </div>
-            <p>FM波は振幅が一定なため、<span class="highlight">そのままでは包絡線検波（振幅の変化を検出する回路）で復調できません</span>。しかし、ある前処理を施すことで可能になります。</p>
-            <ol>
-                <li><strong>周波数-振幅変換:</strong> まず、FM波を<span
-                        class="important">微分回路</span>に通します。微分回路は、入力信号の周波数が高いほど出力信号の振幅が大きくなる特性を持ちます。FM波は周波数が変化する信号なので、微分回路を通すことで、周波数の変化が振幅の変化に変換されます。
-                </li>
-                <li><strong>包絡線検波:</strong> このようにして「振幅が変化する波」に変換された信号を、問1-(1)で解説した包絡線検波器に入力します。すると、振幅の変動、すなわち元の信号
-                    \(s(t)\) を取り出すことができるのです。</li>
-            </ol>
-            <p>結論として、微分回路を用いて「周波数変化」を「振幅変化」に変換することが、包絡線検波によるFM復調の鍵となります。</p>
-        </section>
-
-        <section id="conclusion">
-            <h2>まとめ</h2>
-            <p>
-                本演習を通じて、AM波とFM波の変復調における基本的ながら重要な概念を網羅的に確認しました。特に、FM波の数学的表現からスペクトル、そして具体的な変復調回路の動作原理までを理解することは、高度な通信システムを学ぶ上での強固な土台となります。
-            </p>
-        </section>
-    </main>
-
-    <!-- 共通フッター -->
-    <footer>
-        <p>© 2025 総合解説プラットフォーム. All rights reserved.</p>
-    </footer>
-
-    <!-- トップへ戻るボタン -->
-    <button id="scrollTopBtn" title="トップへ戻る">⇧</button>
-
-    <!-- 外部JavaScriptの読み込み (順序が重要) -->
-    <script src="../js/article-list.js"></script>
-    <script src="../js/common.js"></script>
+<nav class="pager"><a class="prev" href="apfm.html"><small>前</small>AM・PM・FM の違い</a><a class="next" href="IC_11.html"><small>次</small>サンプリングと量子化</a></nav></article>
+</main>
+<footer class="site">notes</footer>
 </body>
-
 </html>
