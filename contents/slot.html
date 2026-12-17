@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const b = bet();
     if (b <= 0n) return say("賭け金を 1 以上にしてください。", "bad");
     if (b > st.bal) return say("コインが足りません。", "bad");
-    spinning = true; document.querySelectorAll("button").forEach((x) => (x.disabled = true));
+    spinning = true; document.querySelectorAll(".sl button").forEach((x) => (x.disabled = true));
     reels.forEach((r) => r.classList.remove("win"));
     st.bal -= b;
     st.jp += Number(b > 1000000000n ? 1000000000n : b);   // 賭け金の 1000 分の 1 倍（極端に大きい額でも数値が壊れないように上限つき）
@@ -149,11 +149,11 @@ document.addEventListener("DOMContentLoaded", function () {
     lit.forEach((i) => reels[i].classList.add("win"));
     if (win) {
       st.bal += win;
-      if (lit.length === 3 && a === "7") { say(`ジャックポット！ ${fmt(win)} コイン`, "win"); st.jp = 1000000; }
+      if (lit.length === 3 && a === "7") { say(`ジャックポット　${fmt(win)} コイン`, "win"); st.jp = 1000000; }
       else say(`${fmt(win)} コイン獲得`, "win");
     } else say(st.bal === 0n ? "コインがなくなりました。借りることもできます。" : "はずれ");
     show();
-    spinning = false; document.querySelectorAll("button").forEach((x) => (x.disabled = false));
+    spinning = false; document.querySelectorAll(".sl button").forEach((x) => (x.disabled = false));
   }
 
   function ask(title, note, allLabel) {

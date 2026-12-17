@@ -11,6 +11,7 @@
 <meta name="description" content="端末を傾けてボールを転がし、穴をよけて星を集めるゲーム。キーボードや画面のパッドでも遊べる。">
 <script src="../js/theme.js"></script>
 <script src="../js/touch.js"></script>
+<script src="../js/screen.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
@@ -115,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function end(win) {
-    cancelAnimationFrame(raf); state = "over";
+    cancelAnimationFrame(raf); state = "over"; notesScreen.keepAwake(false);
     $("ovT").textContent = win ? `ステージ ${stage} クリア` : "穴に落ちました";
     $("ovP").textContent = win ? `次はステージ ${stage + 1} です` : `ステージ ${stage} からやり直します`;
     $("go").textContent = win ? "次へ" : "もう一度";
@@ -147,11 +148,12 @@ document.addEventListener("DOMContentLoaded", function () {
     await chooseControl();
     if (state === "over" || state === "ready") place();
     $("over").hidden = true; state = "play"; last = performance.now();
+    notesScreen.keepAwake(true);   // 傾きで遊ぶと画面に触れないので、遊んでいるあいだは画面を暗くしない
     raf = requestAnimationFrame(loop);
   }
 
   $("go").addEventListener("click", start);
-  $("reset").addEventListener("click", () => { cancelAnimationFrame(raf); stage = 1; state = "ready"; place(); draw(); $("ovT").textContent = "ステージ 1"; $("ovP").textContent = "穴をよけて星を集めよう"; $("go").textContent = "はじめる"; $("over").hidden = false; });
+  $("reset").addEventListener("click", () => { cancelAnimationFrame(raf); notesScreen.keepAwake(false); stage = 1; state = "ready"; place(); draw(); $("ovT").textContent = "ステージ 1"; $("ovP").textContent = "穴をよけて星を集めよう"; $("go").textContent = "はじめる"; $("over").hidden = false; });
   $("cal").addEventListener("click", () => { zero = { x: tilt.x, y: tilt.y }; });
   document.addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow") || "wasd".includes(e.key)) { keys[e.key] = true; if (state === "play") e.preventDefault(); } });
   document.addEventListener("keyup", (e) => { keys[e.key] = false; });

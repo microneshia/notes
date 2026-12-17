@@ -74,7 +74,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   ans.addEventListener("input", () => { go.disabled = [...ans.value].length < 4; });
-  ans.addEventListener("keydown", (e) => { if (e.key === "Enter" && !go.disabled) go.click(); });
+  // 変換を決めるための Enter（isComposing・keyCode 229）では送信しない
+  ans.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229 && !go.disabled) go.click(); });
   go.addEventListener("click", () => {
     if (ans.value.trim() === answer) { v.className = "verdict ok"; v.textContent = "確認できました。あなたは人間です。"; fails = 0; }
     else { v.className = "verdict ng"; v.textContent = LINES[Math.min(fails, LINES.length - 1)]; fails++; }

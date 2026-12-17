@@ -22,7 +22,7 @@
 <div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / 音楽</p><style>
 .syn{display:grid;gap:12px}
 .scope{height:110px;width:100%;display:block;border-radius:10px;background:var(--sunk)}
-.kb{position:relative;height:190px;user-select:none;touch-action:none;border-radius:0 0 8px 8px;overflow:hidden}
+.kb{position:relative;height:190px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;border-radius:0 0 8px 8px;overflow:hidden}
 .kb .k{position:absolute;top:0;border:1px solid var(--line-strong);border-top:0;box-sizing:border-box}
 .kb .wk{height:100%;background:#fbfaf7;border-radius:0 0 6px 6px;z-index:1}
 .kb .bk{height:60%;background:#1d1e22;border-color:#000;border-radius:0 0 4px 4px;z-index:2}
@@ -35,6 +35,7 @@
 .sl input{width:100%;accent-color:var(--acc)}
 .sl output{font-family:var(--f-num);text-align:right;color:var(--fg-soft)}
 .sl select{font-size:13px;padding:4px 6px;grid-column:2/4}
+@media (pointer:coarse){.sl select{font-size:16px}}   /* スマホは 16px 未満だと押したときに拡大されるため */
 </style>
 
 <h1>シンセサイザー</h1>
@@ -108,6 +109,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function audio() {
     if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+    // iPhone はマナーモードだと Web Audio の音を消すので、音楽の再生として扱ってもらう（対応している Safari だけ）
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* 使えなければそのまま */ }
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const g = (x = 1) => { const n = ac.createGain(); n.gain.value = x; return n; };
     N.filter = ac.createBiquadFilter(); N.master = g(); N.an = ac.createAnalyser(); N.an.fftSize = 2048;
@@ -185,6 +188,9 @@ document.addEventListener("DOMContentLoaded", function () {
   kb.addEventListener("pointermove", (e) => { if (!touches.has(e.pointerId)) return; const n = noteAt(e), o = touches.get(e.pointerId); if (n !== o) { if (o != null) off(o); if (n != null) on(n); touches.set(e.pointerId, n); } });
   const up = (e) => { const n = touches.get(e.pointerId); if (n != null) off(n); touches.delete(e.pointerId); };
   kb.addEventListener("pointerup", up); kb.addEventListener("pointercancel", up);
+  // iPhone は pointer イベントを止めても、長押しで文字の選択や拡大鏡が出るので、touch イベントも止める
+  kb.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+  kb.addEventListener("contextmenu", (e) => e.preventDefault());
   const held = new Set();
   document.addEventListener("keydown", (e) => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.target.matches("input,select,textarea")) return;
@@ -192,7 +198,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const n = 12 * (oct + 1) + i; held.add(e.key.toLowerCase()); on(n);
   });
   document.addEventListener("keyup", (e) => { const i = KEYS.indexOf(e.key.toLowerCase()); if (i < 0) return; off(12 * (oct + 1) + i); held.delete(e.key.toLowerCase()); });
-  window.addEventListener("blur", () => [...voices.keys()].forEach((n) => off(n)));
+  const allOff = () => { [...voices.keys()].forEach((n) => off(n)); touches.clear(); };
+  window.addEventListener("blur", allOff);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) allOff(); });
   $("octDown").addEventListener("click", () => { if (oct > 1) { oct--; drawKeys(); } });
   $("octUp").addEventListener("click", () => { if (oct < 7) { oct++; drawKeys(); } });
   $("range").addEventListener("change", drawKeys);

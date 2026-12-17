@@ -11,6 +11,7 @@
 <meta name="description" content="ランダムな写真が、画面の上から雨のように降ってくる。">
 <script src="../js/theme.js"></script>
 <script src="../js/touch.js"></script>
+<script src="../js/screen.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
@@ -21,7 +22,7 @@
 <main>
 <div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / 画面</p><style>
 .rain{position:relative;height:min(70vh,620px);border-radius:14px;overflow:hidden;background:var(--rbg)}
-.rain:fullscreen{height:100vh;border-radius:0}
+.rain.is-fs{height:100vh}
 .rain .im{position:absolute;top:0;will-change:transform;animation:fall linear forwards;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);background:#ccc;object-fit:cover}
 @keyframes fall{from{transform:translateY(-120%) rotate(var(--r0))}to{transform:translateY(calc(var(--h) + 40px)) rotate(var(--r1))}}
 @media (prefers-reduced-motion: reduce){.rain .im{animation-duration:40s!important}}
@@ -79,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
     running = !running; $("pause").textContent = running ? "止める" : "再開";
     rain.querySelectorAll(".im").forEach((x) => (x.style.animationPlayState = running ? "running" : "paused"));
   });
-  $("fs").addEventListener("click", () => { if (rain.requestFullscreen) rain.requestFullscreen().catch(() => {}); });
+  $("fs").addEventListener("click", () => notesScreen.fullscreen(rain));
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(timer); else schedule(); });
   rain.dataset.t = $("bg").value; schedule(); drop();
 });

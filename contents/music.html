@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const $ = (id) => document.getElementById(id);
   const au = $("au"), esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const PLAY = "M7 4v16l13-8z", PAUSE = "M6 4h4v16H6zm8 0h4v16h-4z";
-  let tracks = [], order = [], cur = -1, shuffle = false, repeat = 0, url = null, seeking = false;   // repeat: 0 なし, 1 全曲, 2 1 曲
+  let tracks = [], order = [], cur = -1, shuffle = false, repeat = 0, url = null, seeking = false, errs = 0;   // repeat: 0 なし, 1 全曲, 2 1 曲
   const fmt = (s) => !isFinite(s) ? "0:00" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
   function load(files) {
@@ -152,11 +152,28 @@ document.addEventListener("DOMContentLoaded", function () {
   au.addEventListener("play", () => { $("playIcon").setAttribute("d", PAUSE); $("play").setAttribute("aria-label", "一時停止"); startVis(); });
   au.addEventListener("pause", () => { $("playIcon").setAttribute("d", PLAY); $("play").setAttribute("aria-label", "再生"); });
   au.addEventListener("ended", () => next(false));
-  au.addEventListener("error", () => { $("msg").textContent = "この曲は再生できませんでした。次の曲へ進みます。"; setTimeout(() => next(true), 800); });
-  if ("mediaSession" in navigator) {
-    navigator.mediaSession.setActionHandler("play", toggle); navigator.mediaSession.setActionHandler("pause", toggle);
-    navigator.mediaSession.setActionHandler("previoustrack", prev); navigator.mediaSession.setActionHandler("nexttrack", () => next(true));
+  au.addEventListener("playing", () => { errs = 0; });
+  au.addEventListener("error", () => {
+    if (!au.getAttribute("src")) return;
+    if (++errs >= tracks.length) { $("msg").textContent = "再生できる曲がありませんでした。"; return; }
+    $("msg").textContent = "この曲は再生できませんでした。次の曲へ進みます。"; setTimeout(() => next(true), 800);
+  });
+  // ロック画面や通知に出る操作。早送り・早戻しを登録すると iPhone で前後の曲のボタンが消えるので、登録しない
+  const MS = "mediaSession" in navigator ? navigator.mediaSession : null;
+  const handle = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) { /* 対応していない操作 */ } };
+  if (MS) {
+    handle("play", () => { if (cur < 0) go(0); else au.play().catch(() => {}); });
+    handle("pause", () => au.pause());
+    handle("previoustrack", prev); handle("nexttrack", () => next(true));
+    handle("seekto", (d) => { if (isFinite(au.duration)) au.currentTime = d.seekTime; });
   }
+  const msPos = () => {
+    if (!MS || !MS.setPositionState || !isFinite(au.duration) || au.duration <= 0) return;
+    try { MS.setPositionState({ duration: au.duration, position: Math.min(au.currentTime, au.duration), playbackRate: au.playbackRate || 1 }); } catch (e) { /* 対応していない */ }
+  };
+  ["loadedmetadata", "seeked", "play", "pause"].forEach((ev) => au.addEventListener(ev, msPos));
+  au.addEventListener("play", () => { if (MS) MS.playbackState = "playing"; });
+  au.addEventListener("pause", () => { if (MS) MS.playbackState = "paused"; });
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input[type=search],input[type=text]")) return;
     if (e.key === " ") { e.preventDefault(); toggle(); }
@@ -164,10 +181,13 @@ document.addEventListener("DOMContentLoaded", function () {
     else if (e.key === "ArrowLeft") { e.preventDefault(); e.shiftKey ? prev() : (au.currentTime -= 5); }
   });
 
-  // 音の強さを小さな棒グラフで表示（最初に再生したときに準備する）
-  let an = null;
+  // 音の強さを小さな棒グラフで表示（最初に再生したときに準備する）。
+  // スマホでは使わない：音を Web Audio に通すと、iPhone では画面を消したときやほかのアプリに切り替えたときに再生が止まるため。
+  // スマホでは、再生中だけ動く 3 本の棒を出す（音の強さとは関係ない飾り）
+  let an = null, idle = false;
   function startVis() {
-    if (an) return;
+    if (an || idle) return;
+    if (!matchMedia("(pointer: fine)").matches) { idle = true; return idleVis(); }
     try {
       const ac = new (window.AudioContext || window.webkitAudioContext)();
       const src = ac.createMediaElementSource(au); an = ac.createAnalyser(); an.fftSize = 64;
@@ -183,6 +203,22 @@ document.addEventListener("DOMContentLoaded", function () {
       for (let i = 0; i < n; i++) { const v = buf[i + 1] / 255, h = Math.max(4, v * (cv.height - 16)); ctx.fillRect(i * w + 3, cv.height - 8 - h, w - 6, h); }
       requestAnimationFrame(draw);
     })();
+  }
+  function idleVis() {
+    const cv = $("vis"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    let raf = 0;
+    const draw = (t) => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim();
+      for (let i = 0; i < 3; i++) {
+        const h = au.paused ? 0.25 : 0.3 + 0.5 * Math.abs(Math.sin(t / 380 + i * 1.7));
+        ctx.fillRect(W * (0.24 + i * 0.2), H * (0.82 - h * 0.64), W * 0.12, H * h * 0.64);
+      }
+      raf = au.paused ? 0 : requestAnimationFrame(draw);
+    };
+    au.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(draw); });
+    au.addEventListener("pause", () => requestAnimationFrame(draw));
+    raf = requestAnimationFrame(draw);
   }
 });
 </script>

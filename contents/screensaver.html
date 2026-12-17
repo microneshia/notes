@@ -11,6 +11,7 @@
 <meta name="description" content="ゆっくり漂う粒と時計を表示するスクリーンセーバー。全画面にもできる。">
 <script src="../js/theme.js"></script>
 <script src="../js/touch.js"></script>
+<script src="../js/screen.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
@@ -21,17 +22,17 @@
 <main>
 <div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / 画面</p><style>
 .ss{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05070f;cursor:pointer}
-.ss:fullscreen{border-radius:0;aspect-ratio:auto}
+.ss.is-fs{aspect-ratio:auto}
 .ss canvas{position:absolute;inset:0;width:100%;height:100%}
 .ss .clk{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--c);text-shadow:0 0 24px var(--g)}
 .ss .t{font-family:var(--f-num);font-weight:500;font-size:clamp(40px,12vw,150px);letter-spacing:.04em;line-height:1}
-.ss:not(:fullscreen) .t{font-size:clamp(36px,9vw,96px)}
+.ss:not(.is-fs) .t{font-size:clamp(36px,9vw,96px)}
 .ss .d{font-size:clamp(13px,2vw,20px);opacity:.75;margin-top:6px;letter-spacing:.08em}
 .ss.idle{cursor:none}
 </style>
 
 <h1>スクリーンセーバー</h1>
-<p class="lead">粒がゆっくり漂い、近くの粒どうしが線でつながります。画面を押すと色が変わり、全画面にすると 3 秒ほどでカーソルが消えます。</p>
+<p class="lead">粒がゆっくり漂い、近くの粒どうしが線でつながります。画面を押すと色が変わり、全画面にすると 3 秒ほどでカーソルが消え、そのあいだは画面が暗くなりません。全画面は右上の × で終わります。</p>
 
 <div class="ss" id="ss" title="押すと色が変わります">
   <canvas id="cv"></canvas>
@@ -106,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $("theme").addEventListener("change", (e) => { ti = +e.target.value; applyTheme(); });
   $("num").addEventListener("input", () => { makeParticles(); save(); });
   $("sec").addEventListener("change", () => { tick(); save(); });
-  $("fs").addEventListener("click", () => { if (ss.requestFullscreen) ss.requestFullscreen().catch(() => {}); else if (ss.webkitRequestFullscreen) ss.webkitRequestFullscreen(); });
+  $("fs").addEventListener("click", () => notesScreen.fullscreen(ss));
   let idleT = 0;
   ss.addEventListener("mousemove", () => { ss.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => ss.classList.add("idle"), 3000); });
   new ResizeObserver(resize).observe(ss);
