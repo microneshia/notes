@@ -42,7 +42,7 @@ window.CATALOG = {
     { path: "contents/CH_ex2.html", kind: "試験対策", title: "計算機ハードウェア 予想問題（複数選択）", summary: "正しいものをすべて選ぶ形式。" },
     { path: "contents/gitguide.html", kind: "ガイド", title: "リポジトリの中身を入れ替える", summary: "GitHub のリポジトリのファイルを、新しいものに丸ごと置き換える手順。" },
     { path: "contents/input-leap-guide.html", kind: "ガイド", title: "Input Leap の設定", summary: "1 組のキーボードとマウスで複数の PC を操作する。" },
-    { path: "contents/bad-ui-showcase.html", kind: "遊び", title: "使いにくいウェブサイト", summary: "わざと使いにくく作った入力フォームの見本市。" },
+    { path: "contents/bad-ui-showcase.html", kind: "遊び", title: "使いにくいウェブサイト", summary: "わざと使いにくく作った会員登録。最後まで進めたら、どこが使いにくかったのかを答え合わせする。" },
     { path: "contents/robocheck.html", kind: "遊び", title: "ロボット確認", summary: "あなたがロボットではないことを確認する（できるとは限らない）。" },
     { path: "contents/shabanai-gen.html", kind: "遊び", title: "シャバナイ外伝ジェネレーター", summary: "設定を選んで短い話を作る。" },
   ],

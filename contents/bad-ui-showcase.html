@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="128x128" href="../icons/icon-128.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <title>使いにくいウェブサイト | notes</title>
-<meta name="description" content="良かれと思って作った結果、使いにくくなった画面の見本市。それぞれ実際にさわれる。">
+<meta name="description" content="わざと使いにくく作った会員登録の画面。最後まで登録できるか試し、どこが使いにくかったのかを答え合わせする。">
 <script src="../js/theme.js"></script>
 <script src="../js/touch.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,171 +20,445 @@
 <header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes">解説</a><a href="../index.html#made" aria-current="page">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
 <main>
 <div class="tool tool-app"><p class="crumb"><a href="../index.html#made">ツール</a> / 遊び</p><style>
-.bad{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.bad .panel h2{font-size:17px;margin:0 0 4px}
-.bad .why{font-size:13.5px;color:var(--fg-soft);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
-.bad .why b{color:var(--warn)}
-.stage{background:var(--sunk);border-radius:10px;padding:14px;position:relative;overflow:hidden}
-/* ギャラリー */
-.gal{position:relative;height:160px;border-radius:8px;overflow:hidden}
-.gal .tr{display:flex;height:100%;transition:transform .5s cubic-bezier(.6,-0.4,.4,1.4)}
-.gal .sl{flex:0 0 100%;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff}
-.gal button{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}.dots i.on{background:var(--fg)}
-/* 横スクロール */
-.hj{height:170px;overflow:hidden;border-radius:8px}
-.hj .rail{display:flex;gap:12px;transition:transform .25s}
-.hj .card{flex:0 0 220px;height:150px;border-radius:8px;padding:12px;color:#fff;font-weight:600}
-/* 続きを読む */
-.rm{text-align:justify;line-height:2;max-height:4em;overflow:hidden;position:relative}
-.rm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2em;background:linear-gradient(transparent,var(--sunk))}
-.rm.open{max-height:none}.rm.open::after{display:none}
-/* 動きすぎ */
-.wig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.wig div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;transition:transform .3s}
-.wig div:hover{transform:rotate(-4deg) scale(1.08)}
-.wig.go div{animation:wob 1.2s ease-in-out infinite alternate}.wig.go div:nth-child(2){animation-delay:.3s}.wig.go div:nth-child(3){animation-delay:.6s}
-@keyframes wob{to{transform:translateY(-8px) rotate(2deg)}}
-@media (prefers-reduced-motion: reduce){.wig.go div{animation:none}}
-/* カーソル */
-.cur{height:140px;cursor:none;display:grid;place-items:center;color:var(--mut)}
-.cur i{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);pointer-events:none;transition:left .35s,top .35s;left:-40px;top:-40px}
-/* 逃げるボタン */
-.run{height:130px}
-.run .btn{position:absolute;transition:left .15s,top .15s}
-.loader{position:absolute;inset:0;display:grid;place-items:center;background:var(--panel);font-weight:600}
-.loader span{display:inline-block;animation:hop 1s infinite}
-@keyframes hop{50%{transform:translateY(-6px)}}
+/* ---- 外まわり（サイトの見た目に合わせる） */
+.bu-mode{margin:4px 0 12px}
+.bu-mode .note{font-size:13px;color:var(--mut);margin:4px 0 0}
+/* ---- 偽のサイト（わざとダークモードに合わせない） */
+.fk{--o:#f06a1d;--ink:#333;--gray:#8d8d8d;position:relative;overflow:hidden;min-height:500px;display:flex;flex-direction:column;
+  background:#fff;color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;font-size:15px;line-height:1.7}
+.fk-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--o);color:#fff}
+.fk-logo{font-weight:700;font-size:18px;letter-spacing:.06em}
+.fk-logo small{font-size:11px;font-weight:500;margin-left:6px;opacity:.9}
+.fk-top a{color:#fff;font-size:12px;text-decoration:underline;cursor:pointer}
+.fk-prog{padding:8px 16px;font-size:12px;color:#777;background:#fafafa;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center}
+.fk-bar{flex:1;height:6px;border-radius:3px;background:#e8e8e8;overflow:hidden}
+.fk-bar i{display:block;height:100%;background:var(--o);transition:width .6s}
+.fk-body{flex:1;padding:16px;position:relative}
+.fk-foot{font-size:11px;color:#999;padding:8px 16px;border-top:1px solid #eee}
+.fk-h{font-size:18px;margin:0 0 10px;color:#222}
+.fk-in{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222}
+.fk-in:focus{outline:2px solid #9ec5ff;border-color:#6aa3f5}
+.fk-in::placeholder{color:#aaa}
+.fk-lab{display:block;font-size:13px;color:#555;margin:10px 0 3px}
+.fk-err{color:#d0021b;font-size:13px;min-height:1.5em;margin:4px 0 0}
+.fk-note{font-size:12px;color:#888;margin:0 0 6px}
+.fk-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.fk-big{font:inherit;font-weight:700;font-size:16px;padding:12px 22px;border:0;border-radius:6px;background:var(--o);color:#fff;cursor:pointer}
+.fk-small{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #ddd;border-radius:4px;background:#f3f3f3;color:#a3a3a3;cursor:pointer}
+.fk-link{font:inherit;font-size:12px;background:none;border:0;color:#bbb;text-decoration:underline;cursor:pointer;padding:4px}
+/* 電話番号 */
+.fk-tel{display:block;font:600 26px/1.3 var(--f-num);letter-spacing:.06em;text-align:center;margin:6px 0 4px;color:#222}
+.fk-range{width:100%;accent-color:var(--o)}
+.fk-steps{display:flex;gap:8px;justify-content:center;margin-top:6px}
+/* カレンダー */
+.fk-cal{max-width:320px}
+.fk-cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fk-cal .hd b{color:#1a6fd1;text-decoration:underline;cursor:pointer;font-weight:600}
+.fk-cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px}
+.fk-cal .grid span{color:#999;font-size:11px}
+.fk-cal .grid button{font:inherit;padding:6px 0;border:0;border-radius:4px;background:#f4f4f4;color:#333;cursor:pointer}
+.fk-cal .grid button:disabled{color:#ccc;cursor:default;background:#fafafa}
+.fk-cal .grid button.on{background:var(--o);color:#fff}
+.fk-cal .mv{font:inherit;width:34px;height:30px;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer;color:#555}
+/* 規約 */
+.fk-terms{height:110px;overflow:auto;border:1px solid #ccc;padding:6px 8px;font-size:11px;line-height:1.6;color:#666;background:#fcfcfc}
+.fk-terms p{margin:0 0 6px}
+.fk-chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0 0;cursor:pointer}
+.fk-chk input{margin-top:4px;accent-color:var(--o)}
+.fk-chk.off{color:#aaa}
+/* 確認画面 */
+.fk-sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;font-size:13px;margin:0 0 12px}
+.fk-sum dt{color:#888}.fk-sum dd{margin:0;overflow-wrap:anywhere}
+.fk-send-area{position:relative;height:150px;border-top:1px dashed #eee;margin-top:6px}
+.fk-send{position:absolute;font:inherit;font-size:14px;padding:8px 16px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#444;cursor:pointer;
+  transition:left .12s,top .12s;-webkit-touch-callout:none;touch-action:none}
+.fk-send-area .fk-big{position:absolute;left:0;top:14px}
+.fk-tip{position:absolute;left:0;right:0;bottom:4px;font-size:12px;color:#d0021b;text-align:center;pointer-events:none}
+/* かぶさるもの */
+.fk-ov{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.fk-dlg{background:#fff;color:#333;border-radius:8px;padding:18px;width:min(380px,100%);max-height:100%;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.fk-dlg h3{margin:0 0 8px;font-size:16px}
+.fk-dlg p{margin:0 0 12px;font-size:14px}
+.fk-dlg .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.fk-dlg .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:5px 0;border-top:1px solid #f0f0f0}
+.fk-dlg .row2 input{accent-color:var(--o);width:18px;height:18px}
+.fk-ad{position:absolute;left:0;right:0;bottom:0;z-index:15;background:linear-gradient(90deg,#ffd43b,#ff922b);color:#5c2b00;padding:12px 40px 12px 14px;
+  font-weight:700;transform:translateY(110%);transition:transform .4s;cursor:pointer;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.fk-ad.up{transform:none}
+.fk-ad small{display:block;font-weight:500;font-size:11px}
+.fk-ad .x{position:absolute;top:3px;right:3px;width:16px;height:16px;line-height:14px;font-size:11px;text-align:center;border-radius:50%;
+  background:rgba(0,0,0,.25);color:#fff;border:0;padding:0;cursor:pointer}
+.fk-load{text-align:center}
+.fk-load .fk-bar{height:8px;margin:10px 0}
+.fk-toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;background:#333;color:#fff;font-size:12px;padding:6px 12px;border-radius:4px;white-space:nowrap}
+/* ---- 答え合わせ（サイトの見た目に合わせる） */
+.bu-res h2{font-size:20px;margin:28px 0 6px}
+.bu-score{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.bu-score div{background:var(--sunk);border-radius:8px;padding:8px 12px}
+.bu-score small{display:block;color:var(--mut);font-size:12px}
+.bu-score b{font-family:var(--f-num);font-size:22px;font-weight:600}
+.bu-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bu-list li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.bu-list h3{font-size:15px;margin:0 0 4px}
+.bu-list .you{font-size:13px;color:var(--acc);margin:0 0 6px}
+.bu-list p{margin:0;font-size:14px;color:var(--fg-soft)}
+.bu-list .fix{margin-top:6px}
+.bu-list .fix b{color:var(--ok);font-weight:600}
 </style>
 
 <h1>使いにくいウェブサイト</h1>
-<p class="lead">作った人は親切のつもりでも、使う人には迷惑になる。そんな画面の見本を集めました。どれも実際にさわれます。各カードの下に、なぜ使いにくいのかを書いています。</p>
+<p class="lead">わざと使いにくく作った会員登録の画面です。最後まで登録できるか試してください。登録が終わると、どこが使いにくかったのか、どう直せばよいのかを答え合わせできます。</p>
+<p class="small muted">入力した内容はどこにも送らず、保存もしません。本物の名前やパスワードは入れないでください。</p>
 
-<div class="bad">
-<section class="panel">
-  <h2>心をこめた読み込み画面</h2>
-  <div class="stage" style="height:110px" id="ldStage"><button class="btn" id="ldGo" type="button">ページを開く</button></div>
-  <p class="why"><b>なぜ使いにくいか</b>　中身はとっくに用意できているのに、演出のために待たされます。待ち時間は短いほうがよく、見せるなら本当の進み具合を見せます。</p>
-</section>
-
-<section class="panel">
-  <h2>勝手に戻るギャラリー</h2>
-  <div class="stage">
-    <div class="gal" id="gal"><div class="tr"></div><button class="btn sm" style="left:8px" data-d="-1" type="button" aria-label="前へ">‹</button><button class="btn sm" style="right:8px" data-d="1" type="button" aria-label="次へ">›</button></div>
-    <div class="dots" id="dots"></div>
+<div class="bu-mode">
+  <div class="seg" role="radiogroup" aria-label="しかけの種類">
+    <input type="radio" name="bu-mode" id="bu-pc" value="pc"><label for="bu-pc">パソコン版</label>
+    <input type="radio" name="bu-mode" id="bu-sp" value="sp"><label for="bu-sp">スマホ版</label>
   </div>
-  <p class="why"><b>なぜ使いにくいか</b>　矢印で選んでも 1.5 秒後に自動で送られ、見たいものを見られません。自動で動かすなら、さわったら止まるようにします。</p>
-</section>
-
-<section class="panel">
-  <h2>縦に回すと横に動く</h2>
-  <div class="stage hj" id="hj"><div class="rail">
-    <div class="card" style="background:#7c49b5">ホイールを回してみてください</div><div class="card" style="background:#2f7d57">雑誌をめくるような体験を</div>
-    <div class="card" style="background:#b8394a">めざしました</div><div class="card" style="background:#b97f1c">でもページは下に進みません</div><div class="card" style="background:#2f4b8f">ここで終わりです</div></div></div>
-  <p class="why"><b>なぜ使いにくいか</b>　慣れた操作が別の動きに置き換わると、思いどおりに動かせなくなります。スマホでは、少し触れただけで横に流れてしまいます。</p>
-</section>
-
-<section class="panel">
-  <h2>「続きを読む」と両端そろえ</h2>
-  <div class="stage"><p class="rm" id="rm">ページを最初にすっきり見せたいという親切心から、文章を途中で隠しています。さらにこの文章は、左右の端をそろえる設定（text-align: justify）にしているので、日本語では文字の間に不自然なすき間が入ります。読みに来た人にとっては、ボタンを押す手間が増えるだけです。</p>
-  <button class="btn sm" id="rmBtn" type="button">続きを読む</button></div>
-  <p class="why"><b>なぜ使いにくいか</b>　読むために来た人に、読む前の操作を求めています。短い文章なら最初から全部見せます。</p>
-</section>
-
-<section class="panel">
-  <h2>動きすぎ</h2>
-  <div class="stage"><div class="wig" id="wig"><div>独創的なデザイン</div><div>華麗なアニメーション</div><div>親切すぎる機能</div></div>
-  <label class="check" style="margin-top:10px"><input type="checkbox" id="wigOn"> ずっと動かす</label></div>
-  <p class="why"><b>なぜ使いにくいか</b>　何もかも動くと、どこを見ればよいのかわからなくなります。動きは、何かが変わったことを知らせるときだけに使います。</p>
-</section>
-
-<section class="panel">
-  <h2>おしゃれなカーソル</h2>
-  <div class="stage cur" id="cur"><span>この中でマウスを動かしてください</span><i></i></div>
-  <p class="why"><b>なぜ使いにくいか</b>　カーソルが遅れてついてくるので、どこを指しているのかわかりません。カーソルは OS のものが一番速く正確です。</p>
-</section>
-
-<section class="panel">
-  <h2>お問い合わせフォーム</h2>
-  <div class="stage">
-    <label class="field"><span>電話番号（ハイフンを自動で入れます）</span><input id="tel" type="text" autocomplete="off" placeholder="0901234567"></label>
-    <div class="run" id="run"><button class="btn primary" type="button" id="runBtn" style="left:10px;top:20px">送信</button></div>
-  </div>
-  <p class="why"><b>なぜ使いにくいか</b>　自動入力を切っているので毎回手で打つ必要があり、途中を直そうとするとハイフンのせいでカーソルが飛びます。送信ボタンは近づくと逃げます。</p>
-</section>
-
-<section class="panel">
-  <h2>BGM つき</h2>
-  <div class="stage"><button class="btn" id="bgm" type="button">BGM を流す</button></div>
-  <p class="why"><b>なぜ使いにくいか</b>　見ている人が音を出せる場所にいるとは限りません。音は、本人が流したいときだけ流します。</p>
-</section>
+  <p class="note" id="buModeNote"></p>
 </div>
+
+<div class="fk" id="fk" aria-label="使いにくい会員登録の画面">
+  <div class="fk-top"><span class="fk-logo">フベン<small>会員サービス</small></span><a id="fkHelp">ヘルプ</a></div>
+  <div class="fk-prog"><span id="fkStep"></span><div class="fk-bar"><i id="fkBar"></i></div></div>
+  <div class="fk-body" id="fkBody"></div>
+  <div class="fk-foot">© フベン会員サービス（架空のサービスです。入力内容はどこにも送られません）</div>
+</div>
+
+<section class="bu-res" id="buRes" hidden></section>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  // 読み込み画面
-  $("ldGo").addEventListener("click", () => {
-    const d = document.createElement("div"); d.className = "loader";
-    d.innerHTML = [..."最高の体験を、心をこめて準備中…"].map((c, i) => `<span style="animation-delay:${i * .08}s">${c}</span>`).join("");
-    $("ldStage").appendChild(d);
-    setTimeout(() => { d.innerHTML = "お待たせしました。中身は最初からありました。"; setTimeout(() => d.remove(), 2200); }, 3000);
+  const fk = $("fk"), body = $("fkBody");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let pc = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let S, timers = [];
+  const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
+  const clearLater = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function fresh() {
+    return { step: 0, t0: Date.now(), d: {},
+      st: { cookie: "", cookieOff: 0, nameErr: 0, typingErr: 0, telMoves: 0, cal: 0, paste: 0, mailFmt: 0, mailReset: 0, pw: 0, pwRule: 0,
+            termsTry: 0, scrolled: false, news: true, reset: 0, flee: 0, keyboard: false, ad: 0, shortTap: 0 } };
+  }
+
+  // ---- かぶさる画面
+  function overlay(html) {
+    const ov = document.createElement("div"); ov.className = "fk-ov"; ov.innerHTML = `<div class="fk-dlg">${html}</div>`;
+    fk.appendChild(ov); return ov;
+  }
+  function toast(t, ms = 2200) {
+    fk.querySelectorAll(".fk-toast").forEach((x) => x.remove());
+    const d = document.createElement("div"); d.className = "fk-toast"; d.textContent = t; fk.appendChild(d);
+    later(() => d.remove(), ms);
+  }
+  $("fkHelp").addEventListener("click", () => toast("ヘルプは現在準備中です。"));
+
+  // ---- ステップ数（途中で増える）
+  const STEPS = ["name", "tel", "birth", "mail", "pw", "terms", "send"];
+  function shownTotal(i) { return i < 3 ? 4 : i < 6 ? 6 : 7; }
+  function progress() {
+    const i = S.step, n = shownTotal(i);
+    $("fkStep").textContent = `ステップ ${i + 1} / ${n}`;
+    $("fkBar").style.width = (100 * (i + 1) / n) + "%";
+  }
+
+  // ---- 共通の「キャンセル」（目立つ）と「次へ」（目立たない）
+  const nav = () => `<div class="fk-nav"><button class="fk-big" type="button" data-act="cancel">キャンセル</button><button class="fk-small" type="button" data-act="next">次へ</button></div>`;
+  function askReset(what) {
+    const ov = overlay(`<h3>確認</h3><p>${what}ことを取り消しますか。</p><div class="btns"><button class="fk-small" type="button" data-a="no">いいえ</button><button class="fk-big" type="button" data-a="yes">はい</button></div>`);
+    ov.addEventListener("click", (e) => {
+      const a = e.target.dataset && e.target.dataset.a; if (!a) return;
+      ov.remove();
+      if (a === "yes") { S.st.reset++; S.d = {}; S.step = 0; toast("入力内容をすべて消しました。"); show(); }
+    });
+  }
+  body.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    if (b.dataset.act === "cancel") askReset("登録をやめない");
+    if (b.dataset.act === "next" && STEP[STEPS[S.step]].next()) { S.step++; show(); }
   });
-  // ギャラリー
-  const COLORS = ["#7c49b5", "#2f7d57", "#b8394a", "#b97f1c"];
-  const tr = $("gal").querySelector(".tr");
-  tr.innerHTML = COLORS.map((c, i) => `<div class="sl" style="background:${c}">${i + 1} 枚目</div>`).join("");
-  $("dots").innerHTML = COLORS.map(() => "<i></i>").join("");
-  let gi = 0, gt = 0;
-  const showG = () => { tr.style.transform = `translateX(${-gi * 100}%)`; [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i === gi)); };
-  const auto = () => { clearTimeout(gt); gt = setTimeout(() => { gi = (gi + 1) % COLORS.length; showG(); auto(); }, 1500); };
-  $("gal").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (!b) return; gi = (gi + +b.dataset.d + COLORS.length) % COLORS.length; showG(); auto(); });
-  showG(); auto();
-  // 横スクロール
-  let hx = 0; const rail = $("hj").querySelector(".rail");
-  $("hj").addEventListener("wheel", (e) => {
-    const max = rail.scrollWidth - $("hj").clientWidth + 28;
-    const nx = Math.max(0, Math.min(max, hx + e.deltaY));
-    if (nx !== hx) { e.preventDefault(); hx = nx; rail.style.transform = `translateX(${-hx}px)`; }
-  }, { passive: false });
-  // 続きを読む
-  $("rmBtn").addEventListener("click", () => { $("rm").classList.add("open"); $("rmBtn").remove(); });
-  $("wigOn").addEventListener("change", (e) => $("wig").classList.toggle("go", e.target.checked));
-  // カーソル
-  const ring = $("cur").querySelector("i");
-  $("cur").addEventListener("mousemove", (e) => { const r = $("cur").getBoundingClientRect(); ring.style.left = (e.clientX - r.left - 13) + "px"; ring.style.top = (e.clientY - r.top - 13) + "px"; });
-  // 電話番号
-  $("tel").addEventListener("input", (e) => {
-    let x = e.target.value.replace(/\D/g, "");
-    if (x.length > 3 && x.length <= 7) x = `${x.slice(0, 3)}-${x.slice(3)}`; else if (x.length > 7) x = `${x.slice(0, 3)}-${x.slice(3, 7)}-${x.slice(7, 11)}`;
-    e.target.value = x;
-  });
-  // 逃げる送信ボタン
-  const rb = $("runBtn"), run = $("run");
-  const flee = (px, py) => {
-    const R = run.getBoundingClientRect(), b = rb.getBoundingClientRect();
-    const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-    if (Math.hypot(px - cx, py - cy) > 80) return;
-    rb.style.left = Math.random() * (R.width - b.width) + "px"; rb.style.top = Math.random() * (R.height - b.height) + "px";
+
+  // ---- 各ステップ
+  const KANA = /^[ァ-ヴー]+(?:[ 　][ァ-ヴー]+)?$/;
+  const telText = (n) => { const s = "0" + String(n).padStart(10, "0"); return `${s.slice(0, 3)}-${s.slice(3, 7)}-${s.slice(7)}`; };
+  const pasteBlock = (el) => ["paste", "drop"].forEach((ev) => el.addEventListener(ev, (e) => {
+    e.preventDefault(); S.st.paste++; const er = el.closest(".fk-body").querySelector(".fk-err"); if (er) er.textContent = "セキュリティのため、貼り付けはできません。";
+  }));
+  const PW_RULES = [
+    [(v) => v.length >= 8, "8 文字以上にしてください。"],
+    [(v) => /[a-z]/.test(v) && /[A-Z]/.test(v), "大文字と小文字を両方含めてください。"],
+    [(v) => /[0-9]/.test(v), "数字を含めてください。"],
+    [(v) => (v.match(/[!#$%]/g) || []).length === 1, "記号（! # $ % のどれか）を、ちょうど 1 つ含めてください。"],
+    [(v) => !/[^A-Za-z0-9!#$%]/.test(v), "使えない文字が含まれています。"],
+    [(v) => v.length <= 12, "12 文字以内にしてください。"]];
+  const TERMS = ["この規約は、フベン会員サービス（以下「当サービス」）の利用について定めるものです。", "会員は、この規約を最後まで読んだものとみなします。",
+    "当サービスは、予告なくこの規約を変えることがあります。変えたことはお知らせしません。", "会員は、当サービスの画面が使いにくいことについて、異議を申し立てないものとします。",
+    "当サービスのボタンは、押されたくないときに動くことがあります。", "当サービスからのお知らせメールは、毎日 3 通を目安にお届けします。",
+    "お知らせメールの配信を止めるには、配信停止の申込書を郵送してください。", "退会の手続きは、平日の 10 時から 10 時 5 分までに電話で受け付けます。",
+    "会員の個人情報は、パートナー企業（1,024 社）と大切に共有します。", "当サービスは架空のものです。実際には何も登録されず、何も送られません。",
+    "この規約に定めのないことは、その都度、当サービスに都合よく決めます。", "以上です。ここまで読んだ方は、まずいないと考えています。"];
+
+  const STEP = {
+    name: {
+      render() {
+        body.innerHTML = `<h2 class="fk-h">会員情報の入力</h2><input class="fk-in" id="fName" placeholder="お名前" autocomplete="off"><p class="fk-err" id="fErr"></p>${nav()}`;
+        const inp = $("fName"); inp.value = S.d.name || "";
+        // 1 文字目から、変換の途中でも、その場で文句を言う
+        inp.addEventListener("input", () => { const v = inp.value.trim(); if (v && !KANA.test(v)) { $("fErr").textContent = "入力内容に誤りがあります。"; S.st.typingErr++; } else $("fErr").textContent = ""; });
+      },
+      next() {
+        const v = $("fName").value.trim();
+        if (KANA.test(v) && v.replace(/[ 　]/g, "").length >= 2) { S.d.name = v; return true; }
+        S.st.nameErr++;
+        $("fErr").textContent = ["入力内容に誤りがあります。", "正しい形式で入力してください。", "お名前は全角カタカナで入力してください（例：フベン タロウ）。"][Math.min(S.st.nameErr - 1, 2)];
+        return false;
+      } },
+    tel: {
+      render() {
+        body.innerHTML = `<h2 class="fk-h">電話番号</h2><p class="fk-note">※半角数字、ハイフンなしで入力してください。</p>
+          <output class="fk-tel" id="fTel"></output><input type="range" class="fk-range" id="fTelR" min="0" max="9999999999" step="1" aria-label="電話番号">
+          <div class="fk-steps"><button class="fk-small" type="button" id="tDn">−1</button><button class="fk-small" type="button" id="tUp">＋1</button></div>
+          <p class="fk-err" id="fErr"></p>${nav()}`;
+        const r = $("fTelR");
+        r.value = S.d.tel != null ? S.d.tel : Math.floor(Math.random() * 9e9) + 5e8;
+        const upd = () => { $("fTel").textContent = telText(+r.value); S.d.tel = +r.value; };
+        r.addEventListener("input", () => { S.st.telMoves++; upd(); });
+        $("tDn").addEventListener("click", () => { r.value = Math.max(0, +r.value - 1); S.st.telMoves++; upd(); });
+        $("tUp").addEventListener("click", () => { r.value = Math.min(9999999999, +r.value + 1); S.st.telMoves++; upd(); });
+        upd();
+      },
+      next() { S.d.tel = +$("fTelR").value; return true; } },
+    birth: {
+      render() {
+        const now = new Date();
+        let y = S.d.cy || now.getFullYear(), m = S.d.cm != null ? S.d.cm : now.getMonth();
+        body.innerHTML = `<h2 class="fk-h">生年月日</h2><div class="fk-cal"><div class="hd"><button class="mv" type="button" id="cPrev" aria-label="前の月">‹</button><b id="cHd"></b><button class="mv" type="button" id="cNext" aria-label="次の月">›</button></div><div class="grid" id="cGrid"></div></div>
+          <p class="fk-note" id="cSel" style="margin-top:8px"></p><p class="fk-err" id="fErr"></p>${nav()}`;
+        const draw = () => {
+          S.d.cy = y; S.d.cm = m;
+          $("cHd").textContent = `${y}年${m + 1}月`;
+          const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+          let h = "日月火水木金土".split("").map((w) => `<span>${w}</span>`).join("") + "<i></i>".repeat(first);
+          for (let d = 1; d <= days; d++) {
+            const dt = new Date(y, m, d), key = `${y}-${m + 1}-${d}`;
+            h += `<button type="button" data-d="${key}" ${dt > now ? "disabled" : ""} class="${S.d.birth === key ? "on" : ""}">${d}</button>`;
+          }
+          $("cGrid").innerHTML = h;
+          $("cSel").textContent = S.d.birth ? `選択中：${S.d.birth.replace(/^(\d+)-(\d+)-(\d+)$/, "$1年$2月$3日")}` : "日付を選んでください。";
+          $("cNext").disabled = y === now.getFullYear() && m === now.getMonth();
+        };
+        $("cPrev").addEventListener("click", () => { S.st.cal++; if (--m < 0) { m = 11; y--; } draw(); });
+        $("cNext").addEventListener("click", () => { S.st.cal++; if (++m > 11) { m = 0; y++; } draw(); });
+        $("cHd").addEventListener("click", () => toast("年の選択は、現在ご利用いただけません。"));
+        $("cGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (b && !b.disabled) { S.d.birth = b.dataset.d; draw(); } });
+        draw();
+      },
+      next() { if (S.d.birth) return true; $("fErr").textContent = "生年月日を選択してください。"; return false; } },
+    mail: {
+      render() {
+        // type="text"（スマホで @ が出にくい）、自動入力なし、スマホでは先頭が大文字になる
+        const opt = `type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false"`;
+        body.innerHTML = `<h2 class="fk-h">メールアドレス</h2><label class="fk-lab" for="fM1">メールアドレス</label><input class="fk-in" id="fM1" ${opt}>
+          <label class="fk-lab" for="fM2">メールアドレス（確認のため、もう一度）</label><input class="fk-in" id="fM2" ${opt}><p class="fk-err" id="fErr"></p>${nav()}`;
+        $("fM1").value = S.d.mail || ""; $("fM2").value = S.d.mail || "";
+        pasteBlock($("fM2"));
+      },
+      next() {
+        const a = $("fM1").value, b = $("fM2").value;
+        if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(a)) { S.st.mailFmt++; $("fErr").textContent = "メールアドレスの形式が正しくありません。"; return false; }
+        if (a !== b) { S.st.mailReset++; $("fM1").value = ""; $("fM2").value = ""; $("fErr").textContent = "メールアドレスが一致しません。もう一度入力してください。"; return false; }
+        S.d.mail = a; return true;
+      } },
+    pw: {
+      render() {
+        body.innerHTML = `<h2 class="fk-h">パスワード</h2><label class="fk-lab" for="fP1">パスワード</label><input class="fk-in" id="fP1" type="password" autocomplete="off">
+          <label class="fk-lab" for="fP2">パスワード（確認）</label><input class="fk-in" id="fP2" type="password" autocomplete="off"><p class="fk-err" id="fErr"></p>${nav()}`;
+        pasteBlock($("fP1")); pasteBlock($("fP2"));
+      },
+      next() {
+        const a = $("fP1").value, b = $("fP2").value;
+        S.st.pw++;
+        // 規則は、破ったときに 1 つずつ見せる
+        const bad = PW_RULES.findIndex(([ok]) => !ok(a));
+        if (bad >= 0) { S.st.pwRule = Math.max(S.st.pwRule, bad + 1); $("fErr").textContent = PW_RULES[bad][1]; $("fP2").value = ""; return false; }
+        if (a !== b) { $("fErr").textContent = "確認用のパスワードが一致しません。"; $("fP2").value = ""; return false; }
+        S.d.pwLen = a.length; return true;
+      } },
+    terms: {
+      render() {
+        body.innerHTML = `<h2 class="fk-h">利用規約</h2><div class="fk-terms" id="tBox">${TERMS.map((t, i) => `<p>第 ${i + 1} 条　${t}</p>`).join("")}</div>
+          <label class="fk-chk off" id="tAgreeL"><input type="checkbox" id="tAgree" disabled> 利用規約に同意する</label>
+          <label class="fk-chk"><input type="checkbox" id="tNews" checked> お知らせメールの配信を希望しない方は、チェックを入れないでください。</label>
+          <p class="fk-err" id="fErr"></p>${nav()}`;
+        const box = $("tBox");
+        const check = () => { if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) { S.st.scrolled = true; $("tAgree").disabled = false; $("tAgreeL").classList.remove("off"); } };
+        box.addEventListener("scroll", check); if (S.st.scrolled) check();
+        $("tAgreeL").addEventListener("click", () => { if ($("tAgree").disabled) { S.st.termsTry++; $("fErr").textContent = "利用規約を最後までお読みください。"; } });
+      },
+      next() {
+        S.st.news = $("tNews").checked;
+        if ($("tAgree").checked) return true;
+        S.st.termsTry++; $("fErr").textContent = "利用規約に同意してください。"; return false;
+      } },
+    send: {
+      render() {
+        const d = S.d;
+        body.innerHTML = `<h2 class="fk-h">入力内容の確認</h2><dl class="fk-sum">
+          <dt>お名前</dt><dd>${esc(d.name)}</dd><dt>電話番号</dt><dd>${telText(d.tel)}</dd>
+          <dt>生年月日</dt><dd>${d.birth.replace(/^(\d+)-(\d+)-(\d+)$/, "$1年$2月$3日")}</dd><dt>メール</dt><dd>${esc(d.mail)}</dd>
+          <dt>パスワード</dt><dd>${"●".repeat(d.pwLen)}</dd><dt>お知らせ</dt><dd>${S.st.news ? "受け取る" : "受け取らない"}</dd></dl>
+          <div class="fk-send-area" id="sArea"><button class="fk-big" type="button" id="sReset">入力内容をすべて消す</button>
+          <button class="fk-send" type="button" id="sBtn">登録する</button><p class="fk-tip" id="sTip"></p></div>`;
+        $("sReset").addEventListener("click", () => askReset("入力内容を消さない"));
+        (pc ? sendPC : sendSP)();
+      },
+      next() { return false; } },
   };
-  run.addEventListener("mousemove", (e) => flee(e.clientX, e.clientY));
-  rb.addEventListener("click", () => { rb.textContent = "送信しました（何も送っていません）"; });
-  // BGM（その場で作る短い曲）
-  let ac = null, timer = 0;
-  $("bgm").addEventListener("click", () => {
-    if (timer) { clearInterval(timer); timer = 0; $("bgm").textContent = "BGM を流す"; return; }
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 83, 79, 76, 74];
-    let i = 0;
-    const tick = () => {
-      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-      o.type = "square"; o.frequency.value = 440 * Math.pow(2, (notes[i++ % notes.length] - 69) / 12);
-      g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.25);
+
+  // パソコン版：送信ボタンがマウスから逃げる（キーボードで選ぶと逃げない。7 回逃げると疲れて止まる）
+  function sendPC() {
+    const area = $("sArea"), b = $("sBtn");
+    const place = (x, y) => { b.style.left = x + "px"; b.style.top = y + "px"; };
+    place(area.clientWidth - b.offsetWidth - 10, 70);
+    let keyboard = false;
+    b.addEventListener("focus", () => { if (b.matches(":focus-visible")) keyboard = true; });   // Tab で選んだときは逃げない
+    const flee = (px, py, force) => {
+      if (keyboard || S.st.flee >= 7) return;
+      const r = b.getBoundingClientRect();
+      if (!force && Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2)) > 70) return;
+      const W = area.clientWidth - b.offsetWidth, H = area.clientHeight - b.offsetHeight - 22, ox = b.offsetLeft, oy = b.offsetTop;
+      let x, y, tries = 0;
+      do { x = Math.random() * W; y = Math.random() * H; tries++; } while (tries < 20 && Math.hypot(x - ox, y - oy) < 120);   // 今の場所から十分離れたところへ
+      place(x, y);
+      if (++S.st.flee >= 7) $("sTip").textContent = "ボタンが疲れて、逃げなくなりました。";
     };
-    tick(); timer = setInterval(tick, 240); $("bgm").textContent = "止める";
-  });
+    area.addEventListener("mousemove", (e) => flee(e.clientX, e.clientY));
+    b.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") flee(e.clientX, e.clientY, true); });
+    b.addEventListener("click", () => { S.st.keyboard = keyboard; submit(); });
+  }
+
+  // スマホ版：広告がボタンの上にかぶさり、ボタンは長押ししないと反応しない
+  function sendSP() {
+    const b = $("sBtn");
+    b.style.left = "50%"; b.style.top = "78px"; b.style.transform = "translateX(-50%)";
+    const ad = document.createElement("div"); ad.className = "fk-ad"; ad.id = "fkAd";
+    ad.innerHTML = `フベンプレミアム 初月 0 円<small>2 か月目からは月 9,800 円。解約は郵送のみ。</small><button class="x" type="button" aria-label="広告を閉じる">×</button>`;
+    fk.appendChild(ad);
+    // 送信ボタンの上の端だけが少し見えるように、広告の高さを合わせる
+    const fit = () => { if (!ad.isConnected) return; ad.style.height = Math.max(90, fk.getBoundingClientRect().bottom - b.getBoundingClientRect().top - 6) + "px"; };
+    fit(); window.addEventListener("resize", fit);
+    later(() => ad.classList.add("up"), 900);
+    ad.addEventListener("click", (e) => {
+      if (e.target.classList.contains("x")) { ad.remove(); return; }
+      S.st.ad++;
+      let n = 5;
+      const ov = overlay(`<h3>広告</h3><p>フベンプレミアムなら、使いにくさが 2 倍になります。</p><div class="btns"><button class="fk-small" type="button" id="adClose" disabled>閉じる（${n}）</button></div>`);
+      const iv = setInterval(() => { n--; const c = ov.querySelector("#adClose"); if (!c) return clearInterval(iv); c.textContent = n > 0 ? `閉じる（${n}）` : "閉じる"; if (n <= 0) { c.disabled = false; clearInterval(iv); } }, 1000);
+      ov.addEventListener("click", (e2) => { if (e2.target.id === "adClose" && !e2.target.disabled) ov.remove(); });
+    });
+    let t = 0, holding = false;
+    const start = (e) => { e.preventDefault(); holding = true; t = setTimeout(() => { holding = false; submit(); }, 2000); };
+    const stop = () => {
+      if (!holding) return;
+      holding = false; clearTimeout(t);
+      if (++S.st.shortTap >= 2) $("sTip").textContent = "誤操作を防ぐため、2 秒ほど長押ししてください。";
+    };
+    b.addEventListener("pointerdown", start);
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, stop));
+    b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toast("長押ししてください。"); } });
+  }
+
+  // 送信：もったいぶってから、驚かせてから終わる
+  function submit() {
+    const ad = $("fkAd"); if (ad) ad.remove();
+    const ov = overlay(`<div class="fk-load"><h3 id="ldT">送信しています</h3><div class="fk-bar"><i id="ldBar" style="width:0"></i></div><p id="ldP" style="font-size:13px;color:#888">そのままお待ちください。</p></div>`);
+    requestAnimationFrame(() => { $("ldBar").style.transition = "width 2s ease-out"; $("ldBar").style.width = "99%"; });
+    later(() => { $("ldT").textContent = "セッションの有効期限が切れました"; $("ldP").textContent = "最初からやり直してください。"; $("ldBar").style.background = "#d0021b"; }, 3400);
+    later(() => { $("ldT").textContent = "……というのは冗談です"; $("ldP").textContent = "登録は完了しました。"; $("ldBar").style.background = ""; $("ldBar").style.width = "100%"; }, 5000);
+    later(() => { ov.remove(); done(); }, 6400);
+  }
+
+  function done() {
+    S.sec = Math.round((Date.now() - S.t0) / 1000);
+    body.innerHTML = `<h2 class="fk-h">登録が完了しました</h2><p>ご登録ありがとうございました。お知らせメールは${S.st.news ? "毎日 3 通お届けします（実際には届きません）" : "お届けしません"}。</p>
+      <p style="font-size:13px;color:#888">下の答え合わせで、この画面のどこが使いにくかったのかを確かめられます。</p>`;
+    $("fkStep").textContent = "完了"; $("fkBar").style.width = "100%";
+    review();
+  }
+
+  // ---- 答え合わせ
+  function review() {
+    const s = S.st, mm = Math.floor(S.sec / 60), ss = String(S.sec % 60).padStart(2, "0");
+    const items = [
+      ["Cookie の同意へ誘導する", s.cookie === "all" ? "あなたは「すべてに同意して続ける」を選びました。" : `あなたは設定を開き、${s.cookieOff} 個をオフにしました。`,
+        "同意するボタンだけを目立たせ、断る方法は薄い文字の奥に隠しました。設定を開いても、すべて最初からオンで、まとめて断るボタンもありません。", "同意と拒否を同じ大きさで並べ、最初の状態はオフにします。"],
+      ["ラベルの代わりのプレースホルダーと、入力中のエラー", `入力中に ${s.typingErr} 回、「次へ」で ${s.nameErr} 回エラーが出ました。`,
+        "「お名前」という説明は入力欄の中の薄い文字だけで、書き始めると消えます。1 文字目から、変換の途中でもエラーを出し、しかも全角カタカナで書くという条件は、3 回間違えるまで教えません。", "説明は入力欄の外に置き、条件は最初から書きます。エラーは入力を終えてから、何をどう直せばよいかを具体的に出します。"],
+      ["スライダーで電話番号を入れる", `スライダーとボタンを ${s.telMoves} 回動かしました。`,
+        "100 億通りの値を 1 本のスライダーで選ばせています。指やマウスの 1 ピクセルで何百万も変わるので、自分の番号には合わせられません。しかも注意書きは「半角数字で入力してください」です。", "数字を打てる入力欄にします（スマホで数字のキーボードが出る inputmode=\"tel\"）。ハイフンはあってもなくても受け付けます。"],
+      ["1 か月ずつしか戻れないカレンダー", `カレンダーを ${s.cal} 回めくりました。`,
+        "今月から始まり、1 か月ずつしか動かせません。20 年前の誕生日なら 240 回押す必要があります。年の部分はリンクのような見た目なのに、押しても何も起きません。", "生年月日は年・月・日を直接入力できるようにします。カレンダーを出すなら、年をすぐ選べるようにします。"],
+      ["メール欄の作りと、貼り付けの禁止", `貼り付けを ${s.paste} 回止められ、形式のエラーが ${s.mailFmt} 回、不一致で ${s.mailReset} 回消されました。`,
+        "type=\"email\" にしていないので、スマホで @ の入ったキーボードが出ません。スマホでは先頭が勝手に大文字になり、その大文字を「形式が正しくない」とはじきます。確認欄は貼り付けを禁止し、一致しないと両方とも消します。", "type=\"email\" と autocomplete=\"email\" を使い、自動入力と貼り付けを許します。大文字と小文字は区別せず、間違えても入力内容は消しません。"],
+      ["後出しのパスワード規則", `パスワードを ${s.pw} 回送り、規則を ${s.pwRule} 個まで見ました。`,
+        "規則は破るたびに 1 つずつ明かされ、最後に「12 文字以内」という上限まで出てきます。入力した文字を確かめる表示もなく、パスワード管理アプリの自動入力も止めています。", "規則は最初にすべて見せ、満たしたものから印をつけます。長いパスワードを禁止せず、表示の切り替えと自動入力を許します。"],
+      ["読まないと押せない規約と、最初から入っているチェック", s.news ? "お知らせメールを受け取る設定のまま登録しました。" : "お知らせメールのチェックを外して登録しました。",
+        "同意のチェックは、小さな枠を最後までスクロールするまで押せません。お知らせメールは最初からチェックが入っていて、説明は「希望しない方は、チェックを入れないでください」という二重否定です。", "規約は要点を短くまとめ、同意はいつでも押せるようにします。メールの配信は最初はオフにし、「お知らせメールを受け取る」と素直に書きます。"],
+      ["目立つキャンセルと、二重否定の確認", s.reset ? `${s.reset} 回、入力内容を消してしまいました。` : "入力内容を消さずに進めました。",
+        "どの画面でも「キャンセル」が大きな色つきのボタンで、「次へ」は薄い灰色です。確認は「登録をやめないことを取り消しますか」で、はいといいえのどちらが何なのかわかりません。", "進むボタンを目立たせ、取り消しは控えめにします。確認は「入力内容を消しますか」のように、押した結果がわかる言葉にします。"],
+      pc ? ["逃げる送信ボタン", s.keyboard ? "キーボードで選んで押しました。キーボードなら逃げません。" : `ボタンは ${s.flee} 回逃げました。`,
+        "マウスが近づくとボタンが逃げます。隣には大きな「入力内容をすべて消す」があり、逃げたボタンを追ううちに押してしまいそうになります。", "送信ボタンは動かさず、決まった場所に置きます。消すボタンは離して置き、押したら確認します。"]
+         : ["広告にかぶさる送信ボタンと長押し", `広告を ${s.ad} 回開き、短く押したのは ${s.shortTap} 回でした。`,
+        "送信ボタンの上に広告が出てきます。閉じる × はとても小さく、少しずれると広告が開き、5 秒待たないと閉じられません。ボタンは 2 秒の長押しが必要なのに、2 回失敗するまで何も教えません。", "大事なボタンの上に何も重ねません。押す方法は普通のタップにし、特別な操作が必要なら最初から書きます。"],
+      ["うそのステップ数と、演出の待ち時間", "ステップの数は 4 → 6 → 7 と増え、進み具合は途中で戻りました。",
+        "全体の量を少なく見せるため、進み具合が途中で後戻りしました。最後は 99% で止め、「期限切れ」と脅してから完了させました。", "全体の数は最初から正しく見せます。送信は終わったらすぐ知らせ、本当に失敗したときは入力内容を残したまま、やり直す方法を示します。"]];
+    $("buRes").hidden = false;
+    $("buRes").innerHTML = `<h2>答え合わせ</h2><p class="small muted">${pc ? "パソコン版" : "スマホ版"}で登録しました。上の「スマホ版」「パソコン版」を切り替えると、最後のしかけが変わります。</p>
+      <div class="bu-score"><div><small>かかった時間</small><b>${mm}:${ss}</b></div><div><small>しかけの数</small><b>${items.length}</b></div></div>
+      <ol class="bu-list">${items.map(([t, you, why, fix]) => `<li><h3>${t}</h3><p class="you">${you}</p><p>${why}</p><p class="fix"><b>直すなら</b>　${fix}</p></li>`).join("")}</ol>
+      <p style="margin-top:16px"><button class="btn primary" type="button" id="again">もう一度挑戦する</button></p>`;
+    $("again").addEventListener("click", () => { start(); fk.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  }
+
+  // ---- 最初の Cookie の案内
+  function cookie() {
+    const ov = overlay(`<h3>Cookie の使用について</h3><p>当サイトは、より良い体験のために Cookie を使用します（このページでは実際には使いません）。</p>
+      <div class="btns" style="justify-content:space-between;align-items:center"><button class="fk-link" type="button" data-c="set">設定を変更</button><button class="fk-big" type="button" data-c="all">すべてに同意して続ける</button></div>`);
+    ov.addEventListener("click", (e) => {
+      const c = e.target.dataset && e.target.dataset.c; if (!c) return;
+      if (c === "all") { S.st.cookie = "all"; ov.remove(); return; }
+      if (c === "set") {
+        const NAMES = ["必須（オフにできません）", "表示の最適化", "利用状況の分析", "広告の最適化", "SNS との連携", "位置情報の利用", "体験の向上", "パートナー企業（1,024 社）との共有"];
+        ov.querySelector(".fk-dlg").innerHTML = `<h3>Cookie の設定</h3>${NAMES.map((n, i) => `<label class="row2"><span>${n}</span><input type="checkbox" checked ${i === 0 ? "disabled" : ""}></label>`).join("")}
+          <div class="btns" style="margin-top:10px"><button class="fk-small" type="button" data-c="save">選択した内容で保存</button><button class="fk-big" type="button" data-c="all">すべてに同意して続ける</button></div>`;
+      }
+      if (c === "save") { S.st.cookie = "custom"; S.st.cookieOff = ov.querySelectorAll("input:not(:checked)").length; ov.remove(); }
+    });
+  }
+
+  function show() {
+    clearLater();
+    fk.querySelectorAll(".fk-ad").forEach((x) => x.remove());
+    progress(); STEP[STEPS[S.step]].render();
+  }
+  function start() {
+    clearLater();
+    fk.querySelectorAll(".fk-ov,.fk-ad,.fk-toast").forEach((x) => x.remove());
+    S = fresh(); $("buRes").hidden = true; show(); cookie();
+  }
+
+  // ---- パソコン版とスマホ版の切り替え
+  const setMode = () => {
+    $(pc ? "bu-pc" : "bu-sp").checked = true;
+    $("buModeNote").textContent = pc ? "最後の画面のしかけが、マウス向けになっています。" : "最後の画面のしかけが、指で操作する向けになっています。";
+  };
+  document.querySelectorAll("[name=bu-mode]").forEach((r) => r.addEventListener("change", () => { pc = r.value === "pc"; setMode(); start(); }));
+  setMode(); start();
 });
 </script>
 </div>
