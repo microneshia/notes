@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="128x128" href="../icons/icon-128.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>トランスミッションゲートとメモリ（演習 5） | notes</title>
+<meta name="description" content="トランスミッションゲートの仕組み、SRAM と DRAM の違い、DRAM キャパシタの high-k 膜、フラッシュメモリの動作電圧としきい値の変化。">
+<script src="../js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../js/plot.js"></script>
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../index.html">notes</a><nav><a href="../index.html#notes" aria-current="page">解説</a><a href="../index.html#made">ツール</a></nav><button id="themeBtn" class="icon-btn" type="button" aria-label="テーマを切り替え"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
+<main>
+<article class="article"><p class="crumb"><a href="../index.html#notes">解説</a> / <a href="../index.html?s=LSI工学#notes">LSI工学</a></p><h1>トランスミッションゲートとメモリ（演習 5）</h1>
+<p class="lead">トランスミッションゲート、SRAM と DRAM、DRAM のキャパシタ、フラッシュメモリの 4 問です。答えを覚えるだけでなく、トランジスタがいつオンし、いつオフするのか、電荷や電界がどうなっているのかを追って、答えの理由まで説明します。</p>
+
+<div class="toc"><b>目次</b><ol>
+<li><a href="#tg">トランスミッションゲート</a></li>
+<li><a href="#sram">SRAM と DRAM</a></li>
+<li><a href="#cap">DRAM のキャパシタ</a></li>
+<li><a href="#flash">フラッシュメモリ</a></li>
+</ol></div>
+
+<h2 id="tg">1. トランスミッションゲート</h2>
+<div class="box problem"><span class="label">問題</span>
+トランスミッションゲート（TG）について、以下の問いに答えよ。<br>
+(1) TG の回路図を描き、NMOS と PMOS の接続と、各ゲートに加える制御信号を示せ。<br>
+(2) NMOS 1 個だけのスイッチでは、入力の \(V_{DD}\) を出力に伝えると出力が \(V_{DD}\) まで上がらない。その理由と、TG ではこの問題が起きない理由を述べよ。</div>
+
+<h3>(1) 回路図</h3>
+<p>TG は、NMOS と PMOS を<b>並列</b>につないだスイッチです。2 つのトランジスタのソースどうし、ドレインどうしをつなぎ、片側を入力 A、反対側を出力 Z にします。ゲートには互いに反転した制御信号を加えます。NMOS のゲートに \(C\)、PMOS のゲートに \(\overline{C}\) です。</p>
+<figure class="fig">
+<svg viewBox="0 0 520 215" style="max-width:560px" role="img" aria-label="左はトランスミッションゲートの回路図。入力 A と出力 Z の間に、上に PMOS、下に NMOS を並列につなぐ。PMOS のゲートは C バー、NMOS のゲートは C。右は TG の記号で、向きの違う三角形を 2 つ重ね、上に丸をつけて C バー、下に C をつなぐ">
+<path class="w" d="M30 105H90M270 105H330"/>
+<path class="w" d="M90 105V65H130V50M230 50V65H270V105"/>
+<path class="w" d="M90 105V145H130V160M230 160V145H270V105"/>
+<path d="M130 50H230M130 160H230" fill="none" stroke="var(--fg)" stroke-width="3"/>
+<path class="w" d="M142 40H218M142 170H218"/>
+<circle class="w" cx="180" cy="33" r="5"/><path class="w" d="M180 28V12M180 170V196"/>
+<circle class="f" cx="90" cy="105" r="2.8"/><circle class="f" cx="270" cy="105" r="2.8"/>
+<circle class="w" cx="27" cy="105" r="3"/><circle class="w" cx="333" cy="105" r="3"/>
+<text x="14" y="94">A</text><text x="340" y="94">Z</text>
+<text x="188" y="16">C</text><path class="w" d="M188 3.5H197" style="stroke-width:1.2"/>
+<text x="188" y="209">C</text>
+<text class="m" x="238" y="36">PMOS</text><text class="m" x="238" y="186">NMOS</text>
+<path class="w" d="M380 105H410M470 105H500"/>
+<path class="w" d="M410 75L470 105L410 135ZM470 75L410 105L470 135Z"/>
+<circle class="w" cx="440" cy="85" r="5"/><path class="w" d="M440 80V60M440 120V150"/>
+<text x="446" y="64">C</text><path class="w" d="M446 51.5H455" style="stroke-width:1.2"/>
+<text x="446" y="160">C</text>
+<text x="366" y="94">A</text><text x="500" y="94">Z</text>
+<text class="m" x="400" y="200">記号</text>
+</svg>
+<figcaption>NMOS と PMOS を並列につなぎ、ゲートには反転した信号 \(C\)、\(\overline{C}\) を加える</figcaption>
+</figure>
+<table class="t">
+<tr><th>\(C\)</th><th>\(\overline{C}\)</th><th>NMOS</th><th>PMOS</th><th>A と Z の間</th></tr>
+<tr><td>1（\(V_{DD}\)）</td><td>0（GND）</td><td>オン</td><td>オン</td><td>導通</td></tr>
+<tr><td>0（GND）</td><td>1（\(V_{DD}\)）</td><td>オフ</td><td>オフ</td><td>非導通</td></tr>
+</table>
+<p>基板の電位は、ふつうの CMOS と同じく NMOS の基板を GND、PMOS の基板を \(V_{DD}\) にします。</p>
+<div class="box answer"><span class="label">答え</span>
+NMOS と PMOS のソースどうし・ドレインどうしをつないで並列にし、入力と出力の間に入れる。NMOS のゲートに制御信号 \(C\)、PMOS のゲートに反転信号 \(\overline{C}\) を加える。\(C=1\) で導通、\(C=0\) で非導通になる。</div>
+
+<h3>(2) NMOS だけでは \(V_{DD}\) まで上がらない理由</h3>
+<p>MOS トランジスタのソースとドレインは構造上同じもので、どちらがソースになるかは電位で決まります。NMOS では<b>電位の低い側</b>、PMOS では<b>電位の高い側</b>がソースです。スイッチとして使うときは、この見方が大事です。</p>
+<p>NMOS のゲートに \(V_{DD}\) を加えて、入力の \(V_{DD}\) を出力に伝える場合を考えます。出力は 0 V から充電されていくので、電位の低い出力側がソースです。ゲートとソースの間の電圧は</p>
+\[
+V_{GS}=V_{DD}-V_{\text{out}}
+\]
+<p>です。NMOS がオンしているのは \(V_{GS}\gt V_{Tn}\) のあいだだけなので、出力が上がって</p>
+\[
+V_{\text{out}}=V_{DD}-V_{Tn}
+\]
+<p>に達すると \(V_{GS}=V_{Tn}\) になり、NMOS はオフします。出力はそれ以上充電されず、\(V_{DD}\) よりしきい値電圧 1 個分低いところで止まります。さらに、出力（ソース）が基板（GND）より高くなると基板効果で \(V_{Tn}\) 自体も大きくなるので、実際にはもう少し低いところで止まります。</p>
+<p>こうして伝わる「弱い 1」は、次の段のインバータの PMOS を完全にはオフにできないので、貫通電流が流れたり、雑音に対する余裕が減ったりします。</p>
+
+<h3>TG ではこの問題が起きない理由</h3>
+<p>TG では、NMOS と並列に PMOS が入っています。PMOS のゲートは \(\overline{C}=0\) V で、ソースは電位の高い入力側（\(V_{DD}\)）です。</p>
+\[
+V_{SG}=V_{DD}-0=V_{DD}\gt|V_{Tp}|
+\]
+<p>この式には出力の電圧が入っていません。出力がいくら上がっても PMOS はオンのままなので、出力は \(V_{DD}\) まで充電されます。NMOS が途中でオフしても、残りを PMOS が引き上げるわけです。</p>
+<p>逆に 0 V を伝えるときは、PMOS が \(|V_{Tp}|\) で止まってしまいますが、NMOS はソースが入力側（0 V）なので \(V_{GS}=V_{DD}\) のままオンし続け、出力を 0 V まで下げます。</p>
+<table class="t">
+<tr><th>伝える値</th><th>NMOS だけ</th><th>PMOS だけ</th><th>TG（並列）</th></tr>
+<tr><td>0 V</td><td>0 V まで下がる</td><td>\(|V_{Tp}|\) で止まる</td><td>0 V</td></tr>
+<tr><td>\(V_{DD}\)</td><td>\(V_{DD}-V_{Tn}\) で止まる</td><td>\(V_{DD}\) まで上がる</td><td>\(V_{DD}\)</td></tr>
+</table>
+<p>下のグラフは、出力につながった容量を充電するときの出力電圧を、簡単なトランジスタのモデルで計算したものです（\(V_{DD}=1.8\) V、\(V_{Tn}=|V_{Tp}|=0.5\) V、基板効果は無視）。NMOS だけでは 1.3 V に近づくだけで、そこから上には行きません。</p>
+<div class="plot" id="pass"></div>
+<div class="box answer"><span class="label">答え</span>
+NMOS では電位の低い出力側がソースになるので、\(V_{GS}=V_{DD}-V_{\text{out}}\) となる。出力が \(V_{DD}-V_{Tn}\) まで上がると \(V_{GS}\) がしきい値に達して NMOS がオフし、それ以上充電できない（基板効果でさらに低くなる）。<br>
+TG では並列の PMOS のソースが入力側（\(V_{DD}\)）、ゲートが 0 V なので、\(V_{SG}=V_{DD}\) は出力によらず一定で、PMOS はオンのまま出力を \(V_{DD}\) まで引き上げる。0 V は NMOS が、\(V_{DD}\) は PMOS が確実に伝えるので、0 V から \(V_{DD}\) までのどの電圧も伝えられる。</div>
+
+<h2 id="sram">2. SRAM と DRAM</h2>
+<div class="box problem"><span class="label">問題</span>
+SRAM と DRAM について、以下の問いに答えよ。<br>
+(1) SRAM セルに \(Q=1\) を書き込むとき、ワード線、ビット線、反転ビット線に加える電圧を \(V_{DD}\) または GND で答えよ。<br>
+(2) SRAM と DRAM の違いを、1 セルの素子構成、セル面積、リフレッシュの要否の 3 点で述べよ。</div>
+
+<h3>(1) SRAM への書き込み</h3>
+<p>SRAM のセルは、2 つのインバータを輪にしたもの（ラッチ）と、それをビット線につなぐ 2 個の NMOS（アクセストランジスタ）でできています。インバータの出力をたがいの入力に戻しているので、\(Q=1,\ \overline{Q}=0\) と \(Q=0,\ \overline{Q}=1\) のどちらの状態でも安定し、電源がある限りそのまま保たれます。</p>
+<figure class="fig">
+<svg viewBox="0 0 460 215" style="max-width:520px" role="img" aria-label="SRAM セル。2 つのインバータを輪にしたラッチの両端 Q バーと Q が、ワード線で開け閉めするアクセストランジスタを通って、左の反転ビット線と右のビット線につながる。Q=1 を書くときはワード線を VDD、ビット線を VDD、反転ビット線を GND にする">
+<path class="w" d="M40 18V192"/><path class="a" d="M420 18V192"/>
+<path class="w" d="M40 120H70V108M110 108V120H150"/>
+<path d="M70 108H110M350 108H390" fill="none" stroke="var(--fg)" stroke-width="3"/>
+<path class="w" d="M75 99H105M90 99V52"/>
+<path class="w" d="M420 120H390V108M350 108V120H310"/>
+<path class="w" d="M355 99H385M370 99V52"/>
+<path class="a" d="M70 52H390"/>
+<circle class="f" cx="90" cy="52" r="2.6"/><circle class="f" cx="370" cy="52" r="2.6"/>
+<path class="w" d="M150 120V88H205M205 76L205 100L245 88Z"/><circle class="w" cx="249" cy="88" r="4"/><path class="w" d="M253 88H310V120"/>
+<path class="w" d="M310 120V152H255M255 140L255 164L215 152Z"/><circle class="w" cx="211" cy="152" r="4"/><path class="w" d="M207 152H150V120"/>
+<circle class="f" cx="150" cy="120" r="2.8"/><circle class="f" cx="310" cy="120" r="2.8"/>
+<circle class="f" cx="40" cy="120" r="2.6"/><circle class="f" cx="420" cy="120" r="2.6"/>
+<text x="160" y="125">Q = 0</text><path class="w" d="M160 111.5H169" style="stroke-width:1.2"/>
+<text x="262" y="125">Q = 1</text>
+<text x="150" y="44">ワード線 = V<tspan font-size="10" dy="4">DD</tspan></text>
+<text x="8" y="208">反転ビット線 = GND</text>
+<text x="336" y="208">ビット線 = V<tspan font-size="10" dy="4">DD</tspan></text>
+</svg>
+<figcaption>\(Q=1\) を書くとき。ワード線でアクセストランジスタを開き、ビット線から値を押し込む</figcaption>
+</figure>
+<p>書き込みの手順は次のとおりです。</p>
+<ol>
+<li><b>ワード線を \(V_{DD}\)</b> にして、両側のアクセストランジスタ（NMOS）をオンにします。ラッチがビット線とつながります。</li>
+<li>書きたい値をビット線に、その反転を反転ビット線に加えます。\(Q=1\) なら<b>ビット線を \(V_{DD}\)</b>、<b>反転ビット線を GND</b> にします。</li>
+</ol>
+<p>ビット線は強く駆動されているので、ラッチがそれまで \(Q=0\) を保っていても押し負けて反転します。このとき効いているのは主に GND 側です。1 で見たとおり NMOS は 0 V をしっかり伝えるので、反転ビット線の GND が \(\overline{Q}\) を 0 に引き下げます。すると \(\overline{Q}\) を入力とする上のインバータが \(Q\) を \(V_{DD}\) まで引き上げ、輪が新しい状態で安定します（ビット線側の NMOS だけでは \(V_{DD}-V_{Tn}\) までしか上げられませんが、インバータが残りを補います）。書き終わったらワード線を GND に戻し、ラッチをビット線から切り離します。</p>
+<div class="box answer"><span class="label">答え</span>
+ワード線：\(V_{DD}\)　ビット線：\(V_{DD}\)　反転ビット線：GND</div>
+
+<h3>(2) SRAM と DRAM の違い</h3>
+<p>DRAM のセルは、NMOS 1 個とキャパシタ 1 個（1T1C）だけでできています。キャパシタに電荷があるかないかで 1 と 0 を表し、NMOS はキャパシタをビット線につなぐスイッチです。</p>
+<table class="t">
+<tr><th></th><th>SRAM</th><th>DRAM</th></tr>
+<tr><td>1 セルの素子構成</td><td>トランジスタ 6 個（インバータ 2 個 = 4 個 ＋ アクセス用 NMOS 2 個）</td><td>トランジスタ 1 個 ＋ キャパシタ 1 個（1T1C）</td></tr>
+<tr><td>セル面積</td><td>大きい</td><td>小さい（同じ加工寸法なら 1 桁近く小さい）</td></tr>
+<tr><td>リフレッシュ</td><td>不要</td><td>必要</td></tr>
+</table>
+<p>SRAM がリフレッシュ不要なのは、ラッチのインバータが常に電源（\(V_{DD}\) と GND）につながっていて、値を能動的に保ち続けているからです。少しくらい電荷が漏れても、インバータがすぐに元へ戻します。</p>
+<p>DRAM はキャパシタにためた電荷そのものが記憶なので、漏れた電荷は戻りません。電荷は、拡散層の pn 接合のリーク、オフしているはずの NMOS のサブスレッショルドリーク、キャパシタの絶縁膜を通るリークなどで少しずつ失われます。そのため、消える前に読み出して書き直す<b>リフレッシュ</b>を定期的に行います（DDR4 などの規格では、すべてのセルを 64 ms 以内に 1 回）。また、DRAM の読み出しはキャパシタの電荷をビット線に分け与えるので、読んだあとにも書き直しが必要です。</p>
+<p>この違いから、SRAM は速さを生かして CPU のキャッシュに、DRAM は面積の小ささを生かして大容量のメインメモリに使われます。</p>
+<div class="box answer"><span class="label">答え</span>
+素子構成：SRAM はトランジスタ 6 個（インバータ 2 個のラッチとアクセストランジスタ 2 個）、DRAM はトランジスタ 1 個とキャパシタ 1 個。<br>
+セル面積：素子の少ない DRAM のほうが小さく、大容量化に向く。SRAM は大きい。<br>
+リフレッシュ：SRAM はラッチが電源から値を保ち続けるので不要。DRAM はキャパシタの電荷がリークで失われるので、定期的なリフレッシュが必要。</div>
+
+<h2 id="cap">3. DRAM のキャパシタ</h2>
+<div class="box problem"><span class="label">問題</span>
+DRAM のキャパシタについて、以下の問いに答えよ。<br>
+(1) 1T1C 型 DRAM セルのゲート、ドレイン、ソースの接続先と、上部電極の電位を答えよ。<br>
+(2) 容量 \(C=\varepsilon_0kA/t\) が膜厚 1 nm の SiO<sub>2</sub>（\(k=3.9\)）と等しい ZrO<sub>2</sub>（\(k=40\)）膜の物理膜厚を求めよ。また 0.6 V を加えたとき、両者の膜にかかる電界 [MV/cm] を求めよ。<br>
+(3) 比誘電率の高い材料を使うと絶縁破壊が起きにくくなる理由を述べよ。</div>
+
+<h3>(1) 1T1C セルの接続</h3>
+<figure class="fig">
+<svg viewBox="0 0 480 235" style="max-width:540px" role="img" aria-label="DRAM の 1T1C セル。NMOS のゲートはワード線、ドレインはビット線、ソースはキャパシタの下部電極につながる。キャパシタの上部電極はプレート線につながり、全セル共通で VDD/2 に固定する">
+<path class="w" d="M60 14V214"/><path class="w" d="M30 40H340"/>
+<path class="w" d="M170 40V74M135 74H205"/>
+<path d="M135 84H205" fill="none" stroke="var(--fg)" stroke-width="3"/>
+<path class="w" d="M135 84V102H60M205 84V102H260V142"/>
+<path class="w" d="M228 142H292M228 154H292"/>
+<path class="w" d="M260 154V192"/>
+<path d="M150 192H400" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="7 5"/>
+<circle class="f" cx="170" cy="40" r="2.6"/><circle class="f" cx="60" cy="102" r="2.6"/><circle class="f" cx="260" cy="192" r="2.6"/>
+<text x="348" y="45">ワード線</text>
+<text x="180" y="62">ゲート ← ワード線</text>
+<text x="70" y="122">ドレイン ← ビット線</text>
+<text x="268" y="96">ソース → 下部電極</text>
+<text x="300" y="146">下部電極（ストレージノード）</text>
+<text x="300" y="164">上部電極（プレート）</text>
+<text x="150" y="214">プレート線 = V<tspan font-size="10" dy="4">DD</tspan><tspan dy="-4">/2（全セル共通）</tspan></text>
+<text x="68" y="232">ビット線</text>
+</svg>
+<figcaption>NMOS がワード線で開け閉めされ、キャパシタをビット線につなぐ</figcaption>
+</figure>
+<ul>
+<li><b>ゲート</b>：ワード線。ワード線を \(V_{DD}\) にすると NMOS がオンし、キャパシタがビット線とつながります。</li>
+<li><b>ドレイン</b>：ビット線。ここから電荷を出し入れして書き込み・読み出しをします。</li>
+<li><b>ソース</b>：キャパシタの下部電極（ストレージノード）。この電極の電位（0 V か \(V_{DD}\)）がデータです。</li>
+<li><b>上部電極（プレート）</b>：全セル共通のプレート線につなぎ、\(V_{DD}/2\) に固定します。</li>
+</ul>
+<p>（1 の (2) で見るように、ソースとドレインは電位で入れ替わりますが、DRAM セルではビット線側をドレイン、キャパシタ側をソースと呼ぶのがふつうです。）</p>
+<p>上部電極を \(V_{DD}/2\) にするのは、絶縁膜にかかる電圧を小さくするためです。下部電極は 0 V か \(V_{DD}\) なので、上部電極を 0 V にすると、1 を記憶したとき膜に \(V_{DD}\) がかかります。\(V_{DD}/2\) にしておけば、0 でも 1 でも膜にかかる電圧は \(\pm V_{DD}/2\) で、最大値が半分になります。電界も半分になるので、そのぶん膜を薄くして容量を稼げます。</p>
+<div class="box answer"><span class="label">答え</span>
+ゲート：ワード線　ドレイン：ビット線　ソース：キャパシタの下部電極（ストレージノード）<br>
+上部電極（プレート）：\(V_{DD}/2\)（全セル共通）</div>
+
+<h3>(2) 同じ容量になる ZrO<sub>2</sub> の膜厚と電界</h3>
+<p>面積 \(A\) が同じで容量 \(C=\varepsilon_0kA/t\) も同じなら、\(k/t\) が等しくなります。</p>
+\[
+\frac{k_{\text{SiO}_2}}{t_{\text{SiO}_2}}=\frac{k_{\text{ZrO}_2}}{t_{\text{ZrO}_2}}
+\quad\Longrightarrow\quad
+t_{\text{ZrO}_2}=t_{\text{SiO}_2}\times\frac{k_{\text{ZrO}_2}}{k_{\text{SiO}_2}}=1\ \text{nm}\times\frac{40}{3.9}\approx10.3\ \text{nm}
+\]
+<p>比誘電率が約 10 倍なので、膜も約 10 倍厚くできます。逆にいえば、この ZrO<sub>2</sub> 膜は SiO<sub>2</sub> に換算すると 1 nm 相当です（これを等価酸化膜厚 EOT といいます）。</p>
+<p>平行平板の中の電界は \(E=V/t\) です。単位は、\(1\ \text{nm}=10^{-7}\ \text{cm}\) なので \(1\ \text{V/nm}=10^{7}\ \text{V/cm}=10\ \text{MV/cm}\) と換算できます。</p>
+\[
+\begin{aligned}
+E_{\text{SiO}_2}&=\frac{0.6\ \text{V}}{1\ \text{nm}}=0.6\ \text{V/nm}=6.0\ \text{MV/cm}\\
+E_{\text{ZrO}_2}&=\frac{0.6\ \text{V}}{10.26\ \text{nm}}\approx0.0585\ \text{V/nm}\approx0.58\ \text{MV/cm}
+\end{aligned}
+\]
+<p>電界は膜厚に反比例するので、\(E_{\text{ZrO}_2}=6.0\times\dfrac{3.9}{40}\) と求めても同じです。0.6 V は、電源電圧 1.2 V の DRAM で (1) のプレートを \(V_{DD}/2\) にしたとき、膜にかかる電圧に当たります。</p>
+<div class="box answer"><span class="label">答え</span>
+ZrO<sub>2</sub> の物理膜厚：約 10.3 nm<br>
+電界：SiO<sub>2</sub> は 6.0 MV/cm、ZrO<sub>2</sub> は約 0.58 MV/cm（膜厚を丸めずに計算すると 0.585 MV/cm）</div>
+
+<h3>(3) 比誘電率の高い材料で絶縁破壊が起きにくい理由</h3>
+<p>まず注意しておくと、比誘電率の高い材料（high-k 材料）そのものが電界に強いわけではありません。むしろ、材料が耐えられる電界（絶縁破壊電界 \(E_{bd}\)）は、比誘電率が高いほど小さくなる傾向があります。いろいろな材料の測定から、およそ</p>
+\[
+E_{bd}\approx29.9\,k^{-0.65}\ \text{MV/cm}
+\]
+<p>という経験式が知られています（McPherson ら, 2003）。それでも破壊が起きにくくなるのは、(2) で見たように<b>同じ容量のまま膜を厚くできる</b>からです。</p>
+<table class="t">
+<tr><th>膜</th><th class="num">\(k\)</th><th class="num">物理膜厚</th><th class="num">かかる電界</th><th class="num">破壊電界（目安）</th><th class="num">破壊電界に対する割合</th><th class="num">破壊電圧</th></tr>
+<tr><td>SiO<sub>2</sub></td><td class="num">3.9</td><td class="num">1.0 nm</td><td class="num">6.0 MV/cm</td><td class="num">12.3 MV/cm</td><td class="num">49 %</td><td class="num">1.2 V</td></tr>
+<tr><td>ZrO<sub>2</sub></td><td class="num">40</td><td class="num">10.3 nm</td><td class="num">0.58 MV/cm</td><td class="num">2.7 MV/cm</td><td class="num">22 %</td><td class="num">2.8 V</td></tr>
+</table>
+<p class="note">条件は (2) と同じで、SiO<sub>2</sub> 換算 1 nm、加える電圧 0.6 V。破壊電圧は 破壊電界 × 物理膜厚 で求めています。</p>
+<p>膜厚は \(k\) に比例して厚くなるので、かかる電界は \(1/k\) に比例して下がります。一方、材料の破壊電界の下がり方は \(k^{-0.65}\) とそれより緩やかです。そのため、破壊電界に対してどれだけ余裕があるかで比べると、high-k 膜のほうが有利になります。膜が壊れる電圧（破壊電界 × 膜厚）も、\(k^{-0.65}\times k=k^{0.35}\) に比例して大きくなります。</p>
+<p>また、SiO<sub>2</sub> を 1 nm まで薄くすると、電子が膜を直接トンネルして通り抜けるリーク電流が急に増えます。膜を厚くできることは、この点でも有利です。ただし、high-k 材料はバンドギャップが小さく、そのぶんリーク電流が流れやすいという弱点があります。そこで実際の DRAM では、ZrO<sub>2</sub> の間にバンドギャップの大きい Al<sub>2</sub>O<sub>3</sub> の薄い層をはさんだ 3 層膜（ZrO<sub>2</sub>/Al<sub>2</sub>O<sub>3</sub>/ZrO<sub>2</sub>）などを使い、容量とリークの両方を満たしています。</p>
+<div class="box answer"><span class="label">答え</span>
+\(C=\varepsilon_0kA/t\) より、比誘電率 \(k\) が大きい材料は、同じ容量のまま物理膜厚 \(t\) を \(k\) に比例して厚くできる。同じ電圧をかけたときの電界 \(E=V/t\) はそのぶん小さくなるので、絶縁破壊が起きにくくなる。材料自体が電界に強くなるのではなく（high-k 材料の破壊電界はむしろ小さい）、膜にかかる電界が下がる効果のほうが大きいためである。</div>
+
+<h2 id="flash">4. フラッシュメモリ</h2>
+<div class="box problem"><span class="label">問題</span>
+フラッシュメモリについて、以下の問いに答えよ。<br>
+(1) 各動作時のソース (S)、制御ゲート (CG)、ドレイン (D) の電圧を答えよ（書き込み・読み出し・消去）。<br>
+(2) 浮遊ゲートと制御ゲート間の容量を \(C_{FC}=1\) fF とする。浮遊ゲートに電子が 6250 個蓄えられたときのしきい値電圧の変化 \(\Delta V_T\) を求めよ（\(q=1.6\times10^{-19}\) C）。</div>
+
+<h3>セルの構造</h3>
+<p>フラッシュメモリのセルは、NMOS のゲートを 2 層にしたものです。チャネルの上に薄いトンネル酸化膜、その上に周りを絶縁膜で囲まれた<b>浮遊ゲート</b>、さらに絶縁膜（IPD）をはさんで<b>制御ゲート</b>があります。浮遊ゲートはどこにも配線されていないので、ここに入れた電子は電源を切っても逃げません。これが不揮発性の理由です。</p>
+<figure class="fig">
+<svg viewBox="0 0 360 200" style="max-width:440px" role="img" aria-label="フラッシュメモリのセルの断面。p 型基板の左右に n+ のソースとドレインがあり、その間のチャネルの上に、下からトンネル酸化膜、浮遊ゲート、IPD（絶縁膜）、制御ゲートが積み重なる">
+<rect class="w" x="30" y="124" width="300" height="66"/>
+<path class="w" d="M42 124Q42 150 72 150Q104 150 108 124M252 124Q256 150 288 150Q318 150 318 124"/>
+<rect class="bx" x="115" y="40" width="130" height="26"/>
+<rect x="115" y="66" width="130" height="16" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.4"/>
+<rect class="bx" x="115" y="82" width="130" height="26"/>
+<rect x="115" y="108" width="130" height="16" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.4"/>
+<text x="148" y="58">制御ゲート</text><text class="m" x="140" y="78">IPD（絶縁膜）</text>
+<text x="148" y="100">浮遊ゲート</text><text class="m" x="138" y="120">トンネル酸化膜</text>
+<path class="w" d="M66 124V48M294 124V48M180 40V22"/>
+<circle class="w" cx="66" cy="40" r="8"/><circle class="w" cx="294" cy="40" r="8"/><circle class="w" cx="180" cy="14" r="8"/>
+<text class="m" x="62" y="44">S</text><text class="m" x="290" y="44">D</text><text class="m" x="203" y="18">CG</text>
+<text class="m" x="62" y="142">n⁺</text><text class="m" x="280" y="142">n⁺</text>
+<text class="m" x="152" y="174">p 型基板</text>
+</svg>
+<figcaption>浮遊ゲートは絶縁膜に囲まれていて、どこにもつながっていない</figcaption>
+</figure>
+<p>浮遊ゲートに電子が入っていると、その負の電荷がチャネルの電子を追い返すので、トランジスタをオンにするには制御ゲートをより高い電圧にしなければなりません。つまり、<b>電子の量でしきい値電圧が変わります</b>。電子が入っている状態を「0」（書き込み済み）、電子を抜いた状態を「1」（消去済み）とします。</p>
+
+<h3>(1) 各動作の電圧</h3>
+<p>ここでは、1 個ずつのセルがビット線につながる NOR 型のセルを例に、次の電圧で考えます（実際の値は製品や世代によって違います）。</p>
+<table class="t">
+<tr><th>動作</th><th class="num">ソース S</th><th class="num">制御ゲート CG</th><th class="num">ドレイン D</th><th>仕組み</th></tr>
+<tr><td>書き込み</td><td class="num">0 V</td><td class="num">12 V</td><td class="num">5 V</td><td>ホットエレクトロンを浮遊ゲートに入れる</td></tr>
+<tr><td>読み出し</td><td class="num">0 V</td><td class="num">5 V</td><td class="num">1 V</td><td>電流が流れるかどうかを見る</td></tr>
+<tr><td>消去</td><td class="num">12 V</td><td class="num">0 V</td><td class="num">オープン</td><td>トンネル効果で電子をソースへ抜く</td></tr>
+</table>
+<p><b>書き込み</b>：制御ゲートを 12 V にしてチャネルを作り、ドレインに 5 V をかけて電流を流します。電子はドレインの近くで強い電界に加速されて大きなエネルギーをもち（ホットエレクトロン）、その一部がトンネル酸化膜の障壁を越えます。制御ゲートの高い電圧がこれを浮遊ゲートへ引き寄せます。この書き込み方をチャネルホットエレクトロン注入といいます（ドレイン近くの電子が酸化膜を抜けて浮遊ゲートに入る、という点からトンネル効果と説明されることもあります）。</p>
+<p><b>読み出し</b>：制御ゲートに、「1」のしきい値と「0」のしきい値の間の電圧（ここでは 5 V）を加えます。電子のない「1」のセルはオンして電流が流れ、電子の入った「0」のセルはしきい値が高いのでオフのままで、電流はほとんど流れません。ドレインを 1 V と低くするのは、読み出しのたびにホットエレクトロンが生まれて少しずつ書き込まれてしまうのを防ぐためです。</p>
+<p><b>消去</b>：制御ゲートを 0 V、ソースを 12 V にすると、浮遊ゲートとソースの間の薄いトンネル酸化膜に強い電界がかかり、浮遊ゲートの電子がトンネル効果（ファウラー・ノルドハイム トンネル）でソースへ抜けます。ドレインをオープンにしてチャネルに電流を流さないので、ホットエレクトロンが生まれることもありません。ソースは多くのセルで共通なので、消去はブロック単位でまとめて行います。カメラのフラッシュのように一度に消すことが、名前の由来です。</p>
+<div class="box answer"><span class="label">答え</span>
+書き込み　S：0 V　CG：12 V　D：5 V<br>
+読み出し　S：0 V　CG：5 V　D：1 V<br>
+消去　　　S：12 V　CG：0 V　D：オープン</div>
+
+<h3>(2) 電子 6250 個でのしきい値の変化</h3>
+<p>浮遊ゲートは、制御ゲートとの間の容量 \(C_{FC}\) と、チャネル（基板）との間の容量 \(C_{ox}\) でつながった、孤立した電極と考えられます。浮遊ゲートの電荷を \(Q\)、ソース・ドレイン・基板を 0 V とすると、電荷の保存から浮遊ゲートの電位は</p>
+\[
+V_{FG}=\frac{C_{FC}V_{CG}+Q}{C_{FC}+C_{ox}}
+\]
+<p>です。トランジスタは \(V_{FG}\) がある値に達したときにオンするので、制御ゲートから見たしきい値は</p>
+\[
+V_T=\frac{(C_{FC}+C_{ox})V_{FG,\text{th}}-Q}{C_{FC}}=V_{T0}-\frac{Q}{C_{FC}}
+\]
+<p>となります。\(V_{T0}\) は \(Q=0\) のときのしきい値です。したがって</p>
+\[
+\Delta V_T=V_T-V_{T0}=-\frac{Q}{C_{FC}}
+\]
+<p>電子の電荷は負なので \(Q\lt0\) で、\(\Delta V_T\) は正、つまりしきい値は上がります。浮遊ゲートの負の電荷を打ち消すぶんだけ、制御ゲートを余分に上げる必要があるということです。</p>
+<p>数値を入れます。</p>
+\[
+Q=-6250\times1.6\times10^{-19}\ \text{C}=-1.0\times10^{-15}\ \text{C}
+\]
+\[
+\Delta V_T=-\frac{-1.0\times10^{-15}\ \text{C}}{1\times10^{-15}\ \text{F}}=1.0\ \text{V}
+\]
+<p>1 fF の容量に 1 fC の電荷なので 1 V です。わずか 6000 個ほどの電子で、しきい値が 1 V も動きます。</p>
+<div class="box answer"><span class="label">答え</span>
+\[
+\Delta V_T=-\frac{Q}{C_{FC}}=\frac{6250\times1.6\times10^{-19}}{1\times10^{-15}}=1.0\ \text{V}
+\]
+しきい値電圧は 1.0 V 高くなる。</div>
+<p class="note">電子の数を何段階かに分けてしきい値を細かく分ければ、1 個のセルに 2 ビット以上を記憶できます（MLC・TLC・QLC）。電子の数の違いがしきい値の違いになる、というこの関係が基礎になっています。</p>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 出力の容量（1 とする）を、NMOS だけ／TG で充電したときの出力電圧。長チャネルの 2 乗則で計算する
+  var VDD = 1.8, VT = 0.5, ov = VDD - VT, T = 30, N = 6000;
+  function sim(tg) {
+    var v = 0, dt = T / N, out = [0];
+    for (var i = 0; i < N; i++) {
+      // NMOS：ソースは出力側。V_DS = V_GS なので常に飽和
+      var I = v < ov ? 0.5 * (ov - v) * (ov - v) : 0;
+      if (tg) {
+        // PMOS：ソースは入力側（V_DD）、ゲートは 0 V。V_SG = V_DD で一定
+        var sd = VDD - v;
+        I += sd >= ov ? 0.5 * ov * ov : ov * sd - sd * sd / 2;
+      }
+      v += I * dt; out.push(v);
+    }
+    return function (t) { return out[Math.min(N, Math.max(0, Math.round(t / T * N)))]; };
+  }
+  curvePlot(document.getElementById("pass"), {
+    curves: [{ f: sim(false), label: "NMOS だけ", color: "--warn", dash: [6, 4] }, { f: sim(true), label: "TG", color: "--plot-s" }],
+    xmin: 0, xmax: T, yRange: [-0.1, 2.05],
+    xTicks: [{ v: 0, label: "0" }, { v: 10, label: "10" }, { v: 20, label: "20" }, { v: 30, label: "30" }],
+    yTicks: [{ v: 1.3, label: "1.3" }, { v: 1.8, label: "1.8" }], xLabel: "時間（相対値）" });
+});
+</script>
+</article>
+</main>
+<footer class="site">notes</footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 // ツール made: path, kind（kinds のどれか）, title, summary
 // 一覧には、ここに書いた順に並ぶ。科目や種類を増やすときは subjects / kinds にも足す。
 window.CATALOG = {
-  subjects: ["応用数学Ⅰ", "制御工学Ⅰ", "電磁界理論", "情報通信工学", "アナログ電子回路", "電機システムⅡ"],
+  subjects: ["応用数学Ⅰ", "制御工学Ⅰ", "電磁界理論", "情報通信工学", "アナログ電子回路", "電機システムⅡ", "LSI工学"],
   kinds: ["ゲーム", "音楽", "画面", "試験対策", "ガイド", "遊び"],
   notes: [
     { path: "explanation/AM1_06.html", subject: "応用数学Ⅰ", title: "ラプラス変換で解く微分方程式", summary: "初期値つきの線形微分方程式を、ラプラス変換して代数方程式にしてから解く。", tags: ["ラプラス変換", "微分方程式"] },
@@ -28,6 +28,7 @@ window.CATALOG = {
     { path: "explanation/analogEC_e1.html", subject: "アナログ電子回路", title: "オペアンプの演習（1）", summary: "仮想短絡を使って基本的な増幅回路の利得を求める。", tags: ["オペアンプ"] },
     { path: "explanation/analogEC_09.html", subject: "アナログ電子回路", title: "CR 移相形発振回路はなぜ 3 段か", summary: "CR 1 段で回せる位相は 90° 未満。180° 回すのに必要な段数と発振条件。", tags: ["発振回路", "オペアンプ"] },
     { path: "explanation/ES2_07.html", subject: "電機システムⅡ", title: "誘導電動機（宿題 7）", summary: "等価回路から滑り・トルク・効率を求める。", tags: ["誘導電動機"] },
+    { path: "explanation/LSI_05.html", subject: "LSI工学", title: "トランスミッションゲートとメモリ（演習 5）", summary: "TG が 0 から VDD まで伝えられる理由、SRAM と DRAM の違い、high-k 膜の電界、フラッシュメモリの動作電圧としきい値の変化。", tags: ["トランスミッションゲート", "SRAM", "DRAM", "フラッシュメモリ", "high-k"] },
   ],
   made: [
     { path: "contents/reversi.html", kind: "ゲーム", title: "リバーシ", summary: "CPU と対戦、2 人で対戦、CPU 同士の観戦。強さとヒントも選べる。" },
