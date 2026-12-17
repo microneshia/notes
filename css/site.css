@@ -173,10 +173,19 @@ html.fs-lock,html.fs-lock body{overflow:hidden}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);margin:6px 0}
 .field > span{font-weight:500}
-.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--panel)}
+/* 選択肢を並べたボタン。区切り線は 1px のすき間から見える背景の色で描く（折り返しても線が切れない） */
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1px;max-width:100%;
+  border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--line)}
+.field > .seg{align-self:flex-start}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{padding:7px 13px;font-size:14px;color:var(--fg-soft);cursor:pointer;border-left:1px solid var(--line);user-select:none}
-.seg label:first-of-type{border-left:0}
+.seg label{padding:7px 14px;font-size:14px;color:var(--fg-soft);background:var(--panel);text-align:center;white-space:nowrap;
+  cursor:pointer;user-select:none}
+/* 横幅が狭いときは横いっぱいに広げ、選択肢が 4 つ以上なら 2 列にする */
+@media (max-width:560px){
+  .field > .seg{align-self:stretch;display:grid}
+  .field > .seg:has(> label:nth-of-type(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field > .seg label{padding:10px 8px}
+}
 .seg input:checked + label{background:var(--fg);color:var(--bg)}
 .seg input:focus-visible + label{outline:2px solid var(--acc);outline-offset:-2px}
 .check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--fg-soft);cursor:pointer}
